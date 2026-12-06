@@ -1,7 +1,26 @@
 <include src="layouts/main">
 <arg pageTitle>Semantic Forms — Changelog</arg>
 <arg pageId>semantic-forms-semantic-forms-—-changelog</arg>
-<arg pageContent><article><h2 id="5319">5.3.19</h2>
+<arg pageContent><article><h2 id="5320">5.3.20</h2>
+<ul>
+<li>Fixed a checkbox or radio in a group being drawn narrower than the others when its label was long enough to wrap. The label was squeezing the control to make room for itself.</li>
+<li>Fixed a disabled or <code>readonly</code> file input throwing an error that left every field after it in the form unenhanced.</li>
+<li>Fixed a field with both <code>data-auto-grow</code> and <code>data-focus-key</code> throwing an error, and its shortcut focusing nothing.</li>
+<li>Fixed a single checkbox or radio being reported as having no label, and left unenhanced, when the <code>&lt;dl&gt;</code> or <code>&lt;div&gt;</code> around it had an <code>id</code>.</li>
+<li>Fixed the <code>opt</code> and <code>cmd</code> focus modifiers being accepted but never working. <code>win</code> is now accepted too, as another name for <code>meta</code>.</li>
+<li>Fixed a keyboard shortcut also firing when another modifier was held alongside its own, so a shortcut on ctrl no longer fires for ctrl and alt together.</li>
+<li>Fixed a shortcut's hint reading <code>undefined</code> on an operating system that could not be detected. It now says <code>Meta</code>.</li>
+<li>Fixed the arrow keys not moving between tabs inside a shadow root.</li>
+<li>Fixed a <code>table.semanticForms</code> added to the page after it loaded not being enhanced unless a form was added with it.</li>
+<li>Fixed undo not restoring a textarea emptied by its clear button, and redo never working for any field. Both now fire an <code>input</code> event, so autosizing and the app's own listeners hear about the change.</li>
+<li>Fixed <code>semanticForms.reinitialize()</code> with no form rescanning the last shadow root passed to <code>semanticForms</code> rather than the document. It can now also be given a document or shadow root to rescan.</li>
+<li>Fixed fields without an <code>id</code> sharing one message when <code>setInvalid</code> was called on more than one of them.</li>
+<li>Fixed an autosizing textarea that started out hidden, such as one in a tab not yet shown, getting the wrong number of rows. Textareas are now resized when their width changes too, such as when the window is resized.</li>
+<li>Fixed <code>semanticForms()</code> throwing when called from a script in the <code>&lt;head&gt;</code>. It now waits for the page to load.</li>
+<li>Fixed forms removed from the page before they were scrolled into view being kept in memory, and a web font that started loading later in the page's life not causing its forms to be measured again.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="5319">5.3.19</h2>
 <ul>
 <li>Fixed a vertical tab strip changing width, moving the panels beside it, when its widest tab was hovered or selected. A tab now reaching the strip's edge takes the inset into its padding, so its label stays put and lines up with the others.</li>
 <li>Updated dependencies.</li>

@@ -1,7 +1,21 @@
 <include src="layouts/main">
 <arg pageTitle>Express browser reloader — Changelog</arg>
 <arg pageId>express-browser-reload-express-browser-reloader-—-changelog</arg>
-<arg pageContent><article><h2 id="500">5.0.0</h2>
+<arg pageContent><article><h2 id="510">5.1.0</h2>
+<ul>
+<li>Breaking: Raised the minimum Node.js version to 22.21.0 or 24.9.0.</li>
+<li>Changed the client script to connect to the server the script was loaded from rather than to the page's own origin.</li>
+<li>Fixed a crash: A client resetting its connection, as happens when a tab crashes or the network drops, would crash the server with an uncaught <code>ECONNRESET</code>.</li>
+<li>Fixed a leak: The server never noticed a page closing its WebSocket, so every page view left a socket open until the server shut down. The server now notices the client hanging up, and answers a WebSocket close frame with one of its own.</li>
+<li>Fixed <code>Upgrade</code> requests that aren't WebSocket handshakes, such as the <code>Upgrade: h2c</code> that <code>curl --http2</code> sends, hanging forever. They are now served as ordinary requests unless your app has an <code>upgrade</code> listener of its own.</li>
+<li>Fixed <code>express-browser-reload</code> answering WebSocket handshakes meant for other WebSocket libraries on the same server. The client now connects its WebSocket at the script's own route, and only handshakes on that path are answered. Handshakes with a missing key or an unsupported WebSocket version now get a <code>400</code> response.</li>
+<li>Fixed pages reloading when their connection dropped but the server never restarted, such as after a network blip or waking from sleep. The server now sends an ID unique to each startup, and the client reloads only when it reconnects to a server with a different ID.</li>
+<li>Fixed reloading switching itself off for good after a <code>beforeunload</code> that didn't leave the page, such as clicking a download link or cancelling a "leave site?" prompt.</li>
+<li>Fixed the client script never connecting when it is added to the page after <code>DOMContentLoaded</code>, such as with <code>async</code> or by another script.</li>
+<li>Removed a redundant <code>server.closeIdleConnections()</code> call from the <code>server.close()</code> wrapper; <code>server.close()</code> already does this itself.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="500">5.0.0</h2>
 <ul>
 <li>Breaking: Dropped support for Node 20.</li>
 <li>Fixed a bug that caused <code>express-browser-reload</code> to silently delete <code>upgrade</code> and <code>connection</code> listeners that your app had already registered on the server. It now appends its own listeners rather than replacing the existing ones.</li>

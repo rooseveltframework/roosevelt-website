@@ -17,6 +17,7 @@
 <li><code>DISABLE_HTTPS</code>: When set to <code>true</code>, the HTTPS server will be disabled regardless of what is set in the <code>rooseveltConfig</code>.</li>
 <li><code>SWAP_HTTPS_TO_HTTP</code>: When set to <code>true</code>, the server will switch from using HTTPS to HTTP if <code>rooseveltConfig</code> is currently configured to use HTTPS.</li>
 <li><code>MAKE_BUILD_ARTIFACTS</code>: Lets you set Roosevelt's <code>makeBuildArtifacts</code> param via environment variable.</li>
+<li><code>QUIETER_STARTUP</code>: Set to <code>true</code> or <code>false</code> to set Roosevelt's <code>logging.quieterStartup</code> param via environment variable. The <code>--quieter-startup</code> and <code>-q</code> command line flags take precedence over it.</li>
 </ul>
 <p>Environment variable precedence:</p>
 <ul>
@@ -52,13 +53,16 @@
 <li><p><code>npx roosevelt-generate-certs</code>: Generates self-signed HTTPS certs for your app.</p>
 <ul>
 <li>Supports command line flags <code>--appDir somewhere</code> <code>--secretsPath somewhere</code> to override those default locations.</li>
-<li>Writes the cert and key named by your <code>https.options</code> params, so it does nothing if you have not set those.</li></ul></li>
+<li>Supports the command line flag <code>--caPath somewhere</code> to choose where the development authority that signs the cert lives, overriding your <code>https.caPath</code> param. Set <code>https.caPath</code> to the same place, or your app will replace the cert with one signed by an authority in your <code>secretsPath</code> the next time it starts in development mode.</li>
+<li>A relative <code>--appDir</code> is resolved against the directory you run the command from. A relative <code>--secretsPath</code> or <code>--caPath</code> is resolved against the app directory.</li>
+<li>Writes the cert and key named by your <code>https.options</code> params, so it does nothing but create the development authority if you have not set those.</li>
+<li>Prints what it did when it finishes.</li></ul></li>
 <li><p><code>npx roosevelt-generate-session-secret</code>: Generates a secret key for the <code>express-session</code> module.</p>
 <ul>
 <li>Supports command line flags <code>--appDir somewhere</code> <code>--secretsPath somewhere</code> to override those default locations.</li></ul></li>
 <li><p><code>npx roosevelt-generate-secrets</code>: Runs both of the above.</p>
 <ul>
-<li>Supports command line flags <code>--appDir somewhere</code> <code>--secretsPath somewhere</code> to override those default locations.</li></ul></li>
+<li>Supports command line flags <code>--appDir somewhere</code> <code>--secretsPath somewhere</code> <code>--caPath somewhere</code> to override those default locations.</li></ul></li>
 <li><p><code>npx roosevelt-migrate-config</code>: Converts an old JSON config into a <code>roosevelt.config.js</code> file.</p>
 <ul>
 <li>Takes the app directory as an argument, and uses the current directory if you do not supply one.</li></ul></li>

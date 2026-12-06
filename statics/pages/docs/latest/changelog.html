@@ -1,7 +1,85 @@
 <include src="layouts/main">
 <arg pageTitle>Changelog</arg>
 <arg pageId>roosevelt-changelog</arg>
-<arg pageContent><article><h2 id="0347">0.34.7</h2>
+<arg pageContent><article><h2 id="0349">0.34.9</h2>
+<ul>
+<li>Fixed <code>sitemap.file</code> writing <code>robots.txt</code> into the public folder only once, so that later edits to the file <code>sitemap.robotsTxt</code> names, or a new <code>sitemap.baseUrl</code>, never reached it. Roosevelt now remembers the <code>robots.txt</code> it wrote and writes it again while it is unedited; one the app put there itself, or one edited by hand since, is still left alone. A <code>robots.txt</code> written by an earlier version has no such record, so delete it once to have it written again.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="0348">0.34.8</h2>
+<ul>
+<li>Breaking: Moved the debug markup shown on error pages in development mode from <code>app.get('debugMarkup')</code> to <code>res.locals.debugMarkup</code>.</li>
+<li>Breaking: Changed <code>html.minifier.exceptionRoutes</code> and <code>frontendReload.exceptionRoutes</code> entries to be wildcard patterns matched against the requested path, including <code>routePrefix</code> and without the query string, like other route lists. Before, <code>html.minifier.exceptionRoutes</code> honored only the last entry and treated each one as an unanchored regular expression.</li>
+<li>Breaking: Changed a relative <code>expressSessionStore.filename</code> to be resolved against the app's <code>appDir</code> instead of the directory the process was started from. An app that was started from somewhere other than its <code>appDir</code> will start a new session file, signing its users out once.</li>
+<li>Added <code>https.caPath</code> param to choose where the development authority that signs <code>autoCert</code> certificates lives, so one can be shared between apps. <code>npx roosevelt-generate-certs</code> reads it too.</li>
+<li>Fixed <code>htmlValidator.exceptions.requestHeader</code> by renaming it to <code>htmlValidator.exceptions.header</code>, which is the name the validator actually reads; the old name never took effect. The old name is still passed along for now, and the deprecation checker warns about it.</li>
+<li>Fixed the debug panel on development mode error pages showing everything the request and response objects reach, including the session store's database credentials, the HTTPS server's private key, the app's settings, and the request's cookies and authorization headers; it now shows only an allowlist of request, response, and error details.</li>
+<li>Fixed <code>res.locals.debugMarkup</code> being built for ordinary pages served by routes added after the controllers, such as frontend reload's and any added in <code>onServerInit</code>; it is now only built when an error page is shown.</li>
+<li>Fixed the debug panel and the default error pages going by <code>NODE_ENV</code> instead of the app's own mode, which another app started in the same process could change.</li>
+<li>Fixed <code>req.csrfToken()</code> throwing in routes when <code>csrfProtection.requireTokens</code> is <code>'whenHeaderMissing'</code> and the browser sends a <code>Sec-Fetch-Site</code> header.</li>
+<li>Fixed multipart forms always failing the CSRF token check because they were parsed after it, and because formidable hands back fields as arrays. They are now parsed after the cross-site check and before the token check, so a <code>_csrf</code> field works and refused cross-site uploads are never written to disk.</li>
+<li>Fixed multipart forms being ignored when their <code>Content-Type</code> header was not lowercase.</li>
+<li>Fixed cross-site POSTs getting through with no CSRF check when <code>requireTokens</code> is <code>'whenHeaderMissing'</code> and <code>blockCrossSiteRequests</code> is <code>false</code>.</li>
+<li>Fixed CSRF <code>exemptions</code> not matching requests whose URL has a query string, such as <code>POST /webhook?sig=1</code>.</li>
+<li>Fixed the postgres, mysql, and mariadb session stores failing every request until a restart when the database could not be reached at startup; they now try to create their table again on the next request.</li>
+<li>Fixed <code>startServer</code> never settling and leaving an unhandled rejection when <code>onServerStart</code> throws.</li>
+<li>Fixed an HTTPS cert that could not be read exiting the process with a success code, and other unusable HTTPS options logging an error and then crashing with an unrelated one; <code>initServer</code> and <code>startServer</code> now reject with a clear error.</li>
+<li>Fixed a shutdown that ran out its <code>shutdownTimeout</code> skipping the cleanup a graceful one does: closing the file watchers and the session store, and resetting <code>roosevelt:state</code>.</li>
+<li>Fixed calling <code>stopServer</code> again, or receiving another kill signal, during a shutdown starting a second shutdown instead of waiting on the one already under way.</li>
+<li>Fixed a graceful shutdown continuing to accept new connections until the last open one closed; it now stops listening right away and lets requests already in flight finish.</li>
+<li>Fixed frontend reload's injected script ignoring <code>routePrefix</code>, so it could not load on apps that set one.</li>
+<li>Fixed <code>watchStatics</code> skipping the page re-render when a file in the views folder or in <code>watchStatics.additionalPaths</code> was edited.</li>
+<li>Fixed <code>watchStatics</code> crashing the dev server when a file watcher reported an error, such as EPERM on Windows when a watched folder is deleted.</li>
+<li>Fixed the static page generator rejecting model files that export an object, json model files, and async model functions.</li>
+<li>Fixed the static page generator failing the build and leaving the process in the pages folder when a file vanished mid-build, such as an editor's temp file.</li>
+<li>Fixed an emptied stylesheet or static page keeping its old compiled output.</li>
+<li>Fixed a missing file in <code>css.allowlist</code> crashing the CSS build instead of reporting it by name.</li>
+<li>Fixed sass source map paths when the app path contains spaces or is on Windows, for <code>.sass</code> files, and a duplicate, wrong sourceMappingURL comment from less.</li>
+<li>Fixed the sitemap cache growing without limit when requests arrived with many different Host headers and no <code>sitemap.baseUrl</code> was set.</li>
+<li>Fixed <code>clientViews</code> and <code>clientControllers</code> allowlist comments being added into the allowlist param, which duplicated them across rebuilds, kept removed ones, and crashed when a bundle was given as a single glob string.</li>
+<li>Fixed pug templates being HTML-minified in client view bundles.</li>
+<li>Fixed client view names keeping their extension on Windows, and names that merely end in the view engine's letters (such as <code>.xhtml</code>) being truncated.</li>
+<li>Fixed <code>html.allowlist</code> and <code>html.blocklist</code> never matching nested pages on Windows.</li>
+<li>Fixed config file errors being silently ignored when the config required a package that is not installed.</li>
+<li>Fixed a relative <code>appDir</code> silently skipping the app's <code>package.json</code> and config file.</li>
+<li>Fixed the <code>PORT</code> env var being given to both servers when HTTPS and HTTP are both enabled, which made the app fail to start with <code>EADDRINUSE</code>.</li>
+<li>Fixed <code>PORT</code> and <code>NODE_PORT</code> not moving to the HTTP server when <code>DISABLE_HTTPS</code> or <code>SWAP_HTTPS_TO_HTTP</code> switched HTTPS off.</li>
+<li>Fixed the <code>QUIETER_STARTUP</code> env var overriding the <code>--quieter-startup</code> / <code>-q</code> flags, and added it to the documented env vars.</li>
+<li>Fixed the deprecation checker never warning about the old <code>--webpack</code>, <code>--wp</code> and <code>--w</code> flags.</li>
+<li>Fixed the generated TLS key, development authority key and session secret being readable by other users. They are now always written owner-only (0600).</li>
+<li>Fixed <code>npx roosevelt-generate-certs --secretsPath</code> only creating the development authority and never the certificate. The secret commands now also print what they did, and resolve a relative <code>--secretsPath</code> against the app directory.</li>
+<li>Fixed a certificate generated with <code>npx roosevelt-generate-certs --caPath</code> being replaced the next time the app started in development mode.</li>
+<li>Fixed loading Roosevelt running the <code>roosevelt.config.js</code> of whatever directory the process was started from.</li>
+<li>Fixed Roosevelt leaving copied files, static pages, compiled CSS, generated client models, and preprocessed views in place after their source was deleted; it now removes only files it wrote itself that are unchanged since it wrote them.</li>
+<li>Fixed the sitemap file writer leaving <code>sitemap-N.xml</code> parts behind when a later build needed fewer parts.</li>
+<li>Fixed <code>js.verbose: 'file'</code> writing <code>{}</code> (or crashing) instead of the error, and writing <code>jsBundlerError.txt</code> to the working directory instead of the app directory.</li>
+<li>Fixed the webpack/rspack bundler crashing on array configs and on configs without <code>output.path</code>, and an error thrown while reading the bundler's results escaping as an uncaught exception.</li>
+<li>Fixed bundles not rebuilding when a file required by the bundle's config file (such as <code>webpack.common.js</code>) was edited, and absolute config file paths being mangled.</li>
+<li>Fixed the incremental build cache key for JS bundles depending on the directory the process was started from.</li>
+<li>Fixed the error page always being titled "Internal Server Error" and calling the URL "temporarily unavailable" for errors with a 4xx status, such as a request body that was too large. It is now titled with the actual status, such as "413 Payload Too Large", and client errors are logged as a single warning line rather than a stack trace.</li>
+<li>Fixed the error handler trying to render an error page over a response whose headers were already sent, and using a status that was not a valid error status, such as <code>'abc'</code>.</li>
+<li>Fixed <code>localhostOnly</code> refusing connections from a web server proxying to 127.0.0.1 when <code>localhost</code> resolved to <code>::1</code>. The app now listens on 127.0.0.1.</li>
+<li>Fixed asynchronous work in <code>onAppExit</code> being cut off by the process exiting before it finished. The shutdown now waits for it, up to <code>shutdownTimeout</code>, and logs an <code>onAppExit</code> that fails instead of crashing.</li>
+<li>Fixed every server error after startup being logged as "Another process is using port …".</li>
+<li>Fixed the cookie that clears a stale session being marked Secure, so browsers ignored it, when <code>expressSession.cookie.secure</code> was <code>'auto'</code> and the request came over plain HTTP.</li>
+<li>Fixed a <code>secret</code> or <code>store</code> set in a custom <code>expressSession</code> config being silently replaced by the generated secret or the <code>expressSessionStore</code> preset.</li>
+<li>Fixed <code>Content-Length</code> being reported as 0 on HEAD requests in development mode.</li>
+<li>Fixed the SQLite database the default session store opens being left open after the app stopped, which kept the file locked on Windows; it is now closed when the app stops and opened again if the app is started again.</li>
+<li>Fixed the deprecation checker ignoring a whole block of the config file when the constructor set a different key in that block, such as <code>js: { verbose: true }</code>.</li>
+<li>Fixed the deprecation checker naming the wrong replacement command for an npm script that runs another <code>.js</code> file before Roosevelt's own script.</li>
+<li>Fixed the deprecation checker missing old <code>${...}</code> template syntax when a param held a live object that refers to itself, such as a session store instance, and flagging <code>${</code> inside <code>html.models</code>.</li>
+<li>Fixed the deprecation checker telling apps to add an <code>enable</code> param to <code>clientViews</code> when it was set with <code>rooseveltConfig.ref</code>.</li>
+<li>Fixed the deprecation checker looking for the old <code>csrfSecret.json</code> in <code>secrets/</code> instead of the app's <code>secretsPath</code>.</li>
+<li>Fixed the deprecation checker treating a folder such as <code>staticsOld</code> as the statics folder in nodemon config, and missing a nodemon config that watches the whole app directory.</li>
+<li>Fixed <code>roosevelt-migrate-config</code> writing a <code>roosevelt.config.js</code> that would not load when a string value contained a newline or other control character, or an invalid or wrong ref when a templated value contained a backtick, backslash or stray <code>${</code>.</li>
+<li>Fixed <code>roosevelt-migrate-config</code> writing a <code>roosevelt.config.js</code> beside an existing <code>rooseveltConfig.js</code>, which silently stopped the existing config from being read. It now refuses instead.</li>
+<li>Fixed the <code>html.minifier.options</code> docs listing a <code>removeComments: true</code> default that Roosevelt does not set.</li>
+<li>Fixed the debug markup writing the error message, the stack trace, and the route list into the page without escaping them, and writing the request's details into its inline script in a way that a <code>&lt;/script&gt;</code> anywhere in them, such as in the URL, could end early.</li>
+<li>Fixed the default error pages writing the URL and the host they were requested at into the page without escaping them.</li>
+<li>Fixed the default error pages mangling debug markup that contained <code>$'</code>, <code>$`</code>, or <code>$&amp;</code>, which a string replacement treats as special.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="0347">0.34.7</h2>
 <ul>
 <li>Fixed <code>minifyHtmlAttributes</code> throwing away the markup <code>progressively-enhance-web-components</code> writes for web components.</li>
 <li>Fixed static pages failing to include a template from the app's views, such as <code>&lt;include src="layouts/main"&gt;</code> in Teddy, when they were built before any request had been served.</li>

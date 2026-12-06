@@ -1,0 +1,70 @@
+<include src="layouts/main">
+<arg pageTitle>HTML attribute minifier — Changelog</arg>
+<arg pageId>minify-html-attributes-html-attribute-minifier-—-changelog</arg>
+<arg pageContent><article><h2 id="113">1.1.3</h2>
+<ul>
+<li>Added warnings for files that are skipped because they are not valid UTF-8 or are larger than <code>maxFileSize</code>.</li>
+<li>Changed JS so that it only follows names your HTML or CSS defines. A string assigned to some object's <code>id</code>, such as <code>user.id = 'admin'</code>, is no longer renamed.</li>
+<li>Changed <code>data-*</code> replacements to lowercase only. HTML attribute names ignore case, so once there were more than 26 of them, <code>data-a</code> and <code>data-A</code> collided and <code>element.dataset</code> stopped finding the uppercase ones.</li>
+<li>Changed <code>exemptStylesheets</code> to also keep every class and ID matched by a substring attribute selector in those stylesheets, like <code>[class^="col-"]</code>.</li>
+<li>Fixed implicit global variable renaming breaking JS:<ul>
+<li>Shorthand properties like <code>{ foo }</code> lost their key; they are now expanded to <code>{ foo: a }</code>.</li>
+<li><code>import.meta</code> and <code>new.target</code> were treated as variables.</li>
+<li>A global declared in one script, or assigned with <code>window.foo =</code> or without a declaration, was mistaken for an element in another script or another inline <code>&lt;script&gt;</code>.</li>
+<li>A renamed ID could become a reserved word such as <code>do</code>, the name of a global another script uses, a name the browser already defines, or a name the same file declares.</li>
+<li>Browser globals like <code>name</code>, <code>status</code>, and <code>event</code> are now protected along with many more built-ins.</li>
+<li>Class field values like <code>class A { el = foo }</code> were not followed.</li></ul></li>
+<li>Fixed a variable holding a selector being traced when a parameter or another binding with the same name shadows it, or when it is reassigned through destructuring or a loop.</li>
+<li>Fixed a <code>//</code> comment containing an apostrophe in Less or Sass hiding the next selector from renaming.</li>
+<li>Fixed Sass <code>#{…}</code> and Less <code>@{…}</code> interpolation being read as part of a class name. Names sharing the visible part of an interpolated name now keep their spelling.</li>
+<li>Fixed Less and Sass <code>&amp;-suffix</code> selectors breaking the parent rule. The parent class and every name built from it now keep their spelling.</li>
+<li>Fixed Less mixin calls like <code>.rounded;</code> failing to compile after the rule they call was renamed. Names called as mixins now keep their spelling.</li>
+<li>Fixed SVG <code>url(#id)</code> references in <code>fill</code>, <code>stroke</code>, <code>clip-path</code>, <code>mask</code>, <code>filter</code>, <code>marker-*</code>, and <code>style</code> attributes, and in stylesheets, not following a renamed ID.</li>
+<li>Fixed <code>[class^=…]</code>, <code>[class$=…]</code>, <code>[class*=…]</code>, and <code>[class|=…]</code> selectors (and their <code>id</code> equivalents) silently no longer matching. Every name they match now keeps its spelling.</li>
+<li>Fixed <code>[attr|=value]</code> being parsed as a namespaced attribute.</li>
+<li>Fixed byte order marks being removed from rewritten files.</li>
+<li>Fixed symbolic links to files and directories being skipped.</li>
+<li>Improved performance on pages with many <code>&lt;script&gt;</code> and <code>&lt;style&gt;</code> tags.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="112">1.1.2</h2>
+<ul>
+<li>Added <code>exemptScripts</code> param, the counterpart of <code>exemptStylesheets</code> for scripts this module is not handed, such as a library bundled in from <code>node_modules</code>.</li>
+<li>Added <code>idReferenceAttributes</code> param, for attributes whose value is an ID that a library defines. Their values are renamed along with the IDs they point at.</li>
+<li>Added warnings for class values this module has to leave alone because a template builds them, such as <code>class="flash {type}"</code>, and for class attributes a template writes from inside another attribute. Either stops matching a renamed class in your CSS or JS without any error, so they are reported through <code>onWarning</code> whenever a class is renamed.</li>
+<li>Fixed <code>popovertarget</code>, <code>commandfor</code>, and <code>interestfor</code> not following a renamed ID, which broke popovers and invoker buttons, and <code>&lt;output for&gt;</code> only following the first of the IDs it lists.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="111">1.1.1</h2>
+<ul>
+<li>Fixed <code>CHANGELOG.md</code>, <code>CONFIGURATION.md</code>, and <code>USAGE.md</code> being omitted from the published npm package.</li>
+</ul>
+<h2 id="110">1.1.0</h2>
+<ul>
+<li>Breaking: Renamed the <code>extraAttributes</code> param to <code>renameAttributeValues</code>, since it renames the attribute's value rather than its name. Passing the old name now does nothing.</li>
+<li>Added <code>onWarning</code> param, called for everything this module could not safely rename.</li>
+<li>Added <code>exemptStylesheets</code> param, for vendored stylesheets outside your <code>cssDir</code> that cannot be rewritten. Every name they define is exempted, so markup using a third party theme's classes keeps working.</li>
+<li>Added <code>htmlExtensions</code>, <code>cssExtensions</code>, <code>jsExtensions</code>, and <code>maxFileSize</code> params.</li>
+<li>Added <code>disableGlobalVariableReplacements</code> param.</li>
+<li>Added <code>minifyHtmlAttributes.lastRun</code> exposes the name map, warnings, and file count from the last run.</li>
+<li>Added support for Less and Sass stylesheets.</li>
+<li>Added better error handling.</li>
+<li>Changed <code>data-*</code> handling to rename the attribute name rather than its value, which is what the documentation always described. Values like <code>data-count="5"</code> are no longer corrupted.</li>
+<li>Fixed files containing non-ASCII character in their first 512 bytes being misdetected as binary and skipped entirely.</li>
+<li>Fixed various bugs with renaming selectors.</li>
+<li>Improved performance.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="102">1.0.2</h2>
+<ul>
+<li>Fixed a crash caused by not populating the <code>exemptNames</code> param.</li>
+</ul>
+<h2 id="101">1.0.1</h2>
+<ul>
+<li>Added option to exempt specific values from being renamed.</li>
+<li>Fixed a bug that caused <code>name</code> attributes to be improperly renamed.</li>
+</ul>
+<h2 id="100">1.0.0</h2>
+<ul>
+<li>Initial commit.</li>
+</ul></article></arg></include>

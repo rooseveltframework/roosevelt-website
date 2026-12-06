@@ -1,0 +1,68 @@
+<include src="layouts/main">
+<arg pageTitle>Roosevelt logger — Changelog</arg>
+<arg pageId>roosevelt-logger-roosevelt-logger-—-changelog</arg>
+<arg pageContent><article><h2 id="201">2.0.1</h2>
+<ul>
+<li>Changed the <code>prefix</code> param so that setting it to <code>true</code> or another non-string value uses the default prefix for the log type.</li>
+<li>Fixed a bug where the first two arguments of a log with a prefix would be printed with no space between them, e.g. <code>logger.error('Failed to load', 'config.json')</code> printed <code>❌  Failed to loadconfig.json</code>.</li>
+<li>Fixed a bug where changing one logger's <code>params</code> would also change the config of every other logger in the same process.</li>
+<li>Fixed a bug where giving a log method the same name as one of the logger's own properties or methods (e.g. <code>silent</code>) would break the logger. These names are now reserved and rejected with an error.</li>
+<li>Fixed a bug where setting <code>prefix</code> to <code>null</code> would use the default prefix instead of disabling it, as documented.</li>
+<li>Fixed a bug where a configured prefix with surrounding whitespace was not recognized when passed as the first argument to a log, so it was printed twice.</li>
+<li>Fixed a bug where calling <code>createLogMethod()</code> with no config would throw.</li>
+<li>Fixed a bug where logging a lone emoji with prefixes disabled printed a blank line.</li>
+<li>Fixed a trailing space from the end of every log.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="200">2.0.0</h2>
+<ul>
+<li>Breaking: Dropped Node 20 support.</li>
+<li>Breaking: <code>roosevelt-logger</code> is no longer based on Winston. Accordingly, removed the <code>winston</code>, <code>winstonInstance</code>, and <code>transports</code> properties from the logger instance. Logging is now toggled with the <code>silent</code> property, which <code>enableLogging()</code> and <code>disableLogging()</code> continue to set for you.</li>
+<li>Breaking: the <code>color</code> param now accepts the format names supported by <code>util.styleText</code> (the keys of <code>util.inspect.colors</code>) rather than those of <code>@colors/colors</code>. Most names are shared between the two, but a few differ, e.g. <code>brightRed</code> is now <code>redBright</code>. An unsupported color name falls back to the default color for the log type instead of crashing. Colors are now suppressed when the target stream is not a TTY, when <code>NO_COLOR</code> is set, or when <code>FORCE_COLOR</code> is set to <code>0</code>.</li>
+<li>Fixed a bug where log methods created with <code>createLogMethod()</code> ignored the <code>enablePrefix</code> param and never displayed their prefix.</li>
+<li>Fixed a bug where log methods created with <code>createLogMethod()</code> were written to the wrong place in the logger config.</li>
+<li>Fixed a bug where calling a log method with no arguments would print <code>undefined</code>.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="101">1.0.1</h2>
+<ul>
+<li>Fixed crash.</li>
+</ul>
+<h2 id="100">1.0.0</h2>
+<ul>
+<li>Refactored the code.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="023">0.2.3</h2>
+<ul>
+<li>Dropped Node 10 and Node 12 support</li>
+<li>Updated various dependencies<ul>
+<li>Migrated colors to @colors/colors</li></ul></li>
+<li>Migrated from Travis to GitHub Actions</li>
+</ul>
+<h2 id="022">0.2.2</h2>
+<ul>
+<li>Fixed bug which caused whitespace at the end of a log to be removed.</li>
+<li>Better docs.</li>
+<li>CI improvements.</li>
+<li>Various dependencies bumped.</li>
+</ul>
+<h2 id="021">0.2.1</h2>
+<ul>
+<li>Fixed bug where disabling prefix would chop off more than the prefix.</li>
+<li>CI improvements.</li>
+<li>Various dependencies bumped.</li>
+</ul>
+<h2 id="020">0.2.0</h2>
+<ul>
+<li>Module fully refactored, including some breaking API changes, such as:<ul>
+<li>Changed to class-based instantiation:<ul>
+<li>Added <code>enableLogger()</code> and <code>disableLogger()</code> methods.</li>
+<li>Added <code>enablePrefix()</code> and <code>disablePrefix()</code> methods.</li>
+<li>Added <code>createLogMethod()</code> method.</li></ul></li>
+<li>Other smaller changes to the API as well. See README.</li></ul></li>
+</ul>
+<h2 id="010">0.1.0</h2>
+<ul>
+<li>Initial version.</li>
+</ul></article></arg></include>

@@ -2,8 +2,9 @@ html, html.light {
   body#design-philosophy {
     blockquote {
       margin: 15px 0 15px 15px;
-      background-color: #dedede;
-      border-radius: 25px;
+      background-color: var(--paper-deep);
+      border: 1px var(--rule-soft) solid;
+      border-radius: 4px;
       float: right;
       width: 100%; // mobile design
       padding: 10px 0;
@@ -40,7 +41,7 @@ html, html.light {
       }
 
       p.roosevelt {
-        background-color: #acc;
+        background-color: #c5d0c8;
         float: left;
         clear: both;
         position: relative;
@@ -53,14 +54,14 @@ html, html.light {
           left: 10px;
           width: 20px;
           height: 20px;
-          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" preserveAspectRatio="none"><path d="M10 10 L20 10 L10 20 Z" fill="%23acc"/></svg>');
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" preserveAspectRatio="none"><path d="M10 10 L20 10 L10 20 Z" fill="%23c5d0c8"/></svg>');
           background-repeat: no-repeat;
           background-size: contain;
         }
       }
 
       p.taft {
-        background-color: #cac;
+        background-color: #e2c8bd;
         float: right;
         clear: both;
         position: relative;
@@ -73,7 +74,7 @@ html, html.light {
           right: 10px;
           width: 20px;
           height: 20px;
-          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" preserveAspectRatio="none"><path d="M10 10 L0 10 L10 20 Z" fill="%23cac"/></svg>');
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" preserveAspectRatio="none"><path d="M10 10 L0 10 L10 20 Z" fill="%23e2c8bd"/></svg>');
           background-repeat: no-repeat;
           background-size: contain;
         }
@@ -107,21 +108,21 @@ html, html.light {
 @mixin dark-mode {
   body#design-philosophy {
     blockquote {
-      background-color: #333;
+      background-color: var(--paper-deep);
 
       p.roosevelt {
-        background-color: #5a6a6a;
+        background-color: #3c4a43;
 
         &::after {
-          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" preserveAspectRatio="none"><path d="M10 10 L20 10 L10 20 Z" fill="%235a6a6a"/></svg>');
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" preserveAspectRatio="none"><path d="M10 10 L20 10 L10 20 Z" fill="%233c4a43"/></svg>');
         }
       }
 
       p.taft {
-        background-color: #675767;
+        background-color: #5c4038;
 
         &::after {
-          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" preserveAspectRatio="none"><path d="M10 10 L0 10 L10 20 Z" fill="%23675767"/></svg>');
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" preserveAspectRatio="none"><path d="M10 10 L0 10 L10 20 Z" fill="%235c4038"/></svg>');
         }
       }
     }

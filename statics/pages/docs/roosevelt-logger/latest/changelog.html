@@ -1,7 +1,20 @@
 <include src="layouts/main">
 <arg pageTitle>Roosevelt logger — Changelog</arg>
 <arg pageId>roosevelt-logger-roosevelt-logger-—-changelog</arg>
-<arg pageContent><article><h2 id="200">2.0.0</h2>
+<arg pageContent><article><h2 id="201">2.0.1</h2>
+<ul>
+<li>Changed the <code>prefix</code> param so that setting it to <code>true</code> or another non-string value uses the default prefix for the log type.</li>
+<li>Fixed a bug where the first two arguments of a log with a prefix would be printed with no space between them, e.g. <code>logger.error('Failed to load', 'config.json')</code> printed <code>❌  Failed to loadconfig.json</code>.</li>
+<li>Fixed a bug where changing one logger's <code>params</code> would also change the config of every other logger in the same process.</li>
+<li>Fixed a bug where giving a log method the same name as one of the logger's own properties or methods (e.g. <code>silent</code>) would break the logger. These names are now reserved and rejected with an error.</li>
+<li>Fixed a bug where setting <code>prefix</code> to <code>null</code> would use the default prefix instead of disabling it, as documented.</li>
+<li>Fixed a bug where a configured prefix with surrounding whitespace was not recognized when passed as the first argument to a log, so it was printed twice.</li>
+<li>Fixed a bug where calling <code>createLogMethod()</code> with no config would throw.</li>
+<li>Fixed a bug where logging a lone emoji with prefixes disabled printed a blank line.</li>
+<li>Fixed a trailing space from the end of every log.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="200">2.0.0</h2>
 <ul>
 <li>Breaking: Dropped Node 20 support.</li>
 <li>Breaking: <code>roosevelt-logger</code> is no longer based on Winston. Accordingly, removed the <code>winston</code>, <code>winstonInstance</code>, and <code>transports</code> properties from the logger instance. Logging is now toggled with the <code>silent</code> property, which <code>enableLogging()</code> and <code>disableLogging()</code> continue to set for you.</li>

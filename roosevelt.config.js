@@ -13,7 +13,8 @@ module.exports = {
     enable: true,
     baseUrl: 'https://rooseveltframework.org',
     file: true, // github pages serves the docs folder without roosevelt, so the sitemap and robots.txt are written into it
-    staticPages: false // the pages to list are picked out by sitemapUrls in test-server.js, which leaves out the old versions of the docs and the redirect pages
+    staticPages: false, // the pages to list are picked out by sitemapUrls in test-server.js, which leaves out the old versions of the docs and the redirect pages
+    robotsTxt: 'statics/robots.txt' // it already has the line pointing to the sitemap, near the top rather than after the drawing, where roosevelt would add it
   },
   css: {
     sourcePath: 'css',
@@ -105,9 +106,8 @@ module.exports = {
       dest: rooseveltConfig.ref(param => `${param.publicFolder}/images`)
     },
     {
-      // copied rather than given to the sitemap's robotsTxt param, because roosevelt only writes a robots.txt into the public folder when there is none there yet, so later edits to the source would never reach it
-      source: rooseveltConfig.ref(param => `${param.staticsRoot}/robots.txt`),
-      dest: rooseveltConfig.ref(param => `${param.publicFolder}/robots.txt`)
+      source: rooseveltConfig.ref(param => `${param.staticsRoot}/fonts`),
+      dest: rooseveltConfig.ref(param => `${param.publicFolder}/fonts`)
     }
   ]
 }

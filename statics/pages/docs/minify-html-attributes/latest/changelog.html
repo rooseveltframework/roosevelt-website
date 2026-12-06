@@ -1,7 +1,33 @@
 <include src="layouts/main">
 <arg pageTitle>HTML attribute minifier — Changelog</arg>
 <arg pageId>minify-html-attributes-html-attribute-minifier-—-changelog</arg>
-<arg pageContent><article><h2 id="112">1.1.2</h2>
+<arg pageContent><article><h2 id="113">1.1.3</h2>
+<ul>
+<li>Added warnings for files that are skipped because they are not valid UTF-8 or are larger than <code>maxFileSize</code>.</li>
+<li>Changed JS so that it only follows names your HTML or CSS defines. A string assigned to some object's <code>id</code>, such as <code>user.id = 'admin'</code>, is no longer renamed.</li>
+<li>Changed <code>data-*</code> replacements to lowercase only. HTML attribute names ignore case, so once there were more than 26 of them, <code>data-a</code> and <code>data-A</code> collided and <code>element.dataset</code> stopped finding the uppercase ones.</li>
+<li>Changed <code>exemptStylesheets</code> to also keep every class and ID matched by a substring attribute selector in those stylesheets, like <code>[class^="col-"]</code>.</li>
+<li>Fixed implicit global variable renaming breaking JS:<ul>
+<li>Shorthand properties like <code>{ foo }</code> lost their key; they are now expanded to <code>{ foo: a }</code>.</li>
+<li><code>import.meta</code> and <code>new.target</code> were treated as variables.</li>
+<li>A global declared in one script, or assigned with <code>window.foo =</code> or without a declaration, was mistaken for an element in another script or another inline <code>&lt;script&gt;</code>.</li>
+<li>A renamed ID could become a reserved word such as <code>do</code>, the name of a global another script uses, a name the browser already defines, or a name the same file declares.</li>
+<li>Browser globals like <code>name</code>, <code>status</code>, and <code>event</code> are now protected along with many more built-ins.</li>
+<li>Class field values like <code>class A { el = foo }</code> were not followed.</li></ul></li>
+<li>Fixed a variable holding a selector being traced when a parameter or another binding with the same name shadows it, or when it is reassigned through destructuring or a loop.</li>
+<li>Fixed a <code>//</code> comment containing an apostrophe in Less or Sass hiding the next selector from renaming.</li>
+<li>Fixed Sass <code>#{…}</code> and Less <code>@{…}</code> interpolation being read as part of a class name. Names sharing the visible part of an interpolated name now keep their spelling.</li>
+<li>Fixed Less and Sass <code>&amp;-suffix</code> selectors breaking the parent rule. The parent class and every name built from it now keep their spelling.</li>
+<li>Fixed Less mixin calls like <code>.rounded;</code> failing to compile after the rule they call was renamed. Names called as mixins now keep their spelling.</li>
+<li>Fixed SVG <code>url(#id)</code> references in <code>fill</code>, <code>stroke</code>, <code>clip-path</code>, <code>mask</code>, <code>filter</code>, <code>marker-*</code>, and <code>style</code> attributes, and in stylesheets, not following a renamed ID.</li>
+<li>Fixed <code>[class^=…]</code>, <code>[class$=…]</code>, <code>[class*=…]</code>, and <code>[class|=…]</code> selectors (and their <code>id</code> equivalents) silently no longer matching. Every name they match now keeps its spelling.</li>
+<li>Fixed <code>[attr|=value]</code> being parsed as a namespaced attribute.</li>
+<li>Fixed byte order marks being removed from rewritten files.</li>
+<li>Fixed symbolic links to files and directories being skipped.</li>
+<li>Improved performance on pages with many <code>&lt;script&gt;</code> and <code>&lt;style&gt;</code> tags.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="112">1.1.2</h2>
 <ul>
 <li>Added <code>exemptScripts</code> param, the counterpart of <code>exemptStylesheets</code> for scripts this module is not handed, such as a library bundled in from <code>node_modules</code>.</li>
 <li>Added <code>idReferenceAttributes</code> param, for attributes whose value is an ID that a library defines. Their values are renamed along with the IDs they point at.</li>

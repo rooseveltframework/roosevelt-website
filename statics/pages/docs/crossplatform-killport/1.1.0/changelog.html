@@ -1,0 +1,50 @@
+<include src="layouts/main">
+<arg pageTitle>Crossplatform killport — Changelog</arg>
+<arg pageId>crossplatform-killport-crossplatform-killport-—-changelog</arg>
+<arg pageContent><article><h2 id="110">1.1.0</h2>
+<ul>
+<li>Added <code>--graceful</code> flag to send <code>SIGTERM</code> before resorting to <code>SIGKILL</code>.</li>
+<li>Added <code>--timeout</code> flag. Killport now waits until the port has actually been released before exiting.</li>
+<li>Added <code>-h</code> and <code>--help</code> flags.</li>
+<li>Added a Node.js API: <code>require('crossplatform-killport')</code> now exports a <code>killport(port, options)</code> function instead of running the command line program.</li>
+<li>Added a fallback to <code>ss</code> on Linux systems that do not have <code>lsof</code> installed.</li>
+<li>Changed the message logged when nothing is listening to "No process found listening on port".</li>
+<li>Changed error messages to no longer include stack traces.</li>
+<li>Fixed killport exiting with code <code>0</code> when it failed to free the port. It now exits with code <code>1</code>.</li>
+<li>Fixed unknown options and extra arguments being silently ignored.</li>
+<li>Fixed processes connected to the port, rather than listening on it, being killed. Previously, killing port 443 would also kill your browser.</li>
+<li>Fixed ports below 1024 failing with a permission error before any attempt to kill the process.</li>
+<li>Fixed processes listening only on <code>127.0.0.1</code> being reported as not running on some systems.</li>
+<li>Fixed port detection on Windows systems set to languages other than English.</li>
+<li>Fixed port numbers like <code>0x1F90</code>, <code>1e3</code> and <code>8080.0</code> being accepted.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="104">1.0.4</h2>
+<ul>
+<li>Added ability to supply the port number before the <code>--silent</code> flag as well as after it.</li>
+<li>Fixed a crash that occurred when a port number outside of the valid 1-65535 range was supplied.</li>
+<li>Fixed a bug on Windows that prevented processes listening on addresses other than <code>0.0.0.0</code>, such as IPv6 addresses, from being killed.</li>
+<li>Fixed a bug causing duplicate PIDs reported for the same port to killed more than once.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="103">1.0.3</h2>
+<ul>
+<li>Fixed a bug that caused port detection to not properly handle port termination for both IPv4 and IPv6 addresses.</li>
+<li>Fixed a bug that prevented some processes from being killed.</li>
+<li>Added <code>-v</code>, <code>-version</code>, and <code>--version</code> flags to see version.</li>
+<li>Added tests.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="102">1.0.2</h2>
+<ul>
+<li>The script will now throw a better error when you don't have permission to kill the process.</li>
+</ul>
+<h2 id="101">1.0.1</h2>
+<ul>
+<li>Made the script a bit more aggressive in its attempt to kill the process.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="100">1.0.0</h2>
+<ul>
+<li>Initial version.</li>
+</ul></article></arg></include>

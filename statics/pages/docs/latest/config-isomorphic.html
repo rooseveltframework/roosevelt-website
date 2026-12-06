@@ -10,6 +10,7 @@
 <li>Can also be set declaratively by putting a <code>// roosevelt-blocklist</code> comment at the top of any controller file.</li></ul></li>
 <li><code>allowlist</code> <em>[Object of Arrays]</em>: List of JS files to create mapped to which controller files to expose.<ul>
 <li>Example: <code>{ "mainPages.js": ["index.js", "about.js"] }</code></li>
+<li>Each list can also be a single glob string, such as <code>"pages/*"</code>.</li>
 <li>Can also be set declaratively by putting a <code>// roosevelt-allowlist file_path</code> comment at the top of any controller file.</li></ul></li>
 <li><code>defaultBundle</code> <em>[String]</em>: File name for the default JS controller bundle.</li>
 <li><code>output</code> <em>[String]</em>: Subdirectory within <code>buildFolder</code> to write JS controller bundles to.</li></ul></li>
@@ -102,6 +103,7 @@ module.exports = async (req, res) =&gt; {
 <li>Can also be set declaratively by putting a <code>&lt;!-- roosevelt-blocklist --&gt;</code> tag at the top of any template.</li></ul></li>
 <li><code>allowlist</code> <em>[Object of Arrays]</em>: List of JS files to create mapped to which view files to expose.<ul>
 <li>Example: <code>{ "mainPages.js": ["baseLayout.html", "footer.html"] }</code></li>
+<li>Each list can also be a single glob string, such as <code>"pages/*"</code>.</li>
 <li>Can also be set declaratively by putting a <code>&lt;!-- roosevelt-allowlist file_path --&gt;</code> tag at the top of any template.</li></ul></li>
 <li><code>defaultBundle</code> <em>[String]</em>: File name for the default JS view bundle.</li>
 <li><code>output</code> <em>[String]</em>: Subdirectory within <code>buildFolder</code> to write JS view bundles to.</li>

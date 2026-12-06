@@ -165,7 +165,18 @@ app.listen(port, () =&gt; {
   &lt;!-- whatever you wrote here is what stays here --&gt;
 &lt;/word-count&gt;</code></pre>
 <p>Alternatively, if a <code>&lt;template shadowrootmode&gt;</code> exists in your custom element invocation, that will also cause this library to ignore it.</p>
-<p>This library will also apply the <code>data-enhanced</code> attribute to any custom element it enhances to prevent re-enhancing on a second pass. </p>
+<p>This library will also apply the <code>data-enhanced</code> attribute to any custom element it enhances to prevent re-enhancing on a second pass.</p>
+<p>The element itself is left exactly as written, but other invocations nested inside it that are not marked are still enhanced.</p>
+<p>An invocation is also left alone wherever a browser would not render it as an element: inside an HTML comment, inside a <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;textarea&gt;</code> or <code>&lt;title&gt;</code>, and inside a plain <code>&lt;template&gt;</code> (including the <code>&lt;template&gt;</code> that defines a component, which your component's JavaScript clones as it was written). An invocation inside a <code>&lt;template shadowrootmode&gt;</code> is rendered by the browser, so it is enhanced.</p>
+<h3 id="what-counts-as-a-component-definition">What counts as a component definition</h3>
+<p>Only a <code>&lt;template&gt;</code> whose <code>id</code> is a valid custom element name is treated as a component: it must start with a lowercase letter, contain a hyphen, and contain no uppercase letters, the same rules <code>customElements.define</code> enforces. So <code>&lt;template id="word-count"&gt;</code> defines <code>&lt;word-count&gt;</code>, while a <code>&lt;template id="header"&gt;</code> or <code>&lt;template id="row"&gt;</code> used for some other purpose is ignored rather than being applied to every <code>&lt;header&gt;</code> or <code>&lt;row&gt;</code>.</p>
+<p>If the same <code>id</code> is defined in more than one file, the one in the file that comes last alphabetically by path is used, and a warning is logged.</p>
+<p>A component's template can invoke other components, and each of those is enhanced as part of it. A component that invokes itself, directly or through another component, would expand forever, so the inner invocation is left for the component's JavaScript to render (and marked <code>data-enhanced</code>), and a warning is logged.</p>
+<h3 id="attribute-values-are-escaped">Attribute values are escaped</h3>
+<p>The value of an attribute is written into the component's markup as text, so <code>label="Tom &amp;amp; Jerry"</code> or <code>label="say &amp;quot;hi&amp;quot;"</code> comes out as that text rather than as broken markup. If you need markup inside a component, pass it as slotted child content instead of through an attribute.</p>
+<p>Values are not escaped for CSS or JavaScript, so avoid putting a <code>${templateLiteral}</code> inside a <code>&lt;style&gt;</code> or <code>&lt;script&gt;</code> element unless you control the attribute's value.</p>
+<h3 id="template-language-syntax-inside-an-invocations-opening-tag">Template language syntax inside an invocation's opening tag</h3>
+<p>Each invocation is read by an HTML parser, so template language syntax written <em>between the attributes</em> of an invocation's opening tag will not survive. For example, <code>&lt;word-count {if hidden}hidden{/if}&gt;</code> is read as attributes named <code>{if</code>, <code>hidden}hidden{</code> and <code>if}</code>. Template syntax inside an attribute value (<code>text="{story}"</code>) or in the element's children is fine. If you need a conditional attribute, put the condition around the whole element instead.</p>
 <h3 id="writing-the-frontend-javascript">Writing the frontend JavaScript</h3>
 <p>Then, once the frontend JavaScript takes over, the web component can be progressively enhanced into the JS-driven version.</p>
 <p>Here's an example implementation for the frontend JS side:</p>
@@ -176,13 +187,20 @@ app.listen(port, () =&gt; {
 
     // add the markup of the component if it is not already populated
     if (!this.shadow.childElementCount) {
-      const markup = document.createElement('div')
-      markup.appendChild(document.getElementById('word-count').content.cloneNode(true))
+      const markup = document.getElementById('word-count').content.cloneNode(true)
 
       // fill in its ${templateLiterals} from this element's attributes
-      for (const attrib of this.attributes) markup.innerHTML = markup.innerHTML.replace(new RegExp(`\\$\\{${attrib.name}\\}`, 'gi'), attrib.value)
+      //
+      // the text and attribute values are set directly rather than by editing markup, so that a value holding a quote or an angle bracket is written as text instead of being parsed as html
+      const fill = text =&gt; text.replace(/\$\{([^}]+)\}/g, (literal, name) =&gt; this.getAttribute(name) ?? literal)
+      const walker = document.createTreeWalker(markup, window.NodeFilter.SHOW_ELEMENT | window.NodeFilter.SHOW_TEXT)
+      while (walker.nextNode()) {
+        const node = walker.currentNode
+        if (node.nodeType === window.Node.TEXT_NODE) node.data = fill(node.data)
+        else for (const attrib of node.attributes) attrib.value = fill(attrib.value)
+      }
 
-      this.shadow.append(...markup.childNodes)
+      this.shadow.append(markup)
     }
 
     const textarea = this.shadow.querySelector('textarea')

@@ -47,7 +47,7 @@ document.querySelectorAll('.teddy-live-demo').forEach((form) => {
   const iframe = document.createElement('iframe')
   iframe.setAttribute('sandbox', '')
   form.querySelector('fieldset').appendChild(iframe)
-  form.querySelector('iframe').srcdoc = `<style>body { font-family: sans-serif; padding: 15px; color: ${window.theme === 'dark' ? '#fff;' : '#000;'} }</style><body>` + 'Click the "Render" button. Rendered template output will go here.' + '</body>'
+  form.querySelector('iframe').srcdoc = window.liveDemoStyle() + '<body>Click the "Render" button. Rendered template output will go here.</body>'
   form.querySelector('menu button').addEventListener('click', (event) => {
     event.preventDefault()
     let json
@@ -58,7 +58,7 @@ document.querySelectorAll('.teddy-live-demo').forEach((form) => {
       window.alert('Teddy could not parse your JSON data! Please ensure it is valid JSON data.')
     }
     try {
-      teddy.setTemplate('live-demo', `<style>body { font-family: sans-serif; padding: 15px; color: ${window.theme === 'dark' ? '#fff;' : '#000;'} }</style><body>` + form.querySelector('.template').value + '</body>' || '') // capture style again in case theme has changed
+      teddy.setTemplate('live-demo', window.liveDemoStyle() + '<body>' + form.querySelector('.template').value + '</body>') // capture style again in case theme has changed
       if (form.querySelector('.other-template')) teddy.setTemplate('other-template', form.querySelector('.other-template').value || '')
       form.querySelector('iframe').srcdoc = teddy.render('live-demo', json)
     } catch (e) {
