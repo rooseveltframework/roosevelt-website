@@ -26,11 +26,13 @@
 <li>Inline CSS code in <code>&lt;style&gt;</code> tags that references any renamed attributes.</li>
 <li>Inline JS code in <code>&lt;script&gt;</code> tags that references any renamed attributes.</li>
 <li>Markup in <code>&lt;script type="text/template"&gt;</code> tags and similar.</li>
-<li>Inline JS code in event handler attributes like <code>onclick</code>, <code>onmouseover</code>, etc that references any renamed attributes.</li></ul></li>
+<li>Inline JS code in event handler attributes like <code>onclick</code>, <code>onmouseover</code>, etc that references any renamed attributes.</li>
+<li>SVG <code>url(#someId)</code> references in <code>fill</code>, <code>stroke</code>, <code>clip-path</code>, <code>mask</code>, <code>filter</code>, <code>marker-start</code>, <code>marker-mid</code>, <code>marker-end</code>, and <code>style</code> attributes.</li></ul></li>
 <li>In CSS files and inline CSS code:<ul>
 <li>Class and ID selectors, including inside functional pseudo-classes like <code>:not()</code>, <code>:is()</code>, and <code>:has()</code>.</li>
 <li>Attribute selectors: <code>[data-*]</code> attribute names, and the values in <code>[class="…"]</code>, <code>[class~="…"]</code>, <code>[id="…"]</code>, and any <code>renameAttributeValues</code> attributes you configured.</li>
-<li>Selectors reached through <code>@extend</code>.</li></ul></li>
+<li>Selectors reached through <code>@extend</code>.</li>
+<li><code>url(#someId)</code> references to renamed IDs.</li></ul></li>
 <li>In JS files and inline JS code:<ul>
 <li>Selector strings passed to <code>querySelector</code>, <code>querySelectorAll</code>, <code>closest</code>, and <code>matches</code>.</li>
 <li><code>getElementById</code> and <code>getElementsByClassName</code> arguments.</li>
@@ -43,7 +45,8 @@
 <li>Inline HTML in the JS assigned to <code>innerHTML</code> or <code>outerHTML</code>, or passed to <code>insertAdjacentHTML</code> or <code>document.write</code>.</li>
 <li>Inline CSS in the JS passed to <code>CSSStyleSheet.replaceSync</code> or <code>insertRule</code>.</li>
 <li>The implicit global variables browsers create for elements with an <code>id</code>.</li>
-<li>Any of the above assembled out of template literals, string concatenation, or a variable holding a string literal.</li></ul></li></ul></li>
+<li>Any of the above assembled out of template literals, string concatenation, or a variable holding a string literal.</li></ul></li></ul>
+<p>JS only ever follows names your HTML or CSS defines. A name that only appears in JS is left alone.</p></li>
 </ul>
 <h3 id="caveats">Caveats</h3>
 <p>The renames this module can make are limited to the references it can actually see. In particular:</p>
@@ -52,9 +55,9 @@
 <li><strong>JS strings are only rewritten where the context proves they are selectors.</strong> A string that merely happens to match a class name like a module path, a cookie name, a sentence, a media query is left alone.</li>
 <li><strong>Stylesheets outside your <code>cssDir</code> are not renamed.</strong> If you <code>@import</code> a third party stylesheet from <code>node_modules</code>, the class names it defines cannot be renamed in it, while your HTML using those classes would be. Point the <code>exemptStylesheets</code> param at those files and every name they define is left alone on your side of the fence too.</li>
 <li><strong>Scripts outside your <code>jsDir</code> are not renamed either.</strong> A library bundled in from <code>node_modules</code> may look up its own class names or read <code>data-*</code> attributes from your markup, and it would stop finding them once your markup was renamed. Point the <code>exemptScripts</code> param at its files and every class, ID, and <code>data-*</code> name it uses is left alone.</li>
-<li><strong>Preprocessor selectors built with <code>&amp;</code> cannot be renamed.</strong> In Less and Sass, <code>.block { &amp;-element { … } }</code> produces a <code>.block-element</code> class that never appears literally in your source. This module warns when it sees this pattern and leaves the selector alone.</li>
-<li><strong>Less and Sass mixins are left alone</strong>, since <code>.mixin()</code> is a function call rather than a selector.</li>
-<li><strong>Substring attribute selectors are left alone.</strong> <code>[data-x^="foo"]</code> has to keep matching every value that starts with <code>foo</code>, and this module cannot know what those are. The attribute name is still renamed; the value is not.</li>
+<li><strong>Preprocessor selectors built with <code>&amp;</code> or interpolation cannot be renamed.</strong> In Less and Sass, <code>.block { &amp;-element { … } }</code> produces a <code>.block-element</code> class that never appears literally in your source. This module warns when it sees this pattern and keeps both <code>block</code> and <code>block-element</code> at their original spelling. Interpolated names like <code>.icon-#{$name}</code> work the same way: every class starting with <code>icon-</code> keeps its spelling.</li>
+<li><strong>Less and Sass mixins are left alone</strong>, since <code>.mixin()</code> is a function call rather than a selector. A rule called as a mixin, like <code>.rounded;</code>, keeps its name everywhere.</li>
+<li><strong>Substring attribute selectors are left alone.</strong> <code>[data-x^="foo"]</code> has to keep matching every value that starts with <code>foo</code>, and this module cannot know what those are. The attribute name is still renamed; the value is not. For <code>class</code> and <code>id</code>, as in <code>[class^="col-"]</code>, every class or ID the selector matches keeps its spelling instead.</li>
 <li><strong>The indented Sass syntax (<code>.sass</code>) is not supported</strong>, only the braced dialects.</li>
 </ul>
 <p>When this module cannot safely rename something, it says so rather than guessing. Pass an <code>onWarning</code> callback to hear about it.</p>

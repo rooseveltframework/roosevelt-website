@@ -1,0 +1,232 @@
+<include src="layouts/main">
+<arg pageTitle>SSR web components — Usage</arg>
+<arg pageId>progressively-enhance-web-components-ssr-web-components-—-usage</arg>
+<arg pageContent><article><p>We will demo this technique end-to-end using a <code>&lt;word-count&gt;</code> component that counts the number of words a user types into a <code>&lt;textarea&gt;</code>.</p>
+<p>Suppose the intended use of the <code>&lt;word-count&gt;</code> component looks like this:</p>
+<pre><code class="html language-html">&lt;word-count text="Once upon a time... " id="story"&gt;
+  &lt;p slot="description"&gt;Type your story in the box above!&lt;/p&gt;
+&lt;/word-count&gt;</code></pre>
+<p>And suppose also that you have an Express application with templates loaded into <code>mvc/views</code>.</p>
+<p>To leverage this module's progressive enhancement technique, you will need to define this component using a <code>&lt;template&gt;</code> element in any one of your templates as follows:</p>
+<pre><code class="html language-html">&lt;template id="word-count"&gt;
+  &lt;style&gt;
+    div {
+      position: relative;
+    }
+    textarea {
+      margin-top: 35px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    span {
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  &lt;/style&gt;
+  &lt;div&gt;
+    &lt;textarea rows="10" cols="50" name="${id}" id="${id}"&gt;${text}&lt;/textarea&gt;
+    &lt;slot name="description"&gt;&lt;/slot&gt;
+    &lt;span class="word-count"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+<p><em>Note: Any <code>${templateLiterals}</code> present in the template markup will be replaced with attribute values from the custom element invocation. More on that below.</em></p>
+<p>Then, in your Express application:</p>
+<pre><code class="javascript language-javascript">const fs = require('fs-extra')
+const path = require('path')
+
+const viewsDir = path.join('mvc', 'views')
+const preprocessedViewsDir = path.join('mvc', '.preprocessed_views')
+
+// load progressively-enhance-web-components.js
+const editedFiles = require('progressively-enhance-web-components')({
+  templatesDir: viewsDir
+})
+
+// copy unmodified templates to a modified templates directory
+fs.copySync(viewsDir, preprocessedViewsDir)
+
+// update the relevant templates
+for (const file in editedFiles) {
+  fs.writeFileSync(path.join(preprocessedViewsDir, path.relative(viewsDir, file)), editedFiles[file])
+}
+
+// configure express
+const express = require('express')
+const app = express()
+app.engine('html', require('teddy').__express) // set teddy as view engine that will load html files
+app.set('views', preprocessedViewsDir) // set template dir
+app.set('view engine', 'html') // set teddy as default view engine
+
+// start the server
+const port = 3000
+app.listen(port, () =&gt; {
+  console.log(`🎧 express sample app server is running on http://localhost:${port}`)
+})</code></pre>
+<p><em>Note: The above example uses the <a href="https://rooseveltframework.org/docs/teddy">Teddy</a> templating system, but you can use any templating system you like.</em></p>
+<p>In the above sample Express application, the <code>mvc/views</code> folder is copied to <code>mvc/.preprocessed_views</code>, then any template files in there will be updated to replace any uses of <code>&lt;word-count&gt;</code> with a more progressive enhancement-friendly version of <code>&lt;word-count&gt;</code> instead.</p>
+<p>What that version looks like depends on the mode. There are three modes: <code>light</code>, <code>shadow</code>, and <code>both</code>. You can declare a mode with the <code>mode</code> attribute in your template element:</p>
+<pre><code class="html language-html">&lt;template id="word-count" mode="shadow"&gt;</code></pre>
+<p>Or set <code>mode</code> as a param instead to change the default for every component at once.</p>
+<p>Whichever mode is used, the <code>${templateLiterals}</code> in the definition are replaced with the attribute values of the invocation, which is how the <code>name</code> attribute, the <code>id</code> attribute and the contents of the <code>&lt;textarea&gt;</code> come to be filled in below. The <code>&lt;template&gt;</code> element defining the component is also left in the page in every mode, so a component created in JavaScript still has something to render from.</p>
+<h3 id="modes">Modes</h3>
+<h4 id="both"><code>both</code></h4>
+<p>The default. The component's markup is written into a <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootmode">declarative shadow root</a>, and a copy of it is kept beside that as fallback content. So a web component in your templates that looks like this:</p>
+<pre><code class="html language-html">&lt;word-count text="Once upon a time... " id="story"&gt;
+  &lt;p slot="description"&gt;Type your story in the box above!&lt;/p&gt;
+&lt;/word-count&gt;</code></pre>
+<p>Will be replaced with this:</p>
+<pre><code class="html language-html">&lt;word-count text="Once upon a time... " id="story" data-enhanced&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;style&gt;
+      div {
+        position: relative;
+      }
+
+      textarea {
+        margin-top: 35px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      span {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+    &lt;/style&gt;
+    &lt;div&gt;
+      &lt;textarea rows="10" cols="50" name="story" id="story"&gt;Once upon a time... &lt;/textarea&gt;
+      &lt;slot name="description"&gt;&lt;/slot&gt;
+      &lt;span class="word-count"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+  &lt;div slot="pewc-fallback"&gt;
+    &lt;textarea rows="10" cols="50" name="story" id="story"&gt;Once upon a time... &lt;/textarea&gt;
+    &lt;span class="word-count"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;p slot="description"&gt;Type your story in the box above!&lt;/p&gt;
+&lt;/word-count&gt;</code></pre>
+<p>This mode is the default because it is the most progressive enhancement-friendly: it is the only one that renders the component before any JavaScript loads whatever the browser supports, and where declarative shadow DOM is supported what it renders is the finished component, styled and with its slots filled, rather than a stand-in that appears unstyled and is then replaced. The tradeoff is it serves the most verbose amount of markup to the page, but that cost is trivial, especially when taking compression into consideration.</p>
+<h4 id="shadow"><code>shadow</code></h4>
+<p>The declarative shadow root alone, with no fallback copy:</p>
+<pre><code class="html language-html">&lt;word-count text="Once upon a time... " id="story" data-enhanced&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;style&gt;
+      div {
+        position: relative;
+      }
+
+      textarea {
+        margin-top: 35px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      span {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+    &lt;/style&gt;
+    &lt;div&gt;
+      &lt;textarea rows="10" cols="50" name="story" id="story"&gt;Once upon a time... &lt;/textarea&gt;
+      &lt;slot name="description"&gt;&lt;/slot&gt;
+      &lt;span class="word-count"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+
+  &lt;p slot="description"&gt;Type your story in the box above!&lt;/p&gt;
+&lt;/word-count&gt;</code></pre>
+<p>Smaller, and worth choosing for a component whose content nobody would miss before the JavaScript loads, such as a tab bar or a toggle. The cost is that a browser which does not support declarative shadow DOM renders nothing at all, an unsupported <code>&lt;template&gt;</code> being inert. The same is true of anything that parses HTML without building shadow roots, such as a crawler that does not run a browser engine.</p>
+<h4 id="light"><code>light</code></h4>
+<p>The fallback markup alone, written into the light DOM:</p>
+<pre><code class="html language-html">&lt;word-count text="Once upon a time... " id="story" data-enhanced&gt;
+  &lt;div&gt;
+    &lt;textarea rows="10" cols="50" name="story" id="story"&gt;Once upon a time... &lt;/textarea&gt;
+    &lt;span class="word-count"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p slot="description"&gt;Type your story in the box above!&lt;/p&gt;
+&lt;/word-count&gt;</code></pre>
+<p>This displays to users with JavaScript disabled in every browser, but it is unstyled, the content given to a slot is not projected into it, and once the component upgrades the markup is shadowed and stays in the DOM unused.</p>
+<h3 id="how-to-ensure-a-custom-element-you-want-left-untouched-by-this-library-is-ignored">How to ensure a custom element you want left untouched by this library is ignored</h3>
+<p>Apply a <code>data-enhanced</code> attribute:</p>
+<pre><code class="html language-html">&lt;word-count text="Once upon a time... " id="story" data-enhanced&gt;
+  &lt;!-- whatever you wrote here is what stays here --&gt;
+&lt;/word-count&gt;</code></pre>
+<p>Alternatively, if a <code>&lt;template shadowrootmode&gt;</code> exists in your custom element invocation, that will also cause this library to ignore it.</p>
+<p>This library will also apply the <code>data-enhanced</code> attribute to any custom element it enhances to prevent re-enhancing on a second pass.</p>
+<p>The element itself is left exactly as written, but other invocations nested inside it that are not marked are still enhanced.</p>
+<p>An invocation is also left alone wherever a browser would not render it as an element: inside an HTML comment, inside a <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;textarea&gt;</code> or <code>&lt;title&gt;</code>, and inside a plain <code>&lt;template&gt;</code> (including the <code>&lt;template&gt;</code> that defines a component, which your component's JavaScript clones as it was written). An invocation inside a <code>&lt;template shadowrootmode&gt;</code> is rendered by the browser, so it is enhanced.</p>
+<h3 id="what-counts-as-a-component-definition">What counts as a component definition</h3>
+<p>Only a <code>&lt;template&gt;</code> whose <code>id</code> is a valid custom element name is treated as a component: it must start with a lowercase letter, contain a hyphen, and contain no uppercase letters, the same rules <code>customElements.define</code> enforces. So <code>&lt;template id="word-count"&gt;</code> defines <code>&lt;word-count&gt;</code>, while a <code>&lt;template id="header"&gt;</code> or <code>&lt;template id="row"&gt;</code> used for some other purpose is ignored rather than being applied to every <code>&lt;header&gt;</code> or <code>&lt;row&gt;</code>.</p>
+<p>If the same <code>id</code> is defined in more than one file, the one in the file that comes last alphabetically by path is used, and a warning is logged.</p>
+<p>A component's template can invoke other components, and each of those is enhanced as part of it. A component that invokes itself, directly or through another component, would expand forever, so the inner invocation is left for the component's JavaScript to render (and marked <code>data-enhanced</code>), and a warning is logged.</p>
+<h3 id="attribute-values-are-escaped">Attribute values are escaped</h3>
+<p>The value of an attribute is written into the component's markup as text, so <code>label="Tom &amp;amp; Jerry"</code> or <code>label="say &amp;quot;hi&amp;quot;"</code> comes out as that text rather than as broken markup. If you need markup inside a component, pass it as slotted child content instead of through an attribute.</p>
+<p>Values are not escaped for CSS or JavaScript, so avoid putting a <code>${templateLiteral}</code> inside a <code>&lt;style&gt;</code> or <code>&lt;script&gt;</code> element unless you control the attribute's value.</p>
+<h3 id="template-language-syntax-inside-an-invocations-opening-tag">Template language syntax inside an invocation's opening tag</h3>
+<p>Each invocation is read by an HTML parser, so template language syntax written <em>between the attributes</em> of an invocation's opening tag will not survive. For example, <code>&lt;word-count {if hidden}hidden{/if}&gt;</code> is read as attributes named <code>{if</code>, <code>hidden}hidden{</code> and <code>if}</code>. Template syntax inside an attribute value (<code>text="{story}"</code>) or in the element's children is fine. If you need a conditional attribute, put the condition around the whole element instead.</p>
+<h3 id="writing-the-frontend-javascript">Writing the frontend JavaScript</h3>
+<p>Then, once the frontend JavaScript takes over, the web component can be progressively enhanced into the JS-driven version.</p>
+<p>Here's an example implementation for the frontend JS side:</p>
+<pre><code class="javascript language-javascript">class WordCount extends window.HTMLElement {
+  connectedCallback () { // called whenever a new instance of this element is inserted into the dom
+    // this.shadowRoot will exist already, except in light mode or for an element created in javascript
+    this.shadow = this.shadowRoot || this.attachShadow({ mode: 'open' })
+
+    // add the markup of the component if it is not already populated
+    if (!this.shadow.childElementCount) {
+      const markup = document.getElementById('word-count').content.cloneNode(true)
+
+      // fill in its ${templateLiterals} from this element's attributes
+      //
+      // the text and attribute values are set directly rather than by editing markup, so that a value holding a quote or an angle bracket is written as text instead of being parsed as html
+      const fill = text =&gt; text.replace(/\$\{([^}]+)\}/g, (literal, name) =&gt; this.getAttribute(name) ?? literal)
+      const walker = document.createTreeWalker(markup, window.NodeFilter.SHOW_ELEMENT | window.NodeFilter.SHOW_TEXT)
+      while (walker.nextNode()) {
+        const node = walker.currentNode
+        if (node.nodeType === window.Node.TEXT_NODE) node.data = fill(node.data)
+        else for (const attrib of node.attributes) attrib.value = fill(attrib.value)
+      }
+
+      this.shadow.append(markup)
+    }
+
+    const textarea = this.shadow.querySelector('textarea')
+
+    // function for updating the word count
+    const updateWordCount = () =&gt; {
+      this.shadow.querySelector('span').textContent = `Words: ${textarea.value.trim().split(/\s+/g).filter(a =&gt; a.trim().length &gt; 0).length}`
+    }
+
+    // update count when textarea content changes
+    textarea.addEventListener('input', updateWordCount)
+    updateWordCount() // update it on load as well
+  }
+}
+
+window.customElements.define('word-count', WordCount) // define the new element</code></pre>
+<h3 id="sample-app">Sample app</h3>
+<p>The sample app takes the default mode, so you can see each half of it working. See an end-to-end demo by running it:</p>
+<ul>
+<li><code>cd sampleApps/express</code></li>
+<li><code>npm ci</code></li>
+<li><code>cd ../../</code></li>
+<li><code>npm run express-sample</code><ul>
+<li>Or <code>npm run sample</code></li>
+<li>Or <code>cd</code> into <code>sampleApps/express</code> and run <code>npm ci</code> and <code>npm start</code></li></ul></li>
+<li>Go to <a href="http://localhost:3000">http://localhost:3000</a><ul>
+<li>The page with the web component is located at <a href="http://localhost:3000/pageWithForm">http://localhost:3000/pageWithForm</a></li></ul></li>
+</ul>
+<p>Look at <code>mvc/.preprocessed_views/pageWithForm.html</code> to see what the invocation was turned into. Then turn JavaScript off and load the page again: the component still renders, still has its styles, and still shows the content given to its slot, because the browser's parser built the shadow root without being asked to run anything. Only the word counter is missing, that being the part JavaScript is there for.</p></article></arg></include>

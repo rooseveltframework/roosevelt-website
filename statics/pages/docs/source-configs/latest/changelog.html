@@ -1,7 +1,24 @@
 <include src="layouts/main">
 <arg pageTitle>Source Configs — Changelog</arg>
 <arg pageId>source-configs-source-configs-—-changelog</arg>
-<arg pageContent><article><h2 id="201">2.0.1</h2>
+<arg pageContent><article><h2 id="210">2.1.0</h2>
+<ul>
+<li>Breaking: Fixed overly aggressive typecasting. A config whose <code>default</code> is a non-empty string is no longer typecast, so a value like <code>'01234'</code> or <code>'true'</code> stays a string instead of becoming <code>1234</code> or <code>true</code>. Configs with any other default, an empty string default, or no default are typecast as before.</li>
+<li>Breaking: Fixed user-defined function key order bug. User-defined functions now run after the other configs at their level are sourced, so they can read siblings declared after them. Previously those siblings were <code>undefined</code>.</li>
+<li>Fixed a security bug that caused <code>safelyPrintSchema</code> to print <code>secret</code> configs nested in groups unmasked.</li>
+<li>Fixed a security bug that caused <code>printHelp</code> to print the default value of <code>secret</code> configs.</li>
+<li>Fixed a bug that caused <code>printHelp</code> to leave out configs nested in groups.</li>
+<li>Fixed a bug that caused <code>printHelp</code> to print object defaults as <code>[object Object]</code>. They are now printed as JSON.</li>
+<li>Fixed a bug that ignored the documented <code>'envVar'</code> and <code>'commandLineArg'</code> string names for the built-in sources.</li>
+<li>Fixed a bug that caused enums to reject valid numeric or boolean values supplied as strings, e.g. from environment variables, because enums were checked before typecasting.</li>
+<li>Fixed a bug that caused enums to reject array configs whose entries were all valid values.</li>
+<li>Fixed a bug that ignored a single short command line flag given as a string, e.g. <code>commandLineArg: '-p'</code>.</li>
+<li>Fixed a crash when a custom source is <code>null</code>.</li>
+<li>Fixed a crash or stack overflow when a schema entry is <code>null</code> or a string other than <code>'user-defined function'</code>. Schema entries that aren't an object or a function are now logged as errors and set to <code>null</code>.</li>
+<li>Fixed a bug that caused source-configs to add a <code>sources</code> property to the options object passed in.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="201">2.0.1</h2>
 <ul>
 <li>Implemented a better fix for the bug that caused the config returned by a <code>transform</code> function to be discarded, so a transform that builds a new config now works as well as one that mutates the config it was given. A transform that returns nothing continues to work as before.</li>
 </ul>

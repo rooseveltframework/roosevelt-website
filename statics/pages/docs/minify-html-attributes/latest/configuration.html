@@ -23,7 +23,7 @@
 <pre><code class="javascript language-javascript">  renameAttributeValues: ['custom-attr'] // &lt;p custom-attr="someName"&gt; becomes &lt;p custom-attr="a"&gt;</code></pre>
 <ul>
 <li><code>exemptNames</code> <em>[Array of Strings]</em>: Any names you want exempt from renaming. No other name will be given a replacement that collides with one of these. Default <code>[]</code>.</li>
-<li><code>exemptStylesheets</code> <em>[Array of Strings]</em>: Paths to stylesheets, or directories of them, that this module is not allowed to edit. Typically a dependency theme you pull in with <code>@import</code> from <code>node_modules</code>. Every class and ID they define is added to <code>exemptNames</code>, so your markup keeps using the names those stylesheets expect. Default <code>[]</code>.</li>
+<li><code>exemptStylesheets</code> <em>[Array of Strings]</em>: Paths to stylesheets, or directories of them, that this module is not allowed to edit. Typically a dependency theme you pull in with <code>@import</code> from <code>node_modules</code>. Every class and ID they define is added to <code>exemptNames</code>, as is every class and ID matched by a substring selector in them like <code>[class^="col-"]</code>, so your markup keeps using the names those stylesheets expect. Default <code>[]</code>.</li>
 </ul>
 <pre><code class="javascript language-javascript">  exemptStylesheets: ['node_modules/some-css-framework/dist/framework.css']</code></pre>
 <ul>
@@ -38,16 +38,16 @@
 <li><code>disableClassReplacements</code> <em>[Boolean]</em>: Don't rename <code>class</code> attributes. Default: <code>false</code>.</li>
 <li><code>disableIdReplacements</code> <em>[Boolean]</em>: Don't rename <code>id</code> attributes. Default: <code>false</code>.</li>
 <li><code>disableDataReplacements</code> <em>[Boolean]</em>: Don't rename <code>data-*</code> attributes. Default: <code>false</code>.</li>
-<li><code>disableGlobalVariableReplacements</code> <em>[Boolean]</em>: Don't rename the implicit global variables browsers create for elements with an <code>id</code>. Only undeclared identifiers that match a real element ID are ever renamed, but set this if your JS reads globals that are defined by a script this module cannot see. Default: <code>false</code>.</li>
+<li><code>disableGlobalVariableReplacements</code> <em>[Boolean]</em>: Don't rename the implicit global variables browsers create for elements with an <code>id</code>. Only undeclared identifiers that match a real element ID, and that no script this module can see declares or assigns as a global, are ever renamed. Set this if your JS reads globals that are defined by a script this module cannot see and have not listed in <code>exemptScripts</code>. Default: <code>false</code>.</li>
 </ul>
 <h3 id="which-files-get-read">Which files get read</h3>
 <ul>
 <li><code>htmlExtensions</code> <em>[Array of Strings]</em>: Only read files with these extensions in <code>htmlDir</code> as HTML. By default every text file in <code>htmlDir</code> is read as HTML, which suits template directories where the files may have no extension at all.</li>
 <li><code>cssExtensions</code> <em>[Array of Strings]</em>: Extensions to read as stylesheets. Default <code>['.css', '.less', '.scss']</code>.</li>
 <li><code>jsExtensions</code> <em>[Array of Strings]</em>: Extensions to read as JavaScript. Default <code>['.js', '.mjs', '.cjs']</code>.</li>
-<li><code>maxFileSize</code> <em>[Number]</em>: Skip files larger than this many bytes. Default <code>16777216</code> (16 MB).</li>
+<li><code>maxFileSize</code> <em>[Number]</em>: Skip files larger than this many bytes, with a warning. Default <code>16777216</code> (16 MB).</li>
 </ul>
-<p>Binary files, files that are not valid UTF-8, hidden files, and files inside hidden directories are always skipped.</p>
+<p>Binary files, files that are not valid UTF-8, hidden files, and files inside hidden directories are always skipped. Skipping a file that is not valid UTF-8, or a binary file in <code>cssDir</code> or <code>jsDir</code>, produces a warning, since its names would still be renamed everywhere else. Symbolic links to files and directories are followed.</p>
 <h3 id="reporting">Reporting</h3>
 <ul>
 <li><code>onWarning</code> <em>[Function]</em>: Called with a string for each thing this module could not safely rename, and for each file it could not parse. Use it to surface these in your build output.</li>

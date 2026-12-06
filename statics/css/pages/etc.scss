@@ -7,9 +7,10 @@ form.teddy-live-demo {
     margin-bottom: 0;
   }
 
+  // the rendered output is ruled off with a dashed line, on the brighter paper of the fields beside it, and the document in it is set in the site's type and colors by main.js
   iframe {
-    border: 2px #999 dashed;
-    border-radius: 25px;
-    background-color: rgb(255 255 255 / 100%);
+    border: 1px var(--ink-soft) dashed;
+    border-radius: 4px;
+    background-color: var(--paper-bright);
   }
 }

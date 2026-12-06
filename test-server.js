@@ -366,6 +366,12 @@ function onBeforeStatics (app) {
   // the pages outside the docs tree, such as the splash page and the contributors list, link to the newest docs, so their navigation is built the way those docs' own pages build theirs
   app.get('htmlModels')['*'] = {
     currentVersion,
+
+    // a link to the docs of each version of roosevelt, for the version picker in the homepage's masthead
+    //
+    // it's the same list of versions the docs pages' own version pickers offer, ending in the link to the older versions on github
+    rooseveltLatest: versions.roosevelt[0].replace(' (latest)', ''),
+    rooseveltVersions: Object.fromEntries(versions.roosevelt.map(version => [version, version === 'Older...' ? 'https://github.com/rooseveltframework/roosevelt/commits/main/README.md' : `/docs/${version.includes('latest') ? 'latest' : version}/`])),
     splitConfigDocs: compareVersions(versions.roosevelt[0].replace(' (latest)', ''), '0.32.0') >= 0,
     configSubpages,
     splitSemanticFormsDocs: semanticFormsSubpages.length > 0 && compareVersions(versions['semantic-forms'][0].replace(' (latest)', ''), '5.3.6') >= 0,

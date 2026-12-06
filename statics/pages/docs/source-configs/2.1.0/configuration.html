@@ -1,0 +1,60 @@
+<include src="layouts/main">
+<arg pageTitle>Source Configs — Configuration</arg>
+<arg pageId>source-configs-source-configs-—-configuration</arg>
+<arg pageContent><article><h2 id="api">API</h2>
+<ul>
+<li><p><code>logging</code> <em>[Boolean]</em>: Whether or not source-configs will log to console. Default: <code>true</code>.</p></li>
+<li><p><code>sources</code> <em>[Array of Strings]</em>: An array of sources that can be a mix of built-in sources and custom source objects in order of priority.</p>
+<ul>
+<li>Built-in sources can be referenced in multiple ways:<ul>
+<li>Command line: <code>"command line"</code> or <code>"commandLineArg"</code>.</li>
+<li>Environment variable: <code>"environment variable"</code> or <code>"envVar"</code>.</li></ul></li></ul></li>
+</ul>
+<p>Default:</p>
+<pre><code class="javascript language-javascript">[
+  'command line',
+  'environment variable'
+]</code></pre>
+<p>Supply an object to add custom sources:</p>
+<pre><code class="javascript language-javascript">[
+  'command line',
+  'environment variable',
+  { custom: 'object' }
+]</code></pre>
+<ul>
+<li><p><code>suggestions</code> <em>[Boolean]</em>: Whether or not source-configs will warn about configs supplied by a custom source object that your schema doesn't define, suggesting the configs a misspelling most likely meant. Default: <code>true</code>.</p>
+<ul>
+<li>For example, given a schema that defines <code>timeout</code>, supplying <code>timout</code> in a custom source object will log:</li></ul></li>
+</ul>
+<pre><code>  Warning: Trying to set config.timout, but the schema does not define that config. Did you mean: timeout?</code></pre>
+<pre><code>- Only custom source objects are checked. Command line arguments and environment variables are not, because they routinely contain values that have nothing to do with your schema, so an unrecognized one there isn't evidence of a misspelling.</code></pre>
+<ul>
+<li><code>transform(config, commandLineArgs)</code> <em>[Function]</em>: A function that can be used to mutate your config after it has been parsed and sourced but before it gets returned by source-configs.<ul>
+<li><code>config</code> <em>[Object]</em>: The config after being parsed by source-configs.</li>
+<li><code>commandLineArgs</code> <em>[Object]</em>: CLI flags as parsed by <a href="https://www.npmjs.com/package/yargs-parser">yargs-parser</a>.</li></ul></li>
+</ul>
+<p>Example:</p>
+<pre><code class="javascript language-javascript">const sourceConfigs = require('source-configs')
+const schema = require('./your-schema-js-file.json')
+
+const config = sourceConfigs(schema, {
+  transform: (config, commandLineArgs) =&gt; {
+    // check for a cli flag that wouldn't normally translate into a config
+    if (commandLineArgs.switchPort === true) {
+      config.websocket.port = 43711
+    }
+    return config // return the config when done
+  }
+})
+
+// access that config configs
+console.log(config.websocket.port) // prints 43711</code></pre>
+<h3 id="properties-of-the-config">Properties of the config</h3>
+<p>In addition to the configs your schema declares, the config source-configs returns carries the following properties:</p>
+<ul>
+<li><code>commandLineArgs</code> <em>[Array]</em>: All command line arguments passed to your application, including those not listened for by your schema. Powered by <a href="https://www.npmjs.com/package/yargs-parser">yargs-parser</a>.</li>
+<li><code>yargsParser</code> <em>[Function]</em>: The instance of <a href="https://www.npmjs.com/package/yargs-parser">yargs-parser</a> that source-configs used to compile all command line arguments passed to your application.</li>
+<li><code>printHelp</code> <em>[Function]</em>: A function which will generate a help menu describing the command line arguments defined in the schema. Includes configs nested in groups, and masks the default of any config marked <code>secret</code>. Useful for if you want to define a <code>-h</code> or <code>--help</code> command line argument to print all available supported command line arguments. Just print <code>console.log(config.printHelp())</code> to print that information to your users.</li>
+<li><code>safelyPrintSchema</code> <em>[Function]</em>: A function which will print the fully post-processed schema to the console, but obscure any data that is marked as <code>secret</code>, including configs nested in groups.</li>
+<li><code>unknownConfigs</code> <em>[Array]</em>: The configs supplied by a custom source object that the schema doesn't define, each one an object with a <code>path</code> <em>[String]</em> and a <code>suggestions</code> <em>[Array of Strings]</em> listing the configs it most closely resembles, closest first. Empty when <code>suggestions</code> is set to <code>false</code>. These are non-enumerable, so they stay out of your config's own keys when it is iterated or serialized. If your schema declares a config by one of those names, the config you asked for wins and that property is not set.</li>
+</ul></article></arg></include>

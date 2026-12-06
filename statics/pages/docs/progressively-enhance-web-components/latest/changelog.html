@@ -1,7 +1,30 @@
 <include src="layouts/main">
 <arg pageTitle>SSR web components — Changelog</arg>
 <arg pageId>progressively-enhance-web-components-ssr-web-components-—-changelog</arg>
-<arg pageContent><article><h2 id="201">2.0.1</h2>
+<arg pageContent><article><h2 id="210">2.1.0</h2>
+<ul>
+<li>Breaking: Changed attribute values to be escaped when they are written into a component's markup. Previously a value was pasted into the markup as it was, so one holding a quote or an angle bracket broke the attribute or element it landed in, and an entity such as <code>&amp;lt;b&amp;gt;</code> came out as a real <code>&lt;b&gt;</code> element. Pass markup as slotted children rather than through an attribute.<ul>
+<li>Related: Fixed a value holding <code>$&amp;</code>, <code>$1</code> or similar being expanded as a replacement pattern, and an attribute name holding a character such as <code>.</code> filling in other template literals as well as its own (<code>${a.b}</code> matched <code>${axb}</code>). The browser example in USAGE.md and the sample app had the same problems and have been fixed the same way.</li></ul></li>
+<li>Breaking: Changed component definitions to only be recognized on a <code>&lt;template&gt;</code> whose <code>id</code> is a valid custom element name. Previously a <code>&lt;template id="header"&gt;</code> used for something else caused every <code>&lt;header&gt;</code> element to be "enhanced" with its contents.</li>
+<li>Changed jsdom's CSS parsing complaints to be silenced through a jsdom virtual console rather than by temporarily replacing <code>console.error</code>, which could also throw when something logged <code>null</code> or <code>undefined</code>.</li>
+<li>Changed files to be read in alphabetical order on every platform. When the same template <code>id</code> is defined more than once, which one is used no longer depends on the filesystem, and a warning is now logged.</li>
+<li>Changed hidden directories, such as <code>.git</code>, to be skipped like hidden files. Symbolic links are now followed, with protection against loops.</li>
+<li>Changed the module to throw a clear error when <code>templatesDir</code> is not given, rather than throwing an unhelpful <code>TypeError</code> when called with no params at all, or silently doing nothing when called without it.</li>
+<li>Fixed every file holding a non-ASCII character, such as an accented letter, a curly quote or an emoji, being treated as binary and silently skipped. A file is now treated as binary only when it has a null byte near its start or is not valid UTF-8.</li>
+<li>Fixed invocations inside HTML comments, inside <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;textarea&gt;</code> and <code>&lt;title&gt;</code> elements, and inside plain <code>&lt;template&gt;</code> elements being enhanced. Expanding one inside a <code>&lt;script&gt;</code> string broke the script.</li>
+<li>Fixed a component whose template invokes another component only having the inner one enhanced when it happened to be defined first. Nested components are now always enhanced. A component that invokes itself, directly or through another, is expanded one level and then left for its JavaScript to render, with a warning, rather than expanding forever.</li>
+<li>Fixed an invocation nested inside another of the same kind never being enhanced in <code>shadow</code> and <code>both</code> modes, the search for invocations stepping over everything the outer one held.</li>
+<li>Fixed one invocation that is never closed stopping every invocation after it in the same file from being enhanced.</li>
+<li>Fixed an element whose name only begins the same way as the one being enhanced, such as <code>&lt;/my-thing-two&gt;</code> inside <code>&lt;my-thing&gt;</code>, being taken as its closing tag.</li>
+<li>Fixed a self-closing invocation nested inside another of the same kind leaving the outer one unclosed.</li>
+<li>Fixed an apostrophe in an unquoted attribute, such as <code>&lt;my-thing don't&gt;</code>, being read as the start of a quoted value.</li>
+<li>Fixed a character that becomes longer when lowercased, such as <code>İ</code>, shifting every position after it and corrupting the output.</li>
+<li>Fixed <code>light</code> mode moving a slotted child that belongs to a nested custom element, or that sits inside another slotted child, to the top level of the component.</li>
+<li>Fixed the <code>data-enhanced=""</code> cleanup also rewriting matching text anywhere inside the enhanced element, not just on the element itself.</li>
+<li>Improved performance: each file is now scanned once for all components rather than once per component, one jsdom document is reused for every invocation, and a file is parsed as a document only if it contains a <code>&lt;template&gt;</code>.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="201">2.0.1</h2>
 <ul>
 <li>Altered the npm package to not include unnecessary files.</li>
 </ul>

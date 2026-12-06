@@ -1,85 +1,123 @@
+// the homepage is set like the front page of a newspaper: a masthead over a lead story, with the portrait beside it and the procession of cartoon teddys under it
+//
+// its masthead and nav column are the same as every other page's
 html, html.light {
   body#splash {
     > main {
-      background-image: url("/images/manyteddys_white.png");
-      background-size: contain;
-      background-position-y: bottom;
-      background-repeat: no-repeat;
-
-      > header {
-        > h2 {
-          flex: 1 1 395px;
-        }
+      // the nameplate is the title of the homepage as well, so it's set larger here than on the other pages
+      > header > h1 > a {
+        font-size: clamp(36px, 7vw, 84px);
       }
 
+      // the page is at least as tall as the window, and the procession of teddys sits at the bottom of the story, which fills whatever height is left, so on a screen taller than the story the teddys march along the bottom of the window, as they did on the old homepage
+      //
+      // on a wide screen the grid the nav column is placed on already stretches the story to fill the window; on a small one the page is laid out as a column that does the same, further down
       > div.content {
-        width: auto;
-        margin: 0;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        min-height: calc(60dvh - 70px);
-
-        nav#pages {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          right: 100%;
-        }
-
-        > article::before {
-          background-image: none;
-        }
-
         > article {
-          background-color: rgb(248 248 248 / 90%);
-          padding: 25px;
-          border-radius: 25px;
+          display: flex;
+          flex-direction: column;
+          padding: 0;
 
-          h1 {
-            font-size: 200%;
-            margin-top: 0;
-            margin-bottom: 50px;
-          }
+          // the lead story beside the portrait, with a rule between them
+          > div.hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            border-bottom: 1px var(--rule) solid;
 
-          u {
-            display: inline-block;
-            height: 43px;
-            text-decoration: none;
-            border-bottom: #0073e9 3px solid;
-          }
+            > div.lede {
+              padding: 30px 20px;
 
-          menu {
-            padding: 25px 0 0;
-            margin: 0 -15px;
+              // a short line over the headline, as a newspaper puts over its lead story
+              p.kicker {
+                margin: 0;
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--accent);
+              }
 
-            li:first-of-type {
-              float: left;
+              h2 {
+                margin: 10px 0 18px;
+                font-size: clamp(36px, 4.4vw, 60px);
+                font-weight: 900;
+                line-height: 1.02;
+
+                em {
+                  color: var(--accent);
+                }
+              }
+
+              > p:not(.kicker) {
+                margin: 0;
+                font-size: 19px;
+                line-height: 1.55;
+
+                // a drop cap
+                &::first-letter {
+                  float: left;
+                  padding: 6px 8px 0 0;
+                  font: 900 58px/0.8 "Playfair Display", Georgia, serif;
+                  color: var(--accent);
+                }
+              }
+
+              menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 14px;
+                margin: 28px 0 0;
+                padding: 0;
+
+                a.button-link {
+                  padding: 13px 24px;
+                  font-size: 15px;
+                }
+              }
             }
 
-            li:last-of-type {
-              float: right;
-            }
-          }
-        }
-
-        > img[src="/images/teddy.jpg"] {
-          margin-bottom: 25%;
-        }
-      }
-    }
-  }
-}
-
-@media (min-width: 330px) {
-  html, html.light, html.dark {
-    body#splash {
-      > main {
-        > div.content {
-          > article {
-            menu {
+            // the portrait is mounted like a press photo: a thin frame with a margin of paper inside it, and a caption under it
+            > figure {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
               margin: 0;
+              padding: 30px;
+
+              img {
+                display: block;
+                width: 300px;
+                padding: 6px;
+                border: 1px var(--rule) solid;
+                background-color: var(--paper);
+                filter: grayscale(1) contrast(1.15) sepia(0.25);
+              }
+
+              figcaption {
+                max-width: 300px;
+                margin-top: 10px;
+                font-size: 14px;
+                font-style: italic;
+                text-align: center;
+              }
             }
+          }
+
+          // the procession of teddys marches along under the story the whole width of the column, above a double rule
+          //
+          // the drawing's own background is a pale gray, which darkening the paper color with it lets the paper show through in place of, since the paper is the darker of the two everywhere but the lines
+          //
+          // it's blended with a background color of its own rather than with the page behind it, because the page's color is painted on the canvas, which mix-blend-mode doesn't blend with; the page's halftone is drawn under it as well, or the strip would stand out as a smoother patch of paper
+          > div.procession {
+            margin-top: auto;
+            aspect-ratio: 2235 / 675; // the drawing's own proportions, so that it fills the width of the column as it did on the old homepage
+            border-bottom: 3px var(--rule) double;
+            background-color: var(--paper);
+            background-image: url("/images/manyteddys_white.png"), radial-gradient(var(--grain) 1px, transparent 1px);
+            background-size: 100% auto, 4px 4px;
+            background-position: center bottom, 0 0;
+            background-repeat: no-repeat, repeat;
+            background-blend-mode: darken, normal;
           }
         }
       }
@@ -87,94 +125,60 @@ html, html.light {
   }
 }
 
-@media (min-width: 900px) {
+@media (max-width: 959px) {
+  html, html.light, html.dark {
+    body#splash {
+      > main {
+        display: flex;
+        flex-direction: column;
+
+        > div.content {
+          flex: 1 0 auto;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 640px) {
   html, html.light, html.dark {
     body#splash {
       > main {
         > div.content {
-          flex-direction: row;
-
           > article {
-            menu {
-              padding: 50px 15px 0;
+            > div.hero {
+              > div.lede {
+                padding: 40px 44px;
+
+                // the story is set in two columns with a rule between them
+                > p:not(.kicker) {
+                  columns: 2;
+                  column-gap: 28px;
+                  column-rule: 1px var(--rule-soft) solid;
+                }
+              }
             }
           }
+        }
+      }
+    }
+  }
+}
 
-          img[src="/images/teddy.jpg"] {
-            margin-left: 50px;
-            margin-right: 10px;
-            margin-bottom: 0;
+@media (min-width: 1200px) {
+  html, html.light, html.dark {
+    body#splash {
+      > main {
+        > div.content {
+          > article {
+            > div.hero {
+              grid-template-columns: 1.35fr 1fr;
+
+              > div.lede {
+                border-right: 1px var(--rule) solid;
+              }
+            }
           }
-        }
-      }
-    }
-  }
-}
-
-@media (min-width: 960px) {
-  html, html.light, html.dark {
-    body#splash {
-      button[commandfor="nav"] {
-        display: block;
-        bottom: -35px;
-      }
-
-      dialog[open] {
-        // reset dialog element to its normal values
-        margin: auto;
-        padding: 0 10px;
-        background: #fff;
-        box-shadow: 0 8px 16px rgb(0 0 0 / 50%);
-        display: block;
-        width: max-content;
-        height: auto;
-        border-radius: 15px;
-        margin-left: 5px;
-
-        form[method="dialog"] {
-          display: block;
-        }
-      }
-
-      > main {
-        > div.content {
-          margin: 0 5%;
-        }
-      }
-    }
-  }
-}
-
-@media (min-width: 1110px) {
-  html, html.light, html.dark {
-    body#splash {
-      > main {
-        > div.content {
-          margin: 0 10%;
-        }
-      }
-    }
-  }
-}
-
-@media (min-width: 1280px) {
-  html, html.light, html.dark {
-    body#splash {
-      > main {
-        > div.content {
-          margin: 0 15%;
-        }
-      }
-    }
-  }
-}
-
-@media (min-width: 1480px) {
-  html, html.light, html.dark {
-    body#splash {
-      > main {
-        > div.content {
-          margin: 0 20%;
         }
       }
     }
@@ -184,21 +188,19 @@ html, html.light {
 @mixin dark-mode {
   body#splash {
     > main {
-      background-image: url("/images/manyteddys_black.png");
-
       > div.content {
         > article {
-          background-color: rgb(11 11 11 / 75%);
+          > div.hero > figure img {
+            filter: grayscale(1) contrast(1.1) sepia(0.25) brightness(0.9);
+          }
 
-          u {
-            border-bottom: #0073e9 3px solid;
+          // the drawing's dark version has a near black background, which lightening the paper color with it lets the paper show through in place of
+          > div.procession {
+            background-image: url("/images/manyteddys_black.png"), radial-gradient(var(--grain) 1px, transparent 1px);
+            background-blend-mode: lighten, normal;
           }
         }
       }
-    }
-
-    dialog[open] {
-      background: #333;
     }
   }
 }

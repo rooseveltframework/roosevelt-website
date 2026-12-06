@@ -16,7 +16,7 @@
 <li><code>"development"</code>: Development mode.</li>
 <li><code>"production"</code>: Production mode.</li>
 <li>If no value is set, it will bundle in both modes.</li></ul></li></ul></li>
-<li><code>config</code>: <em>[Object or String]</em> The config to send to your bundler, in whatever format that bundler expects. Can also be a path to a config file relative to the app directory.</li></ul></li>
+<li><code>config</code>: <em>[Object or String]</em> The config to send to your bundler, in whatever format that bundler expects. Can also be a path to a config file, either absolute or relative to the app directory. Editing the config file, or any file of your app's it requires such as a shared <code>webpack.common.js</code>, rebuilds the bundle. A webpack or rspack config can also be an array of configs.</li></ul></li>
 <li><code>customBundlerFunction</code>: <em>[Function]</em> An async function to run instead of one of the bundlers above. Supply this if you want to use a bundler Roosevelt does not support natively.<ul>
 <li>Arguments provided:<ul>
 <li><code>bundle</code>: The bundle object supplied by Roosevelt.</li>
@@ -26,7 +26,7 @@
 <li><code>verbose</code> <em>[String]</em>: Enable verbose error handling.<ul>
 <li>Accepted values:<ul>
 <li><code>true</code>: Will print verbose logs to the console.</li>
-<li><code>"file"</code>: Will print verbose logs to the console and write them to a file for debugging.</li></ul></li></ul></li></ul></li>
+<li><code>"file"</code>: Will print verbose logs to the console and write the error, with its stack trace and any errors the bundler reported, to <code>jsBundlerError.txt</code> in the app directory for debugging.</li></ul></li></ul></li></ul></li>
 </ul>
 <p>Default when an app is created manually: <em>[Object]</em></p>
 <pre><code class="javascript language-javascript">{

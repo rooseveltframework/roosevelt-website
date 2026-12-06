@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="format-detection" content="telephone=no">
 
-    <!--! tells the browser the page has a light and a dark theme before any css has loaded, so someone whose os is in dark mode isn't shown a white page while it does -->
+    <!--! tells the browser the page has a light and a dark theme before any css has loaded, so someone whose OS is in dark mode isn't shown a white page while it does -->
     <meta name="color-scheme" content="light dark">
 
     <!--! puts the theme someone chose from the theme picker on the page before it's drawn, rather than waiting for global.js, which would show it in the os theme first and then switch -->
@@ -30,10 +30,8 @@
     <link rel="preload" href="/css/global.css" as="style">
     <link rel="preload" href="/js/global.js" as="script">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!--! nunito is the only one of these fonts the site uses -->
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
     <link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
@@ -64,39 +62,54 @@
   <body class="no-js" if-pageId true='id="{pageId}"'>
     <main>
       <header>
-        <h1><a href="/">Roosevelt</a></h1>
-        <h2>{pageTitle}</h2>
-        <div id="nav-search-wrapper">
-          <unless noVersionPicker>
-            <nav id="fancy-version-picker" hidden>
-              <form class="semanticForms">
-                <dl>
-                  <dt><label for="version">API version</label></dt>
-                  <dd><select id="version" selected-value="{currentPage}">
+        <div class="dateline">
+          <p class="version">
+            <unless noVersionPicker>
+              <span id="fancy-version-picker" hidden>
+                <label><abbr title="Version">Ver.</abbr>
+                  <select id="version" selected-value="{currentPage}" aria-label="Version">
                     <loop through="versions" key="version" val="link">
                       <option value="{link}">{version}</option>
                     </loop>
-                  </select></dd>
+                  </select>
+                </label>
+              </span>
+            </unless>
+            <if noVersionPicker>
+              <a href="/docs/latest/"><abbr title="Version">Ver.</abbr> {rooseveltLatest}</a>
+              <label hidden><abbr title="Version">Ver.</abbr>
+                <select id="masthead-version-picker" aria-label="Version">
+                  <loop through="rooseveltVersions" key="version" val="link">
+                    <option value="{link}">{version}</option>
+                  </loop>
+                </select>
+              </label>
+            </if>
+            <span class="established"><span class="separator" aria-hidden="true">·</span> <abbr title="Established">Est.</abbr> 2013</span>
+          </p>
+          <p>Free · Open source</p>
+          <div id="nav-search-wrapper">
+            <search hidden>
+              <form id="searchForm" action="https://github.com/search" method="get" class="semanticForms">
+                <dl>
+                  <dt><label for="search">Search</label></dt>
+                  <dd><input type="search" id="search" name="q" placeholder="e.g. Teddy" autocomplete="off"></dd>
                 </dl>
+                <menu class="visuallyHidden">
+                  <li><button type="submit" name="submit">Search</button></li>
+                </menu>
               </form>
-            </nav>
-          </unless>
-          <search hidden>
-            <form id="searchForm" action="https://github.com/search" method="get" class="semanticForms">
-              <dl>
-                <dt><label for="search">Search</label></dt>
-                <dd><input type="search" id="search" name="q" placeholder="e.g. Teddy" autocomplete="off"></dd>
-              </dl>
-              <menu class="visuallyHidden">
-                <li><button type="submit" name="submit">Search</button></li>
-              </menu>
-            </form>
-          </search>
+            </search>
+          </div>
         </div>
+        <h1><a href="/"><span class="visuallyHidden">The Roosevelt Framework</span><include src="nameplate"></include></a></h1>
+        <p class="motto">Trust-busting the merchants of complexity</p>
+        <unless frontPage>
+          <h2>{pageTitle}</h2>
+        </unless>
         <button command="show-modal" commandfor="nav" hidden>
           Site navigation
         </button>
-        <!--! only shown as part of the floating controls that appear once the nav links have scrolled away, so the css keeps it out of sight until the class lands on it -->
         <a href="#" id="floating-scroll-to-top"><span class="no-underline">🔝&nbsp;</span>Scroll to top</a>
       </header>
 
@@ -106,6 +119,11 @@
             <form method="dialog">
               <button>Close</button>
             </form>
+            <a href="/" class="publisher-mark">
+              <img src="/images/favicon-128x128.png" width="128" height="128" alt="" class="icon">
+              <img src="/images/logo_black.png" width="1431" height="237" alt="Roosevelt" class="light-mark">
+              <img src="/images/logo_white.png" width="1431" height="237" alt="Roosevelt" class="dark-mark">
+            </a>
             <include src="nav"></include>
           </dialog>
         </nav>

@@ -1,7 +1,18 @@
 <include src="layouts/main">
 <arg pageTitle>Express HTML validator — Changelog</arg>
 <arg pageId>express-html-validator-express-html-validator-—-changelog</arg>
-<arg pageContent><article><h2 id="111">1.1.1</h2>
+<arg pageContent><article><h2 id="112">1.1.2</h2>
+<ul>
+<li>Improved the error page to list warnings separately from errors, show every message on a line in that line's tooltip, and highlight multi-line constructs such as comments and scripts correctly.</li>
+<li>Changed routes defined with an array of paths to be exempt when any of those paths match <code>exceptions.routes</code>.</li>
+<li>Removed the original body's <code>ETag</code> from rewritten responses, and stopped pairing a 500 status with the original custom status message.</li>
+<li>Stopped validating responses with a <code>Content-Encoding</code> (e.g. compressed).</li>
+<li>Fixed a crash that took down the whole process when a validated route was defined with a regex or an array of paths.</li>
+<li>Fixed the error page breaking (and rendering part of the page live) when the page being validated contains a <code>&lt;/textarea&gt;</code>.</li>
+<li>Fixed <code>exceptions.routes</code> not matching routes defined on a router mounted under a path; the mount path is now included when matching.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="111">1.1.1</h2>
 <ul>
 <li>Improved error handling.</li>
 <li>Updated dependencies.</li>

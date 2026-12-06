@@ -1,5 +1,6 @@
 @use "../../node_modules/semantic-forms/dist/semantic-forms.css";
 @use "helpers";
+@use "fonts";
 @use "tooltips";
 
 // enable multi-page view transitions, but only for people who haven't asked their os to reduce motion
@@ -33,35 +34,123 @@ html.dark {
   }
 }
 
+// the palette: newsprint and ink, with one red for emphasis
+//
+// every color in the site's css comes from these, so the dark theme only has to say what each of them is at night rather than restyle each element
+//
+// --paper is the page, --paper-deep the header, nav column, and footer, --paper-bright the fields of forms, which are a little brighter than whatever they sit on so they stand out from it, --ink the text, --rule the lines printed between sections, --rule-soft the lighter lines inside them, --accent the red, --link the color of links in running text, --code-bg the background of code, and --grain the dots of the halftone texture over the paper
+html {
+  --paper: #f4eedf;
+  --paper-deep: #e8dfc8;
+  --paper-bright: #fcfaf4;
+  --ink: #1d1a16;
+  --ink-soft: #5b5246;
+  --rule: #1d1a16;
+  --rule-soft: #c8bb9e;
+  --accent: #9e2a1f;
+  --accent-hover: #c2382a;
+  --link: #8a2318;
+  --code-bg: #e7ddc4;
+  --grain: rgb(29 26 22 / 4%);
+}
+
+@mixin dark-palette {
+  --paper: #17150f;
+  --paper-deep: #221f18;
+  --paper-bright: #2e2a21;
+  --ink: #ebe3d0;
+  --ink-soft: #b0a68e;
+  --rule: #7a705e;
+  --rule-soft: #3d372c;
+  --accent: #e07a62;
+  --accent-hover: #f2a08b;
+  --link: #ee9580;
+  --code-bg: #2a261e;
+  --grain: rgb(235 227 208 / 3%);
+}
+
+html.dark {
+  @include dark-palette;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.dark, .light) {
+    @include dark-palette;
+  }
+}
+
+// semantic forms, which draws the live demos, the copy buttons, and the forms in the docs, is themed through variables, which are set here from the palette so its forms are printed on the same paper in the same ink as the rest of the site, in either theme
+//
+// semantic forms sets its own values in rules of no specificity, so these win over them in light and dark alike; the icons it draws as images in a fixed color, such as the search magnifier, are left to it, since it already picks the right one for each theme
+/* stylelint-disable custom-property-pattern -- these are semantic forms's own names, which are in camel case */
+form.semanticForms, table.semanticForms, .semanticFormsButton {
+  --semanticFormsFontFamily: "Source Serif 4", georgia, serif;
+  --semanticFormsBorderRadius: 4px; // squarer, like the rest of the page
+  --semanticFormsPageBgColor: var(--paper);
+  --semanticFormsFormBgColor: var(--paper-bright); // the fields, brighter than the page or fieldset they're on
+  --semanticFormsFormSubBgColor: var(--paper-deep);
+  --semanticFormsNestedInputBgColor: var(--paper-bright);
+  --semanticFormsTextColor: var(--ink);
+  --semanticFormsPlaceholderColor: var(--ink-soft);
+  --semanticFormsBorderColor: color-mix(in srgb, var(--ink) 30%, var(--paper));
+  --semanticFormsSubBorderColor: var(--rule-soft);
+  --semanticFormsFocusColor: var(--ink-soft);
+  --semanticFormsClearButtonColor: var(--ink);
+  --semanticFormsButtonGradientLight: var(--paper-bright);
+  --semanticFormsButtonGradientDark: color-mix(in srgb, var(--ink) 25%, var(--paper)); // also the color of a button's edge, so it's dark enough to show against the fieldsets
+  --semanticFormsScrollbarColor: var(--rule-soft);
+  --semanticFormsSwitchOnColor: var(--accent);
+  --semanticFormsSwitchOffColor: color-mix(in srgb, var(--ink) 30%, var(--paper));
+  --semanticFormsAutofillColor: var(--accent);
+  --semanticFormsTableBorder: 1px var(--rule-soft) solid;
+  --semanticFormsTableTitleColor: var(--paper-deep);
+  --semanticFormsTableHeaderColor: var(--paper-deep);
+  --semanticFormsTableOddColor: var(--paper);
+  --semanticFormsTableEvenColor: color-mix(in srgb, var(--paper-deep) 50%, var(--paper));
+}
+/* stylelint-enable custom-property-pattern */
+
 html, html.light { // default styles; light theme is also the default
   body {
-    font-family: Nunito, sans-serif;
-    background-color: #f8f8f8;
-    color: #000;
+    font-family: "Source Serif 4", Georgia, serif;
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--grain) 1px, transparent 1px); // a faint halftone, as if the page were printed
+    background-size: 4px 4px;
+    color: var(--ink);
     margin: 0;
     font-size: 110%;
 
-    // the fallback font shown until nunito has loaded is scaled to nunito's x-height (484 units of 1000), so that the text is close to the same size when the web font swaps in and the page barely reflows
+    // the fallback font shown until source serif has loaded is scaled to source serif's x-height (475 units of 1000), so that the text is close to the same size when the web font swaps in and the page barely reflows
     //
-    // nunito itself is unchanged by this, since 0.484 is its own ratio
-    font-size-adjust: 0.484;
+    // source serif itself is unchanged by this, since 0.475 is its own ratio
+    font-size-adjust: 0.475;
 
-    // monospace text isn't in nunito, so scaling it to nunito's x-height would only shrink it
-    code, kbd, samp, pre {
+    // monospace text isn't in source serif, so scaling it to source serif's x-height would only shrink it
+    //
+    // the headline face has its own x-height, so it is left at its natural size as well
+    code, kbd, samp, pre, h1, h2, h3 {
       font-size-adjust: none;
     }
 
+    h1, h2, h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
     ::selection {
-      background-color: #0073e9;
-      color: #fff;
+      background-color: var(--accent);
+      color: var(--paper);
     }
 
     a:link, a:visited {
-      color: #0038ce;
+      color: var(--link);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
     }
 
     a:active, a:hover {
-      color: #0073e9;
+      color: var(--accent-hover);
     }
 
     small.permalink {
@@ -97,21 +186,39 @@ html, html.light { // default styles; light theme is also the default
     }
 
     a.button-link {
-      background-color: #0038ce;
-      color: #fff;
-      border-radius: 25px;
+      background-color: var(--ink);
+      border: 2px var(--ink) solid;
+      color: var(--paper);
       display: inline-block;
-      padding: 10px 25px;
+      padding: 10px 22px;
       text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 80%;
+      font-weight: 600;
     }
 
     a.button-link:hover {
-      background-color: #0073e9;
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--paper);
     }
 
     a.button-link:active {
-      background-color: #002690;
-      color: #ddd;
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    // a quieter button for the less important of two choices
+    a.button-link.secondary {
+      background-color: transparent;
+      color: var(--ink);
+    }
+
+    a.button-link.secondary:hover {
+      background-color: transparent;
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     summary {
@@ -158,10 +265,12 @@ html, html.light { // default styles; light theme is also the default
 
     dialog {
       box-shadow: 0 8px 16px rgb(0 0 0 / 50%);
-      border: none;
-      border-radius: 15px;
+      border: 1px var(--rule) solid;
+      border-radius: 4px;
       padding: 0 10px;
       margin-left: 5px;
+      background-color: var(--paper-deep);
+      color: var(--ink);
 
       form[method="dialog"] {
         position: relative;
@@ -171,7 +280,7 @@ html, html.light { // default styles; light theme is also the default
         button {
           position: fixed;
           border: none;
-          background-color: #fff;
+          background-color: var(--paper-deep);
           border-radius: 25px;
           text-indent: -9999px;
           font-size: 1px;
@@ -193,6 +302,15 @@ html, html.light { // default styles; light theme is also the default
       height: auto; // keeps the aspect ratio when max-width narrows an image whose width and height attributes are set
     }
 
+    // the pictures the pages mark for rounded corners are mounted like the portrait on the homepage instead: square, in a thin frame with a margin of paper inside it, as a newspaper prints its photos
+    img.rounded-edges {
+      box-sizing: border-box;
+      padding: 6px;
+      border: 1px var(--rule) solid;
+      border-radius: 0;
+      background-color: var(--paper);
+    }
+
     pre {
       white-space: pre-wrap;
       overflow-wrap: break-word;
@@ -207,21 +325,24 @@ html, html.light { // default styles; light theme is also the default
       }
 
       // copy code button
+      //
+      // its text size, line height and padding are whole pixels, so the text sits the same distance inside it wherever it lands: the code blocks fall on fractions of a pixel down the page, and with fractional sizes inside the button as well the text and the button's edges were rounded to the pixel differently from one block to the next, putting the text a pixel high in some and a pixel low in others
       button {
         display: none; // disable the feature by default unless js is enabled; js will redisplay it
         position: absolute;
         top: 4px;
         right: 4px;
-        font-size: 70% !important; // override some semantic forms stuff
-        padding-left: 5px !important; // override some semantic forms stuff
-        padding-right: 5px !important; // override some semantic forms stuff
-        padding-top: 7px !important; // override some semantic forms stuff
+        font-size: 11px !important; // override some semantic forms stuff
+        line-height: 13px !important; // override some semantic forms stuff
+        padding: 5px 6px !important; // override some semantic forms stuff
+        white-space: nowrap; // rather than the wrapping of the code it sits in
+        word-break: normal;
       }
     }
 
-    code {
-      background-color: #e3e3e3;
-      border-radius: 5px;
+    code, pre code.hljs {
+      background-color: var(--code-bg);
+      border-radius: 3px;
       display: inline-block;
       overflow-wrap: break-word;
       word-break: break-all;
@@ -242,18 +363,18 @@ html, html.light { // default styles; light theme is also the default
       font-variant-numeric: tabular-nums; // line up digits in numeric columns
 
       th, td {
-        border: 1px #c0c0c0 solid;
+        border: 1px var(--rule-soft) solid;
         padding: 6px 12px;
         vertical-align: top;
       }
 
       th {
-        background-color: #ddd;
+        background-color: var(--paper-deep);
         text-align: left;
       }
 
       tbody tr:nth-child(even) {
-        background-color: #eee;
+        background-color: rgb(127 110 80 / 7%);
       }
 
       // hide header rows that have no content, e.g. key/value tables generated from markdown
@@ -263,106 +384,280 @@ html, html.light { // default styles; light theme is also the default
     }
 
     main {
+      // the masthead: a dateline between rules, the nameplate, the motto, and the title of the page
       > header {
-        background-color: #ccc;
-        min-height: 108px; // mobile height
         position: relative;
-        display: flex;
-        flex-wrap: wrap; // allow items to wrap to a new line
-        align-items: flex-start; // align items to the top of the flexbox
-        justify-content: flex-end; // align items to the right when they wrap
-        box-sizing: border-box; // include padding and borders in width calculations
+        box-sizing: border-box;
+        padding: 12px 16px 0;
+        border-bottom: 1px var(--rule) solid;
+        text-align: center;
 
+        // the version picker at the left end, the line in the middle, and the search field at the right end
+        //
+        // the two ends share what the middle leaves equally, so the middle is centered, but neither is ever made narrower than what's in it: where the line is too short for that, the middle moves over rather than have the version picker run into it
+        > div.dateline {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: center;
+          gap: 10px 16px; // between lines, room for the search field, which stands out above and below the line it's on
+          padding: 4px 0;
+          line-height: 20px;
+          border-top: 3px var(--rule) double;
+          border-bottom: 1px var(--rule) solid;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+
+          > p {
+            margin: 0;
+          }
+
+          > p.version, > div#nav-search-wrapper {
+            flex: 1 1 0;
+            min-width: max-content;
+          }
+
+          // on a small screen the dateline has room for only the nav button, the version picker and the search field, so the line in the middle is left out there
+          > p:not(.version) {
+            display: none;
+          }
+
+          // on a small screen the nav button has the dateline's left end, so the version picker starts after it
+          > p.version {
+            padding-left: 40px;
+            text-align: left;
+            white-space: nowrap;
+
+            a:link, a:visited {
+              color: var(--ink);
+              text-decoration: none;
+            }
+
+            a:hover {
+              color: var(--accent);
+            }
+
+            // the abbreviations are spelled out in a tooltip, so they aren't underlined as well, which would look like links in a line where the links aren't underlined either
+            abbr[title] {
+              text-decoration: none;
+              cursor: help;
+            }
+
+            // the year roosevelt was first released, after the version, where an old newspaper gave the year it was established after its volume
+            //
+            // it's left out where the dateline is too short to have it as well as keep the line in the middle centered; that's done further down, by the width of the screen, which the dateline's width follows
+            > span.established {
+              display: none;
+            }
+
+            // without js the docs pages have no version picker here, only the list of versions in the footer, so there is nothing for the separator to come after
+            &:not(:has(> :not([hidden], span.established))) > span.established > span.separator {
+              display: none;
+            }
+
+            // the picker is set as part of the dateline, with only an arrow to say it opens
+            // it's sized to the version showing rather than to the longest one, which the browser measures without the uppercase and spacing the dateline gives it, and so cuts short
+            select {
+              appearance: none;
+              field-sizing: content;
+              margin: 0 0 0 4px;
+              padding: 0 16px 0 0;
+              border: none;
+              border-radius: 0;
+              background-color: transparent;
+              background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L10 0 L5 6 Z" fill="%231d1a16"/></svg>');
+              background-repeat: no-repeat;
+              background-position: right 2px center;
+              background-size: 8px;
+              color: inherit;
+              font: inherit;
+              letter-spacing: inherit;
+              text-transform: inherit;
+              cursor: pointer;
+            }
+
+            select:hover {
+              color: var(--accent);
+            }
+
+            select:focus-visible {
+              outline: 2px var(--accent) solid;
+              outline-offset: 2px;
+            }
+
+            // the options open in a list drawn by the browser, which isn't uppercase
+            option {
+              background-color: var(--paper);
+              color: var(--ink);
+              text-transform: none;
+              letter-spacing: normal;
+            }
+          }
+        }
+
+        // the nameplate, which is set larger on the homepage, where it's the title of the page as well
         > h1 {
-          margin: 0;
-          background-image: url('/images/favicon-128x128.png');
-          background-size: contain;
-          background-repeat: no-repeat;
-          height: 70px;
-          flex: 0 0 360px; // fixed width of 360px
-          max-width: 100%; // prevent overflow
-          margin-right: auto; // push h1 to the left
+          margin: 6px 0 0;
 
+          // the nameplate is drawn rather than set, and sized by the font size so that it grows and shrinks with the screen as type would, its capitals standing 0.8em tall; on a narrow screen it shrinks further to fit
           > a {
-            background-image: url('/images/logo_black.png');
-            background-repeat: no-repeat;
-            background-position-x: 74px;
-            background-position-y: 15px;
-            background-size: 240px auto;
-            display: block;
-            height: 64px;
-            width: 320px;
-            text-indent: -9999px; // visually hide the text inside
-            font-size: 1px;
-          }
-        }
+            display: inline-block;
+            width: min(100%, 12.8em); // the drawing is 15.61 times as wide as it is tall, and 0.82em tall, its capitals and the overshoot of its rounds
+            font-size: clamp(32px, 5vw, 56px);
+            text-decoration: none;
 
-        > h2 {
-          margin: 0 0 0 35px;
-          font-size: 175%;
-          flex: 1 1 450px; // variable width, minimum of 450px
-          overflow-wrap: break-word; // ensure text wraps if it overflows
-          max-width: 100%; // prevent overflow
-          align-self: center; // vertically center the h2 within the header
-        }
+            > svg {
+              display: block;
+              width: 100%;
+              height: auto;
+              fill: currentcolor;
 
-        > div#nav-search-wrapper {
-          display: grid;
-          grid-template-columns: auto auto; // two columns: one for nav and one for search
-          max-width: 100%; // prevent overflow
-          padding-bottom: 10px;
-
-          // fix for semantic forms pushing a horizontal scrollbar
-          form.semanticForms .floatLabelForm div {
-            min-width: 1px;
-            width: max-content;
-          }
-
-          nav {
-            position: relative;
-            top: 2px;
-            margin: 0 0 0 35px; // make room for the hamburger menu
-            width: 120px;
-
-            form {
-              container-type: normal; // reset semantic-forms
-
-              select {
-                width: 120px;
+              .framework {
+                fill: var(--accent);
               }
             }
           }
+
+          > a:link, > a:visited, > a:hover, > a:active {
+            color: var(--ink);
+          }
+        }
+
+        > p.motto {
+          margin: 0;
+          padding: 8px 0 10px;
+          font-size: 14px;
+          font-weight: 600;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+        }
+
+        // the title of the page, under a rule of its own like the head of a section
+        > h2 {
+          margin: 0;
+          padding: 10px 0 14px;
+          border-top: 1px var(--rule-soft) solid;
+          font-size: clamp(26px, 3.5vw, 40px);
+          font-weight: 400;
+          font-style: italic;
+          overflow-wrap: break-word;
+        }
+
+        // the nav button takes the dateline's left end on a small screen
+        > button[commandfor="nav"] {
+          top: 16px;
+          bottom: auto;
+          left: 12px;
+          width: 28px;
+          height: 28px;
+          background-size: contain;
+        }
+
+        // the search field sits at the right end of the dateline as an icon, and opens into a field when it's clicked, or pointed at where there's room
+        //
+        // it opens on focus as well as on hover, so that it stays open while it's being typed in, and so that it can be reached from the keyboard
+        //
+        // where the dateline is too short for it to open beside the rest, it goes onto a line of its own under them instead, inside the dateline's rules, rather than open over them; that's done further down, by the width of the screen, which the dateline's width follows
+        > div.dateline > div#nav-search-wrapper {
+          display: flex;
+          justify-content: flex-end;
+          height: 20px; // the dateline's line; the field, which is taller, stands out above and below it
+          align-items: center;
+          text-align: left;
 
           search {
+            letter-spacing: normal;
+            text-transform: none;
+            font-weight: normal;
+            line-height: normal;
+          }
+        }
+
+        > div.dateline > div#nav-search-wrapper {
+          search {
             position: relative;
-            top: 2px;
-            margin: 0 10px;
-            width: 120px;
+            display: block;
+            width: 28px;
+            transition: width 0.25s;
 
-            form {
-              container-type: normal; // reset semantic-forms
+            &:focus-within {
+              width: 240px;
 
-              input {
-                width: 120px;
-              }
-
-              button#semanticFormsClearButton_search {
-                right: -120px;
+              form input {
+                background-color: var(--paper);
               }
             }
 
+            // semantic forms makes the form a box that scrolls, and the field inside it comes out a little wider than the form, so typing scrolled the form sideways to follow the cursor and the whole field slid left under its icon
+            //
+            // the form is kept from scrolling and everything inside it is held to its width
+            form {
+              container-type: normal; // reset semantic-forms
+              overflow: visible;
+
+              dl, dl > div, dd {
+                box-sizing: border-box;
+                width: 100%;
+                min-width: 1px;
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+              }
+
+              // semantic forms lays the fields out in a column as wide as its minimum field width, which is wider than this one opens to
+              dl {
+                grid-template-columns: minmax(0, 1fr);
+              }
+
+              input {
+                box-sizing: border-box;
+                width: 100%;
+                height: 28px;
+                min-height: 0;
+                margin: 0;
+                padding: 0 8px 0 28px;
+                border: none;
+                border-radius: 0;
+                background-color: transparent;
+                background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="%231d1a16" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></svg>');
+                background-repeat: no-repeat;
+                background-position: 5px center;
+                background-size: 16px;
+                color: var(--ink);
+                font: 14px "Source Serif 4", Georgia, serif;
+                cursor: pointer;
+              }
+
+              input:focus {
+                cursor: text;
+                outline: 2px var(--accent) solid;
+                outline-offset: 1px;
+              }
+
+              // the field draws its label inside itself, which would spill out of the icon while it's closed, so the field's placeholder says what it's for instead
+              label.floatLabelFormAnimatedLabel,
+              button#semanticFormsClearButton_search {
+                display: none;
+              }
+            }
+
+            // the results open under the field, lined up with its right edge
             output {
               position: absolute;
-              font-size: 80%;
-              background: #fff;
-              border: 1px #c0c0c0 solid;
-              margin-top: 0;
-              border-radius: 15px;
+              right: 0;
+              width: 240px;
+              max-width: 240px;
               max-height: 70dvh;
               overflow-y: scroll;
-              width: 120px;
-              max-width: 120px;
               z-index: 1;
+              margin-top: 0;
+              border: 1px var(--rule-soft) solid;
+              border-radius: 4px;
+              background: var(--paper);
+              font-size: 80%;
+              text-align: left;
 
               ul {
                 padding: 0 5px;
@@ -374,10 +669,11 @@ html, html.light { // default styles; light theme is also the default
                 white-space: pre-wrap;
                 overflow-wrap: break-word;
 
-                 strong {
-                  background-color: #ff0;
-                  color: #000;
-                 }
+                // the words matched, marked as if with a red pencil rather than a yellow highlighter
+                strong {
+                  background-color: color-mix(in srgb, var(--accent) 22%, transparent);
+                  color: inherit;
+                }
               }
             }
           }
@@ -394,11 +690,12 @@ html, html.light { // default styles; light theme is also the default
           z-index: 2;
           top: 0;
           width: 100%;
-          border-top: 11px #ccc solid;
+          border-top: 11px var(--paper-deep) solid;
         }
 
         > nav#pages {
-          background-color: #ccc;
+          background-color: var(--paper-deep);
+          border-right: 1px var(--rule) solid; // the rule printed between a newspaper's columns
           min-height: calc(100dvh - 70px);
           flex: 0 0 auto;
           width: max-content;
@@ -406,16 +703,53 @@ html, html.light { // default styles; light theme is also the default
           position: relative;
           overflow: hidden;
           font-size: 90%;
+          font-family: Nunito, sans-serif; // the old site's typeface, which goes with the old logo at the head of the column
 
           p, h2, h3 {
             margin: 10px 10px 10px 5px;
             font-size: 100%;
           }
 
+          // the old logo at the head of the column, beside the site's icon, which is rounded like the icon on kethinov.com and toned like the portrait on the homepage; both are done in the image itself, so the favicon is the same
+          a.publisher-mark {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 22px 10px 22px 5px; // level with the top rule of the masthead beside it
+
+            img {
+              display: block;
+              width: 150px;
+            }
+
+            img.icon {
+              width: 36px;
+            }
+
+            img.dark-mark {
+              display: none;
+            }
+          }
+
+          // when the column is opened as a dialog on a small screen, its close button sits in the corner beside the logo, so the logo leaves room for it
+          dialog:modal > a.publisher-mark {
+            margin-right: 34px;
+          }
+
+          // section headings are small capitals in the red, like the labels over a newspaper's sections
+          h2 {
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 80%;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+          }
+
           hr {
             margin: 10px 10px 35px 5px;
             border: none;
-            border-top: 1px #888 solid;
+            border-top: 1px var(--rule) solid;
           }
 
           ul {
@@ -430,6 +764,7 @@ html, html.light { // default styles; light theme is also the default
                 content: "↳";
                 display: inline-block;
                 margin-right: 5px;
+                color: var(--ink-soft);
               }
             }
           }
@@ -439,12 +774,12 @@ html, html.light { // default styles; light theme is also the default
           }
 
           a:link, a:visited {
-            color: #002584;
+            color: var(--ink);
             font-weight: normal;
           }
 
           a:active, a:hover {
-            color: #2064b7;
+            color: var(--accent);
             font-weight: normal;
           }
 
@@ -453,22 +788,7 @@ html, html.light { // default styles; light theme is also the default
           }
         }
 
-        // rounded corner on top left
-        > article::before {
-          content: "";
-          display: none;
-          width: 25px;
-          height: 25px;
-          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" preserveAspectRatio="none"><path d="M0 50 A50 50 0 0 1 50 0 L0 0 Z" fill="%23ccc"/></svg>');
-          background-repeat: no-repeat;
-          position: relative;
-          left: -16px;
-          z-index: 2;
-          margin-bottom: -25px;
-        }
-
         > article {
-          background-color: #f8f8f8;
           flex: 1 1 auto;
           padding: 0 16px;
 
@@ -512,127 +832,50 @@ html, html.light { // default styles; light theme is also the default
 }
 
 @mixin dark-mode {
+  // the colors themselves come from the dark palette at the top of this file, so all that is left to do here is redraw the icons, which are images and can't use it, in the dark theme's ink
   body {
-    background-color: #000;
-    color: #f8f8f8;
-
-    ::selection {
-      background-color: #0073e9;
-      color: #fff;
-    }
-
-    a:link, a:visited {
-      color: #69b4ff;
-    }
-
-    a:active, a:hover {
-      color: #7ab3eb;
-    }
-
     a[href^="https://"]:not([href^="https://rooseveltframework.org"]):not(:has(img))::after,
     a[href^="http://"]:not([href^="http://rooseveltframework.org"]):not(:has(img))::after {
-      background-image: url('data:image/svg+xml;utf8,<svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m10.0002 5h-1.8c-1.12011 0-1.68058 0-2.1084.21799-.37633.19174-.68207.49748-.87381.87381-.21799.42782-.21799.98829-.21799 2.1084v7.6c0 1.1201 0 1.6799.21799 2.1077.19174.3763.49748.6826.87381.8743.4274.2178.98719.2178 2.10511.2178h7.60619c1.1179 0 1.6769 0 2.1043-.2178.3763-.1917.6831-.4983.8748-.8746.2178-.4274.2178-.9866.2178-2.1045v-1.8031m1-5v-5m0 0h-5m5 0-7 7" stroke="%23fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>');
+      background-image: url('data:image/svg+xml;utf8,<svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m10.0002 5h-1.8c-1.12011 0-1.68058 0-2.1084.21799-.37633.19174-.68207.49748-.87381.87381-.21799.42782-.21799.98829-.21799 2.1084v7.6c0 1.1201 0 1.6799.21799 2.1077.19174.3763.49748.6826.87381.8743.4274.2178.98719.2178 2.10511.2178h7.60619c1.1179 0 1.6769 0 2.1043-.2178.3763-.1917.6831-.4983.8748-.8746.2178-.4274.2178-.9866.2178-2.1045v-1.8031m1-5v-5m0 0h-5m5 0-7 7" stroke="%23ebe3d0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>');
     }
 
     a[href^="mailto:"]:not(:has(img))::after {
-      background-image: url('data:image/svg+xml;utf8,<svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="m3.75 5.25-.75.75v12l.75.75h16.5l.75-.75v-12l-.75-.75zm.75 2.4455v9.5545h15v-9.55475l-7.5001 6.81835zm13.8099-.9455h-12.62004l6.31004 5.7364z" fill="%23fff" fill-rule="evenodd"/></svg>');
-    }
-
-    a.button-link {
-      background-color: #0073e9;
-      color: #fff;
-    }
-
-    a.button-link:hover {
-      background-color: #5299e1;
-    }
-
-    a.button-link:active {
-      background-color: #5299e1;
-      color: #fff;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="m3.75 5.25-.75.75v12l.75.75h16.5l.75-.75v-12l-.75-.75zm.75 2.4455v9.5545h15v-9.55475l-7.5001 6.81835zm13.8099-.9455h-12.62004l6.31004 5.7364z" fill="%23ebe3d0" fill-rule="evenodd"/></svg>');
     }
 
     button[commandfor="nav"] {
-      background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><path d="m0 0h24v24h-24z" fill-rule="nonzero"/><g stroke="%23fff" stroke-linecap="round" stroke-width="2"><path d="m5 7h14"/><path d="m5 17h14"/><path d="m5 12h14"/></g></g></svg>');
+      background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><path d="m0 0h24v24h-24z" fill-rule="nonzero"/><g stroke="%23ebe3d0" stroke-linecap="round" stroke-width="2"><path d="m5 7h14"/><path d="m5 17h14"/><path d="m5 12h14"/></g></g></svg>');
+    }
+
+    // written out in full so that it outranks the rule hiding the dark version in the light theme
+    main > div.content > nav#pages a.publisher-mark {
+      img.icon {
+        filter: brightness(0.9); // dimmed a little at night, as the portrait on the homepage is
+      }
+
+      img.light-mark {
+        display: none;
+      }
+
+      img.dark-mark {
+        display: block;
+      }
+    }
+
+    main > header {
+      > div.dateline > p.version select {
+        background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L10 0 L5 6 Z" fill="%23ebe3d0"/></svg>');
+      }
+
+      > div.dateline > div#nav-search-wrapper search form input {
+        background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="%23ebe3d0" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></svg>');
+      }
     }
 
     dialog {
-      background-color: #333;
-      color: #f8f8f8;
-
       form[method="dialog"] {
         button {
-          background-color: #333;
-          background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="m256 0c-141.16 0-256 114.842-256 256s114.84 256 256 256 256-114.842 256-256-114.84-256-256-256zm0 462.452c-113.837 0-206.452-92.614-206.452-206.452s92.615-206.452 206.452-206.452 206.452 92.615 206.452 206.452-92.615 206.452-206.452 206.452z" fill="%23f8f8f8"/><path d="m355.269 191.767-35.036-35.036-64.233 64.233-64.233-64.233-35.036 35.036 64.233 64.233-64.233 64.233 35.036 35.036 64.233-64.233 64.233 64.233 35.036-35.036-64.233-64.233z" fill="%23f8f8f8"/></svg>');
-        }
-      }
-    }
-
-    code {
-      background-color: #333 !important;
-    }
-
-    table:not(.semanticForms, .semanticForms table) {
-      th, td {
-        border-color: #555;
-      }
-
-      th {
-        background-color: #444;
-      }
-
-      tbody tr:nth-child(even) {
-        background-color: #1a1a1a;
-      }
-    }
-
-    main {
-      > header {
-        background-color: #333;
-
-        > h1 {
-          > a {
-            background-image: url('/images/logo_white.png');
-          }
-        }
-
-        > div#nav-search-wrapper {
-          search {
-            output {
-              background: #555;
-              border: 1px #666 solid;
-            }
-          }
-        }
-      }
-
-      > div.content {
-        > nav#pages::before {
-          border-top: 11px #333 solid;
-        }
-
-        > nav#pages {
-          background-color: #333;
-
-          hr {
-            border-top: 1px #888 solid;
-          }
-
-          a:link, a:visited {
-            color: #69b4ff;
-          }
-
-          a:active, a:hover {
-            color: #7ab3eb;
-          }
-        }
-
-        > article::before {
-          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" preserveAspectRatio="none"><path d="M0 50 A50 50 0 0 1 50 0 L0 0 Z" fill="%23333"/></svg>');
-        }
-
-        > article {
-          background-color: #000;
+          background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="m256 0c-141.16 0-256 114.842-256 256s114.84 256 256 256 256-114.842 256-256-114.84-256-256-256zm0 462.452c-113.837 0-206.452-92.614-206.452-206.452s92.615-206.452 206.452-206.452 206.452 92.615 206.452 206.452-92.615 206.452-206.452 206.452z" fill="%23ebe3d0"/><path d="m355.269 191.767-35.036-35.036-64.233 64.233-64.233-64.233-35.036 35.036 64.233 64.233-64.233 64.233 35.036 35.036 64.233-64.233 64.233 64.233 35.036-35.036-64.233-64.233z" fill="%23ebe3d0"/></svg>');
         }
       }
     }
@@ -652,45 +895,6 @@ html.dark {
 @media (min-width: 400px) {
   html, html.light, html.dark {
     body {
-      main {
-        > header {
-          > h1 {
-            > a {
-              background-position-y: 12px;
-              background-size: 275px auto;
-              width: 360px;
-            }
-          }
-
-          > div#nav-search-wrapper {
-            > nav {
-              width: 175px;
-
-              form select {
-                width: 175px;
-              }
-            }
-
-            > search {
-              width: 175px;
-
-              form input {
-                width: 175px;
-              }
-
-              form button#semanticFormsClearButton_search {
-                right: -175px;
-              }
-
-              output {
-                width: 173px;
-                max-width: 173px;
-              }
-            }
-          }
-        }
-      }
-
       pre {
         code {
           padding: 10px 55px 10px 10px !important;
@@ -698,6 +902,83 @@ html.dark {
 
         button {
           display: block;
+        }
+      }
+    }
+  }
+}
+
+// where the year of the first release fits at the left end of the dateline beside the version, which makes that end about 264px wide rather than 184px: on a small screen, where the end has the nav button's 40px before it and the search field's icon after it, the dateline needs about 350px; on a larger one, where each end has to be as wide as the other for the line in the middle to stay centered, it needs about 730px
+//
+// the dateline is as wide as the screen less the masthead's margins, and on a wide screen less the nav column too, which is about 250px wide, so these are the widths of screen that give it that, with a little to spare
+$established-fits: "(min-width: 400px) and (max-width: 639px), (min-width: 820px) and (max-width: 959px), (min-width: 1080px)";
+
+// where the search field can open in the dateline without running into the rest: on a small screen the field's 240px has to fit beside the left end, which is about 300px with the year in it, so it needs about 560px; on a larger one each end of the dateline needs to be the field's 240px or the left end's width, whichever is wider, with the line in the middle between them, so it needs about 670px, or 730px with the year in it
+$search-fits: "(min-width: 600px) and (max-width: 639px), (min-width: 760px) and (max-width: 959px), (min-width: 1000px)";
+$search-wraps: "(max-width: 599px), (min-width: 640px) and (max-width: 759px), (min-width: 960px) and (max-width: 999px)";
+
+@media #{$established-fits} {
+  html, html.light, html.dark {
+    body main > header > div.dateline > p.version > span.established {
+      display: inline;
+    }
+  }
+}
+
+// where it fits, it opens in place when it's pointed at, as well as when it's clicked
+@media #{$search-fits} {
+  html, html.light, html.dark {
+    body main > header > div.dateline > div#nav-search-wrapper > search:hover {
+      width: 240px;
+
+      form input {
+        background-color: var(--paper);
+      }
+    }
+  }
+}
+
+// where it doesn't, it opens only when it's clicked, onto a line of its own under the rest; an empty space as wide as the version picker's end is put after the line in the middle, so that the middle stays centered over it
+//
+// it doesn't open on hover here, since going onto a new line would move it out from under the pointer, which would close it again
+@media #{$search-wraps} {
+  html, html.light, html.dark {
+    body main > header > div.dateline:has(> div#nav-search-wrapper > search:not(.nav-scrolled-away):focus-within) {
+      &::after {
+        content: "";
+        order: 2;
+        flex: 1 1 0;
+      }
+
+      > div#nav-search-wrapper {
+        order: 3;
+        flex-basis: 100%;
+      }
+    }
+  }
+}
+
+@media (min-width: 640px) {
+  html, html.light, html.dark {
+    body {
+      main {
+        > header {
+          padding: 22px 40px 0;
+
+          > div.dateline > p:not(.version) {
+            display: block;
+          }
+
+          > div.dateline > p.version {
+            padding-left: 0;
+          }
+
+          // the version picker has the dateline's left end to itself here, so the nav button moves down beside the title of the page
+          > button[commandfor="nav"] {
+            top: auto;
+            bottom: 14px;
+          }
+
         }
       }
     }
@@ -758,8 +1039,8 @@ html.dark {
         overflow: auto;
         margin: auto;
         padding: 0 10px;
-        border-radius: 15px;
-        background-color: #fff;
+        border-radius: 4px;
+        background-color: var(--paper-deep);
         box-shadow: 0 8px 16px rgb(0 0 0 / 50%);
 
         form[method="dialog"] {
@@ -784,65 +1065,61 @@ html.dark {
         }
       }
 
+      // the nav column runs the whole height of the page, beside the masthead as well as the page under it
+      //
+      // the element around the nav and the page is taken out of the layout, so that the two of them, the masthead, and the footer can be placed on one grid
       main {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+
         > header {
-          min-height: auto;
+          grid-column: 2;
+          grid-row: 1;
 
-          > h2 {
-            margin: 0 0 0 10px;
-            font-size: 200%;
-          }
+          // the search field lives in the header, so it scrolls away along with the nav links; once they have gone it is floated over the column above the nav button, which sits at the very bottom
+          //
+          // it belongs with the other two floating controls rather than in a wider media query, because none of them should appear once the nav is a modal the hamburger opens
+          > div.dateline > div#nav-search-wrapper > search.nav-scrolled-away {
+            position: fixed;
+            z-index: 3;
+            left: 11px;
+            bottom: 48px;
 
-          > div#nav-search-wrapper {
-            nav {
-              margin: 0 0 0 10px;
+            // it opens to the width of the nav column, less the same margin on its right as on its left, rather than to the width it opens to in the masthead, which can be wider than the column
+            //
+            // the column is sized to its widest link, so its measured width is handed over by global.js in a custom property
+            &:hover, &:focus-within {
+              width: calc(var(--nav-column-width, 213px) - 22px);
             }
 
-            // the search field lives in the header, so it scrolls away along with the nav links; once they have gone it is floated over the column above the nav button, which sits at the very bottom
-            //
-            // it belongs with the other two floating controls rather than in a wider media query, because none of them should appear once the nav is a modal the hamburger opens
-            //
-            // this is nested rather than written as a standalone rule so that it outranks the `top` the field is given further up, which would otherwise pin it to the top of the viewport instead
-            > search.nav-scrolled-away {
-              position: fixed;
-              z-index: 3;
-              top: auto;
-              left: 11px;
-              bottom: 48px;
-              margin: 0;
-              padding: 4px 8px;
-
-              // results have to open upward from a field sitting at the bottom of the viewport
-              output {
-                top: auto;
-                bottom: calc(100% + 4px);
-              }
-            }
-          }
-        }
-
-        // the search field and version picker drop onto their own line when the header runs out of room for them
-        //
-        // that line starts below the whole logo row rather than below the page title, which leaves a gap above the fields and carries them past the gray background, so the line is pulled up and the nudge the fields are given on the first line is dropped
-        > header.controls-wrapped {
-          > div#nav-search-wrapper {
-            margin-top: -10px;
-
-            nav,
-            search {
-              top: 0;
+            // results have to open upward from a field sitting at the bottom of the viewport, and rightward from one at the left of it
+            output {
+              inset: auto auto calc(100% + 4px) 0;
+              width: calc(var(--nav-column-width, 213px) - 22px);
+              max-width: none;
             }
           }
         }
 
         > div.content {
-          > article::before {
-            display: block;
+          display: contents;
+
+          > nav#pages {
+            grid-column: 1;
+            grid-row: 1 / -1;
+            min-height: 100dvh;
+          }
+
+          > article {
+            grid-column: 2;
+            grid-row: 2;
           }
         }
 
         > footer {
-          padding: 5px 215px !important;
+          grid-column: 2;
+          grid-row: 3;
         }
       }
     }

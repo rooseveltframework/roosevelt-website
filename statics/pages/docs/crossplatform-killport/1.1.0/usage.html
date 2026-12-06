@@ -1,0 +1,36 @@
+<include src="layouts/main">
+<arg pageTitle>Crossplatform killport — Usage</arg>
+<arg pageId>crossplatform-killport-crossplatform-killport-—-usage</arg>
+<arg pageContent><article><p>First make sure <a href="https://nodejs.org">Node.js</a> is installed on your system.</p>
+<p>Then, to install <code>crossplatform-killport</code> to your system:</p>
+<pre><code>npm i -g crossplatform-killport</code></pre>
+<p>Kill whatever process is using port 8080:</p>
+<pre><code>killport 8080</code></pre>
+<p>Windows users may need to run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> in PowerShell to permit the script to run. See <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies">docs</a> from Microsoft for more information.</p>
+<p>Use via <code>npx</code> (this will allow you to use it without installing it to your system by downloading it from <code>npm</code> temporarily):</p>
+<pre><code>npx crossplatform-killport 8080</code></pre>
+<p>Use from within a Node.js project's root directory:</p>
+<pre><code>node_modules/.bin/killport 8080</code></pre>
+<p>Options:</p>
+<ul>
+<li><code>--graceful</code>: Ask the process to exit (<code>SIGTERM</code>) first, and only force it (<code>SIGKILL</code>) if it is still running once the timeout has passed. Windows has no equivalent of <code>SIGTERM</code>, so there the process is always terminated immediately.</li>
+<li><code>--timeout &lt;ms&gt;</code>: How long to wait for the port to be released. Default: <code>5000</code>.</li>
+<li><code>--silent</code>: Print nothing.</li>
+<li><code>-v</code>, <code>--version</code>: Print the version number.</li>
+<li><code>-h</code>, <code>--help</code>: Print usage.</li>
+</ul>
+<p>The exit code is <code>0</code> if the port is free afterwards (including when nothing was listening on it) and <code>1</code> otherwise: an invalid argument, a process that could not be killed, a process still listening once the timeout has passed, or a failure to look up the process.</p>
+<p>Killport finds processes with <code>lsof</code> on Linux and Mac (falling back to <code>ss</code> on Linux if <code>lsof</code> is not installed) and with <code>netstat</code> on Windows. Without elevated privileges, these can only see your own processes.</p>
+<p>Use from within Node.js code:</p>
+<pre><code class="javascript language-javascript">const killport = require('crossplatform-killport')
+
+const { killed, failed, stillRunning } = await killport(8080, { graceful: false, timeout: 5000 })</code></pre>
+<p>The promise resolves with:</p>
+<ul>
+<li><code>port</code>: The port number.</li>
+<li><code>pids</code>: The PIDs found listening on the port.</li>
+<li><code>killed</code>: The PIDs that were killed.</li>
+<li><code>failed</code>: <code>{ pid, error }</code> for each process that could not be signalled, e.g. <code>error.code === 'EPERM'</code> without sufficient permissions.</li>
+<li><code>stillRunning</code>: The PIDs still listening on the port once the timeout passed.</li>
+</ul>
+<p>It rejects with a <code>RangeError</code> for an invalid port, or with an <code>Error</code> if the processes could not be looked up.</p></article></arg></include>

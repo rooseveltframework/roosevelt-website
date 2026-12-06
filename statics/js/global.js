@@ -43,6 +43,20 @@ if (navLinks && floatOnceNavScrolls.length && 'IntersectionObserver' in window) 
   }).observe(navLinks)
 }
 
+// the version picker in the masthead of the pages that aren't docs, which takes the place of the link to the newest docs that is there without js
+//
+// it lives here rather than with the docs pages' version picker in main.js because the homepage doesn't load main.js; every version it offers has docs of its own, so unlike that one it has no missing pages to fall back from
+const mastheadVersionPicker = document.getElementById('masthead-version-picker')
+if (mastheadVersionPicker) {
+  mastheadVersionPicker.addEventListener('change', () => {
+    const destination = mastheadVersionPicker.value
+    if (destination.includes('github.com')) window.alert('Older versions of the documentation can be found by examining the GitHub repo history.')
+    window.location = destination
+  })
+  mastheadVersionPicker.closest('label').removeAttribute('hidden')
+  mastheadVersionPicker.closest('p').querySelector('a').setAttribute('hidden', 'true')
+}
+
 // activate semantic forms ui library js support https://github.com/rooseveltframework/semantic-forms
 require('semantic-forms')()
 const { enhanceTitleAttributes } = require('./tooltips.js') // tooltips for elements with title attributes
@@ -53,25 +67,6 @@ const { enhanceTitleAttributes } = require('./tooltips.js') // tooltips for elem
 document.querySelector('search').removeAttribute('hidden')
 document.querySelector('search').insertAdjacentHTML('beforeend', '<output hidden><ul></ul></output>')
 
-// the search field and version picker drop onto their own line when the header runs out of room, which happens at one width on pages that have a version picker and at another on pages that do not, shifted again by however wide the scrollbar is
-//
-// css has no way to ask whether a flex item wrapped, so it is measured here and handed over as a class
-//
-// this has to come after the search field is revealed above, or the header would be measured while it is still a field narrower than it ends up
-const pageHeader = document.querySelector('main > header')
-const headerControls = pageHeader && pageHeader.querySelector('#nav-search-wrapper')
-if (headerControls && 'ResizeObserver' in window) {
-  // the class only moves the line vertically, so it can never change the answer and set this oscillating
-  //
-  // it's checked whenever the header changes width, which is what makes its controls wrap; moving the line changes the header's height, so the class is put on in the next frame rather than in the observer's callback, which would have the observer report that change back to itself in the same frame and the browser complain of a loop
-  let headerWidth
-  new window.ResizeObserver(([entry]) => {
-    const width = entry.borderBoxSize[0].inlineSize
-    if (width === headerWidth) return
-    headerWidth = width
-    window.requestAnimationFrame(() => pageHeader.classList.toggle('controls-wrapped', headerControls.offsetTop > 0))
-  }).observe(pageHeader)
-}
 document.getElementById('search').addEventListener('focus', performSearch)
 document.getElementById('search').addEventListener('input', performSearch)
 document.getElementById('searchForm').addEventListener('submit', (event) => {
@@ -237,6 +232,14 @@ document.getElementById('mode-selector')?.addEventListener('change', (event) => 
   themeChannel?.postMessage(event.target.value)
 })
 
+// the style the teddy live demo's output is given, so it's set in the site's type, in the ink and on the brighter paper of the form fields of the theme being shown; it's read from the palette, so it follows any change to it
+//
+// the output is in a sandboxed iframe, which the page's stylesheets don't reach, so the style goes in the document the iframe is given; the spaces inside the braces keep teddy from reading them as variables
+window.liveDemoStyle = () => {
+  const palette = window.getComputedStyle(document.documentElement)
+  return `<style>body { margin: 0; padding: 15px; font-family: "Source Serif 4", Georgia, serif; color: ${palette.getPropertyValue('--ink').trim()}; background-color: ${palette.getPropertyValue('--paper-bright').trim()}; }</style>`
+}
+
 function setTheme () {
   const choice = getCookie('theme')
   const osPreference = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
@@ -267,10 +270,10 @@ function setTheme () {
     const flipped = el.dataset.osMedia.includes('dark') ? '(prefers-color-scheme: light)' : '(prefers-color-scheme: dark)'
     el.setAttribute('media', osPreference === window.theme ? el.dataset.osMedia : flipped)
   })
-  // the teddy live demo's output is in a sandboxed iframe this page can't reach into, so its text color is changed by rewriting the document it was given
+  // the teddy live demo's output is in a sandboxed iframe this page can't reach into, so its colors are changed by rewriting the style at the head of the document it was given
   document.querySelectorAll('.teddy-live-demo iframe').forEach((iframe) => {
-    const recolored = iframe.srcdoc.replace(/color: #(?:fff|000);/, `color: ${window.theme === 'dark' ? '#fff' : '#000'};`)
-    if (recolored !== iframe.srcdoc) iframe.srcdoc = recolored
+    const restyled = iframe.srcdoc.replace(/^<style>[^<]*<\/style>/, window.liveDemoStyle())
+    if (restyled !== iframe.srcdoc) iframe.srcdoc = restyled
   })
 }
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { setTheme() })

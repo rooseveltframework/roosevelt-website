@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rooseveltframework.org/</loc>
-    <lastmod>2026-11-23T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/contributors/</loc>
@@ -18,11 +18,11 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/check-if-css-is-disabled/latest/changelog/</loc>
-    <lastmod>2026-08-30T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/check-if-css-is-disabled/latest/usage/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/crossplatform-killport/latest/</loc>
@@ -30,11 +30,11 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/crossplatform-killport/latest/changelog/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/crossplatform-killport/latest/usage/</loc>
-    <lastmod>2026-08-22T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/express-browser-reload/latest/</loc>
@@ -42,11 +42,11 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/express-browser-reload/latest/changelog/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/express-browser-reload/latest/configuration/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/express-browser-reload/latest/usage/</loc>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/express-html-validator/latest/changelog/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/express-html-validator/latest/configuration/</loc>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/changelog/</loc>
-    <lastmod>2026-11-23T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/coding-apps/</loc>
@@ -94,11 +94,11 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/config-app-behavior/</loc>
-    <lastmod>2026-10-01T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/config-cli/</loc>
-    <lastmod>2026-10-01T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/config-css/</loc>
@@ -110,31 +110,31 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/config-dev-mode/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/config-events/</loc>
-    <lastmod>2026-09-28T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/config-file-paths/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/config-http/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/config-isomorphic/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/config-js/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/config-static-files/</loc>
-    <lastmod>2026-10-01T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/latest/configuration/</loc>
@@ -150,15 +150,15 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/minify-html-attributes/latest/</loc>
-    <lastmod>2026-11-23T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/minify-html-attributes/latest/changelog/</loc>
-    <lastmod>2026-11-23T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/minify-html-attributes/latest/configuration/</loc>
-    <lastmod>2026-11-23T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/minify-html-attributes/latest/usage/</loc>
@@ -202,7 +202,7 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/progressively-enhance-web-components/latest/changelog/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/progressively-enhance-web-components/latest/configuration/</loc>
@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/progressively-enhance-web-components/latest/usage/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/roosevelt-logger/latest/</loc>
@@ -218,11 +218,11 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/roosevelt-logger/latest/changelog/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/roosevelt-logger/latest/configuration/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/roosevelt-logger/latest/usage/</loc>
@@ -238,7 +238,7 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/semantic-forms/latest/changelog/</loc>
-    <lastmod>2026-11-26T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/semantic-forms/latest/checkboxes/</loc>
@@ -250,7 +250,7 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/semantic-forms/latest/inputs/</loc>
-    <lastmod>2026-10-24T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/semantic-forms/latest/layout/</loc>
@@ -290,15 +290,15 @@
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/source-configs/latest/changelog/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/source-configs/latest/configuration/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/source-configs/latest/usage/</loc>
-    <lastmod>2026-09-25T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://rooseveltframework.org/docs/teddy/latest/</loc>

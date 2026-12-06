@@ -1,22 +1,31 @@
 <include src="layouts/main">
   <arg titleOverride>Roosevelt Web Framework</arg>
   <arg pageTitle>Web Framework</arg>
+  <arg frontPage>true</arg>
   <arg noVersionPicker>true</arg>
   <arg noFooter>true</arg>
   <arg pageId>splash</arg>
   <arg pageContent>
     <article>
-      <h1>The <u>easiest</u> web framework <br>to learn and build apps with</h1>
+      <div class="hero">
+        <div class="lede">
+          <p class="kicker">Extra! Extra! · Web framework for Node.js</p>
+          <h2>The <em>easiest</em> web framework to learn and build apps with</h2>
+          <p>Roosevelt is a web framework for Node.js based on Express that aims to reduce the complexity of your code as much as possible. Named for Teddy Roosevelt, the “trust buster” who curtailed the abuses of monopolists, it busts all the unnecessary layers of abstraction common to other web frameworks.</p>
+          <menu>
+            <li><a href="/docs/latest/get-started/" class="button-link">Get started →</a></li>
+            <li><a href="/design-philosophy/" class="button-link secondary">Learn more</a></li>
+          </menu>
+        </div>
 
-      <p>Roosevelt is a web framework for <a href="https://nodejs.org">Node.js</a> based on <a href="https://expressjs.com">Express</a> that aims to <strong>reduce the complexity</strong> of your code as much as possible.</p>
+        <figure>
+          <img src="/images/teddy.jpg" width="315" height="488" alt="Picture of Teddy Roosevelt with a curly brace for a mustache.">
+          <figcaption>Pictured: the President, whose mustache is a curly brace.</figcaption>
+        </figure>
+      </div>
 
-      <p>Named for Teddy Roosevelt, the "trust buster" who curtailed the abuses of monopolists, the Roosevelt framework curtails the abuses of the merchants of complexity by trust busting (so to speak) all the unnecessary layers of abstractions and other needless complexities common to other web frameworks. Plus Teddy Roosevelt has a curly brace for a mustache.</p>
-
-      <menu>
-        <li><a href="/design-philosophy/" class="button-link">Learn more</a></li>
-        <li><a href="/docs/latest/get-started/" class="button-link">Get started</a></li>
-      </menu>
+      <!--! the procession of cartoon teddys is decoration, so it's drawn by the css as a background rather than put in the markup as an image -->
+      <div class="procession"></div>
     </article>
-    <img src="/images/teddy.jpg" width="315" height="488" alt="Picture of Teddy Roosevelt with a curly brace for a mustache." title="Teddy Roosevelt has a curly brace for a mustache." class="rounded-edges">
   </arg>
 </include>

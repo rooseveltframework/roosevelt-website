@@ -1,0 +1,73 @@
+<include src="layouts/main">
+<arg pageTitle>Roosevelt logger — Configuration</arg>
+<arg pageId>roosevelt-logger-roosevelt-logger-—-configuration</arg>
+<arg pageContent><article><h2 id="params">Params</h2>
+<p>The following params can be passed when creating a new instance of <code>roosevelt-logger</code>:</p>
+<ul>
+<li><code>methods</code> <em>[Object]</em>: A set of configs that represent logger methods that are available to use. Each config type that maps to a default log type can be set to either a boolean to enable / disable the log or an object:<ul>
+<li><code>info</code> <em>[Boolean]</em>: Enable regular logs. Default: <code>true</code>.</li>
+<li><code>warn</code> <em>[Boolean]</em>: Enable logging of warnings. Default: <code>true</code>.</li>
+<li><code>error</code> <em>[Boolean]</em>: Enable logging of errors. Default: <code>true</code>.</li>
+<li><code>verbose</code> <em>[Boolean]</em>: Enable verbose (noisy) logging. Default: <code>false</code>.</li>
+<li><code>[custom log name]</code> <em>[Object]</em>: You can also define your own log types and specify what native log type it maps to. The names <code>params</code>, <code>silent</code>, <code>log</code>, the names of the logger's own methods (e.g. <code>enableLogging</code> or <code>createLogMethod</code>), and the names of built-in object properties (e.g. <code>toString</code>) are reserved; a log type with one of these names is skipped and an error is printed.<ul>
+<li>API:<ul>
+<li><code>enable</code> <em>[Boolean]</em>: Enable this custom log. Default:  <code>true</code>.</li>
+<li><code>type</code> <em>[String]</em>: What type of native log this custom log maps to. Default: <code>info</code>.<ul>
+<li>Allowed values: <code>info</code>, <code>warn</code>, or <code>error</code>.</li></ul></li>
+<li><code>prefix</code>: <em>[String]</em>: The string that prefixes any log entry. Set it to a falsy value (e.g. <code>false</code>, <code>null</code>, or an empty string) to disable the prefix. If not set, it will use the default prefix for the native type selected.<ul>
+<li>Default for warnings: <code>⚠️</code>.</li>
+<li>Default for errors: <code>❌</code>.</li>
+<li>Default for info: none.</li></ul></li>
+<li><code>color</code>: <em>[String]</em>: The color that the text will be set to. Accepts any format name supported by Node's <a href="https://nodejs.org/api/util.html#utilstyletextformat-text-options"><code>util.styleText</code></a>, which is to say any key of <code>util.inspect.colors</code>, e.g. <code>red</code>, <code>yellow</code>, <code>cyan</code>, <code>redBright</code>, <code>bgBlue</code>, <code>bold</code>, or <code>underline</code>. Set it to <code>false</code> to disable color for this log type. If not set, or set to a name that isn't supported, it will use whatever the default color is for the native type selected.</li></ul></li></ul></li></ul></li>
+</ul>
+<p>Custom type example:</p>
+<pre><code class="json language-json">{
+  "dbError": {
+    "type": "error",
+    "prefix": "🗄",
+    "color": "cyan"
+  }
+}</code></pre>
+<p>The above example would create a custom log type called <code>dbError</code>. It will log errors with a 🗄 prefix and cyan text color.</p>
+<p>Colors are applied only when the output stream is a TTY that reports color support. They are skipped automatically when output is piped or redirected, when <code>NO_COLOR</code> is set, and when <code>FORCE_COLOR</code> is set to <code>0</code>. Setting <code>FORCE_COLOR</code> to any other value applies colors even when output is not a TTY.</p>
+<ul>
+<li><code>params</code>: Configuration that applies to all logger methods:<ul>
+<li><code>disable</code> <em>[Array of Strings]</em>: Disable all logging in certain environments. Each entry can be either an environment variable or the value of the <code>NODE_ENV</code> environment variable. Default: <code>[]</code>.<ul>
+<li>Example usage:<ul>
+<li><code>['SILENT_MODE']</code>: Disables logger when <code>SILENT_MODE</code> is set to <code>true</code>, e.g. while running tests.</li>
+<li><code>['production']</code>: Disables logger when <code>NODE_ENV</code> is set to <code>production</code>.</li></ul></li></ul></li>
+<li><code>enablePrefix</code> <em>[Boolean]</em>: Enable prefixes which can contain emojis or other strings to be prepended to logs. This can also be toggled with the <code>ROOSEVELT_LOGGER_ENABLE_PREFIX</code> environment variable. Default: <code>true</code>.<ul>
+<li>On Windows, prefixes are always disabled at startup regardless of this param, because some Windows terminals can't render emoji. To enable them on Windows, set the <code>ROOSEVELT_LOGGER_ENABLE_PREFIX</code> environment variable to <code>true</code> or call <code>enablePrefix()</code>.</li></ul></li></ul></li>
+</ul>
+<h2 id="api">API</h2>
+<p>When you create an instance of <code>roosevelt-logger</code>, the following properties will be available on the <code>logger</code> instance:</p>
+<ul>
+<li><code>params</code> <em>[Object]</em>: The sanitized configuration this logger instance was created with.</li>
+<li><code>silent</code> <em>[Boolean]</em>: Whether logging is currently suppressed. Toggled by <code>enableLogging()</code> and <code>disableLogging()</code>.</li>
+<li><code>enableLogging()</code> <em>[Function]</em>: Enable the logger.</li>
+<li><code>disableLogging()</code> <em>[Function]</em>: Disable the logger.</li>
+<li><code>enablePrefix()</code> <em>[Function]</em>: Enable all log prefixes.</li>
+<li><code>disablePrefix()</code> <em>[Function]</em>: Disable all log prefixes.</li>
+<li><code>createLogMethod(config)</code> <em>[Function]</em>: Programmatically create a new logger method. The same reserved names apply as for custom log types in the <code>methods</code> param.<ul>
+<li><code>config</code> argument <em>[Object]</em>:<ul>
+<li><code>name</code> <em>[String]</em>: New logger method name.</li>
+<li><code>enable</code> <em>[Boolean]</em>: Enable this log method. Default: <code>true</code>.</li>
+<li><code>type</code> <em>[String]</em>: What type of native log this custom log maps to.<ul>
+<li>Default: <code>info</code>.</li>
+<li>Allowed values: <code>info</code>, <code>warn</code>, or <code>error</code>.</li></ul></li>
+<li><code>prefix</code>: <em>[String]</em>: The string that prefixes any log entry. Set it to a falsy value (e.g. <code>false</code>, <code>null</code>, or an empty string) to disable the prefix. If not set, it will use the default prefix for the native type selected.<ul>
+<li>Default for warnings: <code>⚠️</code>.</li>
+<li>Default for errors: <code>❌</code>.</li>
+<li>Default for info: none.</li></ul></li>
+<li><code>color</code>: <em>[String]</em>: The color that the text will be set to. Accepts the same values as the <code>color</code> param documented above.</li></ul></li></ul></li>
+</ul>
+<p>Example <code>createLogMethod</code> usage:</p>
+<pre><code class="js language-js">logger.createLogMethod({
+  name: 'dbError',
+  type: 'error',
+  prefix: '💥',
+  color: 'red'
+})
+
+logger.dbError('Our whole stack is in crisis mode!')
+// =&gt; 💥 Our whole stack is in crisis mode!</code></pre></article></arg></include>
