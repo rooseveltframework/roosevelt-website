@@ -311,6 +311,12 @@ function onBeforeStatics (app) {
       const newestSemanticForms = versions['semantic-forms'][0].replace(' (latest)', '')
       const semanticFormsVersion = !localCurrentVersion['semantic-forms'] || localCurrentVersion['semantic-forms'] === 'latest' ? newestSemanticForms : localCurrentVersion['semantic-forms']
 
+      // the subpages the newest docs list, narrowed to the ones the version this page's navigation links to actually has, since a subpage added in a later version, such as semantic forms' tooltips page, would otherwise be offered by every older version and lead nowhere
+      const rooseveltFolder = localCurrentVersion.roosevelt || 'latest'
+      const semanticFormsFolder = localCurrentVersion['semantic-forms'] || 'latest'
+      const thisVersionsConfigSubpages = configSubpages.filter(subpage => fs.existsSync(path.join('statics/pages/docs', rooseveltFolder, `${subpage.page}.html`)))
+      const thisVersionsSemanticFormsSubpages = semanticFormsSubpages.filter(subpage => fs.existsSync(path.join('statics/pages/docs/semantic-forms', semanticFormsFolder, `${subpage.page}.html`)))
+
       // the address search engines are told to list this page at, which is its own, except on the newest version of a module's docs: that version is built twice, once under its number and once under latest, and the copy under latest is the one the sitemap lists
       const canonicalParts = file.split('/')
       if (canonicalParts.length >= 2 && localCurrentVersion[thisRepo] === 'latest') canonicalParts[canonicalParts.length - 2] = 'latest'
@@ -329,7 +335,7 @@ function onBeforeStatics (app) {
         splitConfigDocs: compareVersions(rooseveltVersion, '0.32.0') >= 0,
 
         // the navigation builds its configuration subpage links from this, so it stays in step with whatever the index page lists
-        configSubpages,
+        configSubpages: thisVersionsConfigSubpages,
 
         // the configuration section of the navigation stays open while the visitor is somewhere inside it, the same way each module's section opens on its own pages
         //
@@ -342,7 +348,7 @@ function onBeforeStatics (app) {
         splitSemanticFormsDocs: semanticFormsSubpages.length > 0 && compareVersions(semanticFormsVersion, '5.3.6') >= 0,
 
         // the navigation builds its semantic forms subpage links from this, so it stays in step with whatever that project's own navigation lists
-        semanticFormsSubpages,
+        semanticFormsSubpages: thisVersionsSemanticFormsSubpages,
 
         // the demo page arrived in 5.1.1, so the older docs have no demo to offer
         //
@@ -762,37 +768,56 @@ async function prebuild () {
   // anything that cannot be rebuilt is kept as it is committed rather than failing the build: a repo that cannot be fetched, such as when offline, a version with no newer tagged release, a changelog whose version has no tag of its own, or a page whose markdown that commit does not have
   async function rebuildOldVersions () {
     const { execFile } = require('child_process')
-    const git = (args, { cwd, input } = {}) => new Promise((resolve, reject) => {
-      const child = execFile('git', args, { cwd, encoding: 'buffer', maxBuffer: 1024 * 1024 * 1024 }, (err, stdout) => err ? reject(err) : resolve(stdout))
+    const cacheDir = path.join(__dirname, '.cache', 'docs-repos')
+
+    // runs git in one of the cached repos, which is always named outright; left to find the repo itself, git would look upward from a cached repo that has been damaged or emptied and land on this site's own repo instead
+    //
+    // a failure carries git's own explanation rather than only the command that failed
+    const git = (gitDir, args, input) => new Promise((resolve, reject) => {
+      const child = execFile('git', [...(gitDir ? [`--git-dir=${gitDir}`] : []), ...args], { cwd: cacheDir, encoding: 'buffer', maxBuffer: 1024 * 1024 * 1024 }, (err, stdout, stderr) => {
+        if (!err) return resolve(stdout)
+        err.message = stderr.toString().trim().split('\n').pop() || err.message.split('\n')[0]
+        reject(err)
+      })
       child.stdin.end(input)
     })
-    const cacheDir = path.join(__dirname, '.cache', 'docs-repos')
     fs.mkdirSync(cacheDir, { recursive: true })
     const dependencies = require('./package.json').dependencies
     const counts = { rebuilt: 0, unchanged: 0, kept: 0 }
 
     await Promise.all(Object.keys(repos).map(async repo => {
-      // get the repo up to date, or clone it the first time; the clone is made under another name and only renamed into place once it is whole, so an interrupted one is not mistaken for a finished one next time
+      // get the repo up to date, or clone it the first time
+      //
+      // a cached repo that is no longer whole, such as one whose files a tool stashing or cleaning ignored files has taken away, is cloned again rather than used
+      //
+      // the clone is made under another name and only renamed into place once it is whole, so an interrupted one is not mistaken for a finished one next time
       const repoDir = path.join(cacheDir, `${repo}.git`)
+      if (fs.existsSync(repoDir)) {
+        const whole = await git(repoDir, ['rev-parse', '--is-bare-repository']).then(output => output.toString().trim() === 'true', () => false)
+        if (!whole) {
+          logger.warn(`roosevelt-website found the cached copy of ${repo} damaged, so it is being cloned again`)
+          fs.rmSync(repoDir, { recursive: true, force: true })
+        }
+      }
       try {
         if (fs.existsSync(repoDir)) {
-          await git(['fetch', '--quiet', '--force', '--prune', 'origin', '+refs/heads/*:refs/heads/*', '+refs/tags/*:refs/tags/*'], { cwd: repoDir })
+          await git(repoDir, ['fetch', '--quiet', '--force', '--prune', 'origin', '+refs/heads/*:refs/heads/*', '+refs/tags/*:refs/tags/*'])
         } else {
           const partialDir = `${repoDir}.partial`
           fs.rmSync(partialDir, { recursive: true, force: true })
-          await git(['clone', '--quiet', '--bare', dependencies[`docs-${repo}`], partialDir])
+          await git(null, ['clone', '--quiet', '--bare', dependencies[`docs-${repo}`], partialDir])
           fs.renameSync(partialDir, repoDir)
         }
       } catch (err) {
         if (!fs.existsSync(repoDir)) {
-          logger.warn(`roosevelt-website could not clone ${repo}, so its old versions are kept as they are: ${err.message.split('\n')[0]}`)
+          logger.warn(`roosevelt-website could not clone ${repo}, so its old versions are kept as they are: ${err.message}`)
           return
         }
-        logger.warn(`roosevelt-website could not fetch ${repo}, so its old versions are rebuilt from the copy fetched last time: ${err.message.split('\n')[0]}`)
+        logger.warn(`roosevelt-website could not fetch ${repo}, so its old versions are rebuilt from the copy fetched last time: ${err.message}`)
       }
 
       // the release tags, oldest first, which say where each version ends
-      const releases = (await git(['tag'], { cwd: repoDir })).toString().split('\n')
+      const releases = (await git(repoDir, ['tag'])).toString().split('\n')
         .filter(tag => /^v?\d+\.\d+\.\d+/.test(tag))
         .map(tag => ({ tag, version: tag.replace(/^v/, '') }))
         .sort((a, b) => compareVersions(a.version, b.version))
@@ -820,7 +845,7 @@ async function prebuild () {
       if (!pages.length) return
 
       // read all of them at once, which is far quicker than asking git for each file in turn
-      const output = await git(['cat-file', '--batch'], { cwd: repoDir, input: pages.map(page => `${page.commit}:${page.markdown}`).join('\n') + '\n' })
+      const output = await git(repoDir, ['cat-file', '--batch'], pages.map(page => `${page.commit}:${page.markdown}`).join('\n') + '\n')
       let offset = 0
       for (const page of pages) {
         const headerEnd = output.indexOf(10, offset)
