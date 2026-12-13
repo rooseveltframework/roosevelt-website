@@ -137,7 +137,9 @@
 }</code></pre>
 <ul>
 <li><code>csrfProtection</code> <em>[Boolean or Object]</em>: Whether to enable <a href="https://en.wikipedia.org/wiki/Cross-site_request_forgery">Cross-Site Request Forgery</a> protection. Default: <code>true</code>.<ul>
-<li>To disable the feature, set it to false. To exempt certain routes from protection, supply an object as your config with an array of exemptions.</li></ul></li>
+<li>Requires <code>expressSession</code> to be enabled.</li>
+<li>To disable the feature, set it to false. To exempt certain routes from protection, supply an object as your config with an array of exemptions.</li>
+<li>See the <a href="#csrf-protection">CSRF Protection</a> section for more information.</li></ul></li>
 </ul>
 <p>Example of exemptions list: <em>[Object]</em></p>
 <pre><code class="json language-json">{
@@ -404,7 +406,7 @@
           // write code to preprocess CSS here
           return {
             css: 'write code to output css here',
-            sourceMap: 'write code to output source map here (optional)
+            sourceMap: 'write code to output source map here (optional)'
           }
         }
       }
@@ -563,6 +565,33 @@
     "output": ".build/css"
   }
 }</code></pre>
+<h3 id="csrf-protection">CSRF protection</h3>
+<p>CSRF protection requires additional steps when making requests to protected routes. This involves passing the CSRF token from the backend to the frontend, and then returning that token when making a request from the frontend to the backend.</p>
+<p>To pass the token from the backend to the frontend, you can (1) create a JSON endpoint that fetches the token or (2) include the token in your view template.</p>
+<pre><code class="js language-js">// route that provides the token
+route.get('/endpoint-to-get-token', (req, res) =&gt; res.json({ token: req.csrfToken() }))
+
+// route that includes the token in a model for some template
+route.get('/endpoint-to-form', (req, res) =&gt; {
+  const model = {
+    token: req.csrfToken()
+  }
+
+  res.render('some-view', model)
+})</code></pre>
+<p>To pass the token from the frontend to the backend, you can (1) set the token as an <code>x-csrf-token</code> header or (2) include it as a hidden input with the name of <code>_csrf</code>.</p>
+<pre><code class="js language-js">// request that includes the token in headers
+const { token } = await fetch('/endpoint-to-get-token')
+const response = await fetch('/some-protected-endpoint', {
+  method: 'POST',
+  headers: {
+    'X-CSRF-TOKEN': token
+  }
+})</code></pre>
+<pre><code class="html language-html">&lt;!-- form that include the token in a request body --&gt;
+&lt;form action="/some-protected-endpoint" method="POST"&gt;
+  &lt;input type="hidden" name="_csrf" value={token}&gt;
+&lt;/form&gt;</code></pre>
 <h3 id="events">Events</h3>
 <p>Roosevelt provides a series of events you can attach code to by passing a function to the desired event as a parameter to Roosevelt's constructor like so:</p>
 <pre><code class="js language-js">(async () =&gt; {

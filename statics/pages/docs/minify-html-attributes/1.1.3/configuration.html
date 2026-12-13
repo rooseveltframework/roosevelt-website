@@ -18,27 +18,19 @@
 <p>The same directory may be given for more than one of these. Files are claimed by extension first, so a stylesheet sitting in your HTML directory is still read as a stylesheet.</p>
 <h3 id="what-gets-renamed">What gets renamed</h3>
 <ul>
-<li><code>renameAttributeValues</code> <em>[Array of Strings]</em>: Additional HTML attributes whose <em>values</em> should be renamed, the way <code>class</code> and <code>id</code> values are. Each attribute gets its own set of names, and the attribute name itself is left alone. Default <code>[]</code>.</li>
-</ul>
-<pre><code class="javascript language-javascript">  renameAttributeValues: ['custom-attr'] // &lt;p custom-attr="someName"&gt; becomes &lt;p custom-attr="a"&gt;</code></pre>
-<ul>
-<li><code>exemptNames</code> <em>[Array of Strings]</em>: Any names you want exempt from renaming. No other name will be given a replacement that collides with one of these. Default <code>[]</code>.</li>
-<li><code>exemptStylesheets</code> <em>[Array of Strings]</em>: Paths to stylesheets, or directories of them, that this module is not allowed to edit. Typically a dependency theme you pull in with <code>@import</code> from <code>node_modules</code>. Every class and ID they define is added to <code>exemptNames</code>, as is every class and ID matched by a substring selector in them like <code>[class^="col-"]</code>, so your markup keeps using the names those stylesheets expect. Default <code>[]</code>.</li>
-</ul>
-<pre><code class="javascript language-javascript">  exemptStylesheets: ['node_modules/some-css-framework/dist/framework.css']</code></pre>
-<ul>
-<li><code>exemptScripts</code> <em>[Array of Strings]</em>: Paths to scripts, or directories of them, that this module is not allowed to edit. Typically a library bundled in from <code>node_modules</code> that looks up elements by class or ID, or reads <code>data-*</code> attributes from your markup. Every class, ID, and <code>data-*</code> name they use is added to <code>exemptNames</code>, so your markup keeps using the names they expect. Default <code>[]</code>.</li>
-</ul>
-<pre><code class="javascript language-javascript">  exemptScripts: ['node_modules/some-ui-library/dist/library.js']</code></pre>
-<ul>
-<li><code>idReferenceAttributes</code> <em>[Array of Strings]</em>: Additional HTML attributes whose value is an ID, or a space-separated list of IDs, to be renamed along with the IDs they point at. Use it for attributes a library defines. A <code>data-*</code> attribute listed here still has its own name renamed unless that name is exempt or <code>disableDataReplacements</code> is set. Default <code>[]</code>.</li>
-</ul>
-<pre><code class="javascript language-javascript">  idReferenceAttributes: ['data-for'] // &lt;label data-for="choices"&gt; follows &lt;ul id="choices"&gt; when it becomes &lt;ul id="a"&gt;</code></pre>
-<ul>
-<li><code>disableClassReplacements</code> <em>[Boolean]</em>: Don't rename <code>class</code> attributes. Default: <code>false</code>.</li>
-<li><code>disableIdReplacements</code> <em>[Boolean]</em>: Don't rename <code>id</code> attributes. Default: <code>false</code>.</li>
-<li><code>disableDataReplacements</code> <em>[Boolean]</em>: Don't rename <code>data-*</code> attributes. Default: <code>false</code>.</li>
-<li><code>disableGlobalVariableReplacements</code> <em>[Boolean]</em>: Don't rename the implicit global variables browsers create for elements with an <code>id</code>. Only undeclared identifiers that match a real element ID, and that no script this module can see declares or assigns as a global, are ever renamed. Set this if your JS reads globals that are defined by a script this module cannot see and have not listed in <code>exemptScripts</code>. Default: <code>false</code>.</li>
+<li><p><code>renameAttributeValues</code> <em>[Array of Strings]</em>: Additional HTML attributes whose <em>values</em> should be renamed, the way <code>class</code> and <code>id</code> values are. Each attribute gets its own set of names, and the attribute name itself is left alone. Default <code>[]</code>.</p>
+<pre><code class="javascript language-javascript">renameAttributeValues: ['custom-attr'] // &lt;p custom-attr="someName"&gt; becomes &lt;p custom-attr="a"&gt;</code></pre></li>
+<li><p><code>exemptNames</code> <em>[Array of Strings]</em>: Any names you want exempt from renaming. No other name will be given a replacement that collides with one of these. Default <code>[]</code>.</p></li>
+<li><p><code>exemptStylesheets</code> <em>[Array of Strings]</em>: Paths to stylesheets, or directories of them, that this module is not allowed to edit. Typically a dependency theme you pull in with <code>@import</code> from <code>node_modules</code>. Every class and ID they define is added to <code>exemptNames</code>, as is every class and ID matched by a substring selector in them like <code>[class^="col-"]</code>, so your markup keeps using the names those stylesheets expect. Default <code>[]</code>.</p>
+<pre><code class="javascript language-javascript">exemptStylesheets: ['node_modules/some-css-framework/dist/framework.css']</code></pre></li>
+<li><p><code>exemptScripts</code> <em>[Array of Strings]</em>: Paths to scripts, or directories of them, that this module is not allowed to edit. Typically a library bundled in from <code>node_modules</code> that looks up elements by class or ID, or reads <code>data-*</code> attributes from your markup. Every class, ID, and <code>data-*</code> name they use is added to <code>exemptNames</code>, so your markup keeps using the names they expect. Default <code>[]</code>.</p>
+<pre><code class="javascript language-javascript">exemptScripts: ['node_modules/some-ui-library/dist/library.js']</code></pre></li>
+<li><p><code>idReferenceAttributes</code> <em>[Array of Strings]</em>: Additional HTML attributes whose value is an ID, or a space-separated list of IDs, to be renamed along with the IDs they point at. Use it for attributes a library defines. A <code>data-*</code> attribute listed here still has its own name renamed unless that name is exempt or <code>disableDataReplacements</code> is set. Default <code>[]</code>.</p>
+<pre><code class="javascript language-javascript">idReferenceAttributes: ['data-for'] // &lt;label data-for="choices"&gt; follows &lt;ul id="choices"&gt; when it becomes &lt;ul id="a"&gt;</code></pre></li>
+<li><p><code>disableClassReplacements</code> <em>[Boolean]</em>: Don't rename <code>class</code> attributes. Default: <code>false</code>.</p></li>
+<li><p><code>disableIdReplacements</code> <em>[Boolean]</em>: Don't rename <code>id</code> attributes. Default: <code>false</code>.</p></li>
+<li><p><code>disableDataReplacements</code> <em>[Boolean]</em>: Don't rename <code>data-*</code> attributes. Default: <code>false</code>.</p></li>
+<li><p><code>disableGlobalVariableReplacements</code> <em>[Boolean]</em>: Don't rename the implicit global variables browsers create for elements with an <code>id</code>. Only undeclared identifiers that match a real element ID, and that no script this module can see declares or assigns as a global, are ever renamed. Set this if your JS reads globals that are defined by a script this module cannot see and have not listed in <code>exemptScripts</code>. Default: <code>false</code>.</p></li>
 </ul>
 <h3 id="which-files-get-read">Which files get read</h3>
 <ul>

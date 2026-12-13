@@ -129,7 +129,11 @@ function harvestConfigSubpages () {
   } catch {
     return [] // no configuration docs to read, so there are no subpages to build
   }
+  return configSubpagesFrom(index)
+}
 
+// reads the list of subpages out of the configuration index, which an old version of the docs needs done to the index as it stood in that version rather than to the current one
+function configSubpagesFrom (index) {
   const details = index.match(/<details[^>]*>[\s\S]*?<\/details>/i)
   if (!details) return []
 
@@ -183,6 +187,15 @@ const skippedVersions = {
 
 function versionIsSkipped (repo, version) {
   return (skippedVersions[repo] || []).includes(version)
+}
+
+// old versions of the docs that the build keeps exactly as they are committed rather than rebuilding them from their markdown
+//
+// each old version is rebuilt from the last commit before the next tagged release, which goes wrong when the docs were reorganized for the next release before it was tagged, since the commit before the tag already has the new layout
+//
+// roosevelt 0.31.8: its configuration docs were split into a page per topic for 0.32.0 before that was tagged, so rebuilt from the commit before 0.32.0 its configuration page would link to subpages 0.31.8 does not have, and its other pages would describe 0.32.0
+const frozenVersions = {
+  roosevelt: ['0.31.8']
 }
 
 // compares two version numbers the way semver does, e.g. 1.2.10 is newer than 1.2.9 rather than older than it like a default alphabetical sort would conclude
@@ -410,21 +423,69 @@ async function prebuild () {
     excludeTrailingPunctuationFromURLs: true, // another natural language link parsing option, e.g. www.example.com! doesn't add the excalamation point to the link
     strikethrough: true, // supports markdown strikethroughs
     tables: true, // add support for tables
+    literalMidWordUnderscores: true, // leave underscores inside words alone the way github does, so a name like FALLBACK_DEPENDENCIES_PREFERRED_WILDCARD is not partly italicized
     ghCompatibleHeaderId: true // give headings the ids github gives them, which is what the markdown's own anchor links were written against; showdown's default drops the hyphens, so "use https" becomes #usehttps and every #use-https link in the markdown points at nothing
   })
 
   // fix bug in showdown related to disableForced4SpacesIndentedSublists not working correctly; this forces all lists to be 4 spaces per indentation level before running it through the markdown to html converter
+  //
+  // the nesting level is counted from where the list starts rather than from the left margin, because a list may start indented by a space or two, which github still renders as a list; counted from the margin, a list starting at 2 spaces would be pushed out to 4, which showdown renders as a code block instead
+  //
+  // whatever else sits inside a list item, such as a code block, is moved along with the item's bullet, since content left at its old indentation no longer lines up with the item and showdown stops treating it as part of the list
+  //
+  // lines inside code blocks are otherwise left alone, since a line starting with a dash there is code, not a list item
   function normalizeMarkdownIndentation (inputMarkdown) {
     const lines = inputMarkdown.split('\n')
+    let fence = null // the fence that opened the code block the current line is in, if it is in one
+    let fenceShift = 0 // how far the lines of that code block are moved, which is however far the list item it belongs to was moved
+    let listIndent = null // how far the first item of the current list is indented, if the current line is in a list
+    let items = [] // the list items the current line may belong to, innermost last; each notes the column its content starts at in the markdown (from) and once normalized (to)
+    let previousLine = ''
+    const shift = (line, by) => by >= 0 ? ' '.repeat(by) + line : line.replace(new RegExp(`^ {0,${-by}}`), '')
     const normalizedLines = lines.map(line => {
-      // match lines that start with a bullet point (-) and have leading spaces
-      return line.replace(/^(\s*)([-]\s)/, (match, spaces, bullet) => {
-        const level = Math.floor(spaces.length / 2) // calculate nesting level based on 2-space increments
-        const normalizedIndentation = '    '.repeat(level) // normalize to 4 spaces per level
-        return normalizedIndentation + bullet
-      })
+      const normalizedLine = normalizeLine(line)
+      previousLine = line
+      return normalizedLine
     })
     return normalizedLines.join('\n')
+
+    function normalizeLine (line) {
+      const fenceMatch = line.match(/^(\s*)(`{3,}|~{3,})/)
+      if (fence) {
+        if (fenceMatch && fenceMatch[2][0] === fence[0] && fenceMatch[2].length >= fence.length) fence = null // the code block ends
+        return line.trim() ? shift(line, fenceShift) : line
+      }
+      if (!line.trim()) return line // a blank line does not end a list
+      const spaces = line.match(/^\s*/)[0].length
+      const bullet = !/^\s*([-*_])(\s*\1){2,}\s*$/.test(line) && line.match(/^(\s*)([-*+]\s+)/) // a line of three or more dashes, asterisks, or underscores is a horizontal rule rather than a bullet
+      const isListItem = bullet || /^\s*\d+[.)]\s/.test(line)
+      if (!isListItem) {
+        if (!spaces) { // text at the margin ends the list
+          listIndent = null
+          items = []
+        }
+        while (items.length && items[items.length - 1].from > spaces) items.pop() // it belongs to the innermost item it is indented far enough to be inside of
+        const item = items[items.length - 1]
+        const by = item ? item.to - item.from : 0
+        if (fenceMatch) {
+          fence = fenceMatch[2]
+          fenceShift = by
+          if (item && previousLine.trim()) return '\n' + shift(line, by) // showdown only sees a code block in a list item when a blank line comes before it
+        }
+        return shift(line, by)
+      }
+      if (listIndent === null) {
+        if (spaces > 3) return line // indented this far with no list to belong to, it is a code block
+        listIndent = spaces // the start of a new list
+      }
+      if (spaces < listIndent) listIndent = spaces
+      while (items.length && items[items.length - 1].from > spaces) items.pop() // close the items this one is not nested inside of
+      if (!bullet) return line // numbered lists are left as they are
+      const level = Math.floor((spaces - listIndent) / 2) // calculate nesting level based on 2-space increments from the start of the list
+      const normalizedIndentation = '    '.repeat(level) // normalize to 4 spaces per level
+      items.push({ from: spaces + bullet[2].length, to: normalizedIndentation.length + 4 })
+      return normalizedIndentation + bullet[2].trim() + '   ' + line.slice(spaces + bullet[2].length)
+    }
   }
 
   // the templates some repos ship are copied in as they are, and they title their pages in lower case
@@ -478,6 +539,23 @@ async function prebuild () {
       const base = repo === 'roosevelt' ? '/docs/{currentVersion.roosevelt}' : `/docs/${repo}/{currentVersion.${repo}}`
       return `href="${base}/${page}${anchor || ''}"`
     })
+  }
+
+  // the html inside a page's article, made from the markdown it is built from; the old versions of the docs are rebuilt with this too, from the markdown as it stood in each version, so the configuration subpages are passed in rather than read from the current version
+  function articleHTML (repo, fileToConvert, markdown, subpages) {
+    let html = markdownToHTML(markdown)
+
+    // the configuration index is the one page whose details element is worth keeping: everywhere else it exists only to give github a table of contents, but here it is the table of contents the page needs
+    //
+    // so rather than being dropped it is rewritten to point at this site's own pages, with the version left as a teddy variable so the same html serves both the latest and the numbered copy of the page
+    if (repo === 'roosevelt' && fileToConvert === 'CONFIGURATION.md' && subpages.length) {
+      const links = subpages.map(subpage => `      <li><a href="/docs/{currentVersion.roosevelt}/${subpage.page}/">${subpage.label}</a></li>`).join('\n')
+      // showdown wraps the details element in a paragraph, and a nav inside a paragraph is not valid html, so the paragraph tags are replaced along with it
+      html = html.replace(/(?:<p>\s*)?<details[^>]*>[\s\S]*?<\/details>(?:\s*<\/p>)?/i, `<nav class="toc">\n  <ul>\n${links}\n  </ul>\n</nav>`)
+    }
+
+    html = html.replace(/<details[^>]*>.*?<\/details>/gis, '') // remove <details open> from resulting output — that content is exclusive to viewing the file on github
+    return rewriteDocLinks(html, repo)
   }
 
   // page titles for the main page for each of these projects
@@ -542,19 +620,7 @@ async function prebuild () {
         logger.error(`Could not load ./node_modules/docs-${repo}/${fileToConvert}`)
         continue
       }
-      let html = markdownToHTML(fileContents)
-
-      // the configuration index is the one page whose details element is worth keeping: everywhere else it exists only to give github a table of contents, but here it is the table of contents the page needs
-      //
-      // so rather than being dropped it is rewritten to point at this site's own pages, with the version left as a teddy variable so the same html serves both the latest and the numbered copy of the page
-      if (repo === 'roosevelt' && fileToConvert === 'CONFIGURATION.md' && configSubpages.length) {
-        const links = configSubpages.map(subpage => `      <li><a href="/docs/{currentVersion.roosevelt}/${subpage.page}/">${subpage.label}</a></li>`).join('\n')
-        // showdown wraps the details element in a paragraph, and a nav inside a paragraph is not valid html, so the paragraph tags are replaced along with it
-        html = html.replace(/(?:<p>\s*)?<details[^>]*>[\s\S]*?<\/details>(?:\s*<\/p>)?/i, `<nav class="toc">\n  <ul>\n${links}\n  </ul>\n</nav>`)
-      }
-
-      html = html.replace(/<details[^>]*>.*?<\/details>/gis, '') // remove <details open> from resulting output — that content is exclusive to viewing the file on github
-      html = rewriteDocLinks(html, repo)
+      let html = articleHTML(repo, fileToConvert, fileContents, configSubpages)
 
       // postprocess the generated html
       let pageTitle = path.basename(fileToConvert, '.md') // the file name alone, since a file kept in a subfolder of its repo is published alongside the rest of that repo's pages
@@ -676,6 +742,119 @@ async function prebuild () {
         }
       }
     }
+  }
+
+  // the old versions of the docs are rebuilt too, from the markdown as it stood in each version, so that a fix to how markdown is turned into html reaches every version rather than only the newest
+  //
+  // fast mode skips this along with the rest of the old versions
+  if (!fastMode) await rebuildOldVersions()
+
+  // each module's repo is kept as a bare clone in .cache/docs-repos, which only has to be fetched from on later builds, and the markdown of every old version is read out of it
+  //
+  // a version's markdown is read from the last commit before the next tagged release, since docs are often edited between releases, and those edits belong to the version that was current when they were made
+  //
+  // the changelog is the exception: it is read from the version's own release tag, since the entries for the next release are written before it is tagged, so the commit before that tag would show them in the old version's changelog
+  //
+  // a version listed in frozenVersions is not rebuilt at all
+  //
+  // only the html inside each page's article is replaced; the rest of the page, such as its title, was decided when that version was current and is kept as it was
+  //
+  // anything that cannot be rebuilt is kept as it is committed rather than failing the build: a repo that cannot be fetched, such as when offline, a version with no newer tagged release, a changelog whose version has no tag of its own, or a page whose markdown that commit does not have
+  async function rebuildOldVersions () {
+    const { execFile } = require('child_process')
+    const git = (args, { cwd, input } = {}) => new Promise((resolve, reject) => {
+      const child = execFile('git', args, { cwd, encoding: 'buffer', maxBuffer: 1024 * 1024 * 1024 }, (err, stdout) => err ? reject(err) : resolve(stdout))
+      child.stdin.end(input)
+    })
+    const cacheDir = path.join(__dirname, '.cache', 'docs-repos')
+    fs.mkdirSync(cacheDir, { recursive: true })
+    const dependencies = require('./package.json').dependencies
+    const counts = { rebuilt: 0, unchanged: 0, kept: 0 }
+
+    await Promise.all(Object.keys(repos).map(async repo => {
+      // get the repo up to date, or clone it the first time; the clone is made under another name and only renamed into place once it is whole, so an interrupted one is not mistaken for a finished one next time
+      const repoDir = path.join(cacheDir, `${repo}.git`)
+      try {
+        if (fs.existsSync(repoDir)) {
+          await git(['fetch', '--quiet', '--force', '--prune', 'origin', '+refs/heads/*:refs/heads/*', '+refs/tags/*:refs/tags/*'], { cwd: repoDir })
+        } else {
+          const partialDir = `${repoDir}.partial`
+          fs.rmSync(partialDir, { recursive: true, force: true })
+          await git(['clone', '--quiet', '--bare', dependencies[`docs-${repo}`], partialDir])
+          fs.renameSync(partialDir, repoDir)
+        }
+      } catch (err) {
+        if (!fs.existsSync(repoDir)) {
+          logger.warn(`roosevelt-website could not clone ${repo}, so its old versions are kept as they are: ${err.message.split('\n')[0]}`)
+          return
+        }
+        logger.warn(`roosevelt-website could not fetch ${repo}, so its old versions are rebuilt from the copy fetched last time: ${err.message.split('\n')[0]}`)
+      }
+
+      // the release tags, oldest first, which say where each version ends
+      const releases = (await git(['tag'], { cwd: repoDir })).toString().split('\n')
+        .filter(tag => /^v?\d+\.\d+\.\d+/.test(tag))
+        .map(tag => ({ tag, version: tag.replace(/^v/, '') }))
+        .sort((a, b) => compareVersions(a.version, b.version))
+
+      // every page of every old version that is made from markdown, which leaves out the pages copied in as teddy templates and the ones that only redirect
+      const currentVersion = require(`./node_modules/docs-${repo}/package.json`).version // its pages were written above, from the module itself
+      const versionsDir = repo === 'roosevelt' ? 'statics/pages/docs' : `statics/pages/docs/${repo}`
+      const markdownFor = Object.fromEntries(Object.entries(repos[repo]).map(([markdown, page]) => [page, markdown]))
+      const pages = []
+      for (const version of fs.readdirSync(versionsDir)) {
+        if (!/^\d+\.\d+\.\d+/.test(version) || version === currentVersion || versionIsSkipped(repo, version)) continue
+        const frozen = (frozenVersions[repo] || []).includes(version)
+        const nextRelease = releases.find(release => compareVersions(release.version, version) > 0)
+        const commit = nextRelease && `${nextRelease.tag}~1` // the commit before the one tagged as the next release
+        const ownRelease = releases.find(release => release.version === version)
+        for (const page of fs.readdirSync(path.join(versionsDir, version))) {
+          // a configuration subpage that a version had but the current one no longer lists is still found by its name
+          const markdown = markdownFor[page] || (repo === 'roosevelt' && /^config-[a-z-]+\.html$/.test(page) ? page.replace(/\.html$/, '').toUpperCase() + '.md' : null)
+          if (!markdown) continue
+          const pageCommit = markdown === 'CHANGELOG.md' ? ownRelease?.tag : commit
+          if (pageCommit && !frozen) pages.push({ version, page, markdown, commit: pageCommit })
+          else counts.kept++
+        }
+      }
+      if (!pages.length) return
+
+      // read all of them at once, which is far quicker than asking git for each file in turn
+      const output = await git(['cat-file', '--batch'], { cwd: repoDir, input: pages.map(page => `${page.commit}:${page.markdown}`).join('\n') + '\n' })
+      let offset = 0
+      for (const page of pages) {
+        const headerEnd = output.indexOf(10, offset)
+        const header = output.toString('utf8', offset, headerEnd).split(' ')
+        offset = headerEnd + 1
+        if (header[1] !== 'blob') continue // that commit does not have this file
+        const size = parseInt(header[2], 10)
+        page.source = output.toString('utf8', offset, offset + size)
+        offset += size + 1
+      }
+
+      for (const page of pages) {
+        const file = path.join(versionsDir, page.version, page.page)
+        const existing = fs.readFileSync(file, 'utf8')
+        const parts = existing.match(/^([\s\S]*?<arg pageContent><article>)[\s\S]*(<\/article><\/arg><\/include>\s*)$/)
+        if (!page.source || !parts) {
+          counts.kept++
+          continue
+        }
+        // at a release tag, a changelog may still start with a title the page's own title already gives, and with a next version section holding changes that were not part of that release, or only a placeholder for them; both are left out, as the current changelogs no longer have them
+        if (page.markdown === 'CHANGELOG.md') page.source = page.source.replace(/^#\s[^\n]*\n+/, '').replace(/^## Next version\n[\s\S]*?(?=^## |(?![\s\S]))/m, '')
+        const subpages = repo === 'roosevelt' && page.markdown === 'CONFIGURATION.md' ? configSubpagesFrom(page.source) : []
+        const rebuilt = parts[1] + articleHTML(repo, page.markdown, page.source, subpages) + parts[2]
+        if (rebuilt === existing) {
+          counts.unchanged++
+          continue
+        }
+        fs.writeFileSync(file, rebuilt)
+        counts.rebuilt++
+        logger.log('📝', `roosevelt-website rebuilding old HTML file ${file}`.green)
+      }
+    }))
+
+    logger.log('📚', `roosevelt-website old versions of the docs: ${counts.rebuilt} pages rebuilt, ${counts.unchanged} already up to date, ${counts.kept} kept as they are`.green)
   }
 }
 

@@ -292,13 +292,14 @@
 <ul>
 <li><p>Breaking: Changed <code>http/s</code> param structure:</p>
 <ul>
-<li>Changed <code>port</code> param to <code>http.port</code> and changed the default to <code>43763</code>.</li>
-<li>Changed <code>https.port</code> param default to <code>43711</code>.</li>
-<li>Removed <code>https.force</code> param. Non-secure <code>http</code> can now be disabled via <code>http.enable</code> being set to false.</li>
-<li>Removed <code>authInfoPath</code>, <code>passphrase</code>, <code>caCert</code>, <code>requestCert</code>, and <code>rejectUnauthorized</code> params. Replaced them with <code>options</code> where you can pass any <a href="https://nodejs.org/api/tls.html#tlscreatesecurecontextoptions">native option</a>.<ul>
+<li><p>Changed <code>port</code> param to <code>http.port</code> and changed the default to <code>43763</code>.</p></li>
+<li><p>Changed <code>https.port</code> param default to <code>43711</code>.</p></li>
+<li><p>Removed <code>https.force</code> param. Non-secure <code>http</code> can now be disabled via <code>http.enable</code> being set to false.</p></li>
+<li><p>Removed <code>authInfoPath</code>, <code>passphrase</code>, <code>caCert</code>, <code>requestCert</code>, and <code>rejectUnauthorized</code> params. Replaced them with <code>options</code> where you can pass any <a href="https://nodejs.org/api/tls.html#tlscreatesecurecontextoptions">native option</a>.</p>
+<ul>
 <li>The <code>ca</code>, <code>cert</code>, <code>key</code>, and <code>pfx</code> params can take file paths relative to your <code>secretsDir</code> in addition to everything else natively supported (strings, buffers, and arrays of strings or buffers).</li>
 <li>The file paths get resolved within arrays if you pass arrays to any of those as well.</li></ul></li>
-<li>These collective changes mean most Roosevelt apps will need to alter their Roosevelt configs from something that looks like:</li></ul>
+<li><p>These collective changes mean most Roosevelt apps will need to alter their Roosevelt configs from something that looks like:</p>
 <pre><code>"port": 19679,
 "https": {
   "enable": true,
@@ -310,9 +311,8 @@
       "key": "key.pem"
     }
   }
-},</code></pre>
-<ul>
-<li>To be something like this instead:</li></ul>
+},</code></pre></li>
+<li><p>To be something like this instead:</p>
 <pre><code>"http": {
   "enable": false
 },
@@ -323,7 +323,7 @@
     "cert": "cert.pem",
     "key": "key.pem"
   }
-},</code></pre></li>
+},</code></pre></li></ul></li>
 <li><p>Breaking: Changed behavior of <code>NODE_PORT</code> environment variable to now set <code>https</code> port when <code>https</code> is enabled and fall back to <code>http</code> if <code>https</code> is disabled.</p></li>
 <li><p>Breaking: Moved the versioning of webpack from Roosevelt itself to the app. You will need to declare webpack as a dependency in your app if you intend to use the JS bundler feature in Roosevelt.</p></li>
 <li><p>Breaking: Changed <code>js.webpack.bundles.env</code> param to require values <code>development</code> or <code>production</code> instead of <code>dev</code> or <code>prod</code>.</p></li>
@@ -342,7 +342,8 @@
 <li><p>Added new recognized environment variable: <code>MAKE_BUILD_ARTIFACTS</code> will allow you to set Roosevelt's <code>makeBuildArtifacts</code> config.</p></li>
 <li><p>Added new param <code>minifyHtmlAttributes</code>: Settings to pass to <a href="https://github.com/rooseveltframework/minify-html-attributes">minify-html-attributes</a>.</p>
 <ul>
-<li>Options:<ul>
+<li><p>Options:</p>
+<ul>
 <li><code>enable</code>: Whether or not to enable <code>minify-html-attributes</code>.<ul>
 <li>Default: <em>[Boolean]</em> <code>false</code>.</li>
 <li>Available options:<ul>
@@ -351,13 +352,13 @@
 <li><code>true</code>: Will be taken to mean <code>'production'</code>.</li></ul></li></ul></li>
 <li><code>minifyHtmlAttributesParams</code>: Params to pass to <a href="https://github.com/rooseveltframework/minify-html-attributes">minify-html-attributes</a>.<ul>
 <li>Default: <em>[Object]</em> <code>{}</code></li></ul></li></ul></li>
-<li>Default: <em>[Object]</em></li></ul>
+<li><p>Default: <em>[Object]</em></p>
 <pre><code class="json language-json">{
   "enable": true,
   "minifyHtmlAttributesParams": {}
-}</code></pre>
+}</code></pre></li>
+<li><p>Note: Roosevelt will always override 3 params from <a href="https://github.com/rooseveltframework/minify-html-attributes">minify-html-attributes</a>:</p>
 <ul>
-<li>Note: Roosevelt will always override 3 params from <a href="https://github.com/rooseveltframework/minify-html-attributes">minify-html-attributes</a>:<ul>
 <li><code>htmlDir</code> will always be set to Roosevelt's <code>preprocessedViewsPath</code>.</li>
 <li><code>cssDir</code> will always be set to Roosevelt's <code>preprocessedStaticsPath</code>.</li>
 <li><code>jsDir</code> will always be set to Roosevelt's <code>preprocessedStaticsPath</code>.</li></ul></li></ul></li>
@@ -379,11 +380,11 @@
 <li>This is breaking because if you leave it enabled by default (recommended), you will need to add <code>.preprocessed_views</code> to your <code>.gitignore</code>.</li></ul></li>
 <li><p>Breaking: Switched to external source maps for the CSS preprocessor. This necessitated changing the custom CSS preprocessor API to require returning an object instead of a string.</p>
 <ul>
-<li>If you have written a custom CSS preprocessor, the new return value is:</li></ul>
+<li><p>If you have written a custom CSS preprocessor, the new return value is:</p>
 <pre><code class="javascript language-javascript">return {
   css: 'write code to output css here',
   sourceMap: 'write code to output source map here (optional)'
-}</code></pre></li>
+}</code></pre></li></ul></li>
 <li><p>Added new param <code>prodSourceMaps</code> to allow source maps to be generated in prod mode for both CSS and JS.</p></li>
 <li><p>Added IP address to the output when the server starts.</p></li>
 <li><p>Added new CLI script <code>secretsGenerator.js</code> that allows you to combine <code>certsGenerator.js</code>, <code>csrfSecretGenerator.js</code>, and <code>sessionSecretGenerator.js</code> into one command.</p></li>
@@ -887,7 +888,7 @@
 <h2 id="0145">0.14.5</h2>
 <ul>
 <li><code>staticsSymlinksToPublic</code> will now create missing subdirectories necessary to create a symlink in a target location.</li>
-<li>Fixed a bug which caused Java hs<em>err</em>pid error logs to pile up in your app directory under certain conditions.</li>
+<li>Fixed a bug which caused Java hs_err_pid error logs to pile up in your app directory under certain conditions.</li>
 <li>Fixed a bug which caused frontend reload to not work on the various error pages.</li>
 <li>Added code comment above frontend reload script tag to explain that it is injected by Roosevelt.</li>
 <li>Did some copyediting on frontend reload logging.</li>

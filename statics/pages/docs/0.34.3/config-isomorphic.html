@@ -42,14 +42,16 @@
   apiRoute: '/api',
   output: 'js/models'
 }</code></pre>
-<pre><code>- By default, client models will execute a default model: `js.sourcePath/models/_defaultModel.js`.
-    - To change what **all** of your models do, edit that file.
-    - To change **one** model, write your own `js.sourcePath/models/&lt;name&gt;.js` instead, which replaces the generated one for that model.
-    - `_defaultModel` alone is called as `_defaultModel({ model, route }, ...args)`:
-        - `model` is the name of the model it is standing in for, e.g. `homepage` or `admin/reports`.
-        - `route` is where the default posts, e.g. `/api/homepage`. An implementation that is not HTTP ignores it and works from `model`.
-        - `args` is whatever the caller passed the model. The default ignores it, because an isomorphic controller hands its models the request and response, which are not things to send over the wire.
-    - A model of your own is not called that way. It replaces the generated one outright, so it is called by whatever calls the model, which for an isomorphic controller means `(req, res)`, exactly as the server side model of the same name is called. It never sees `model` or `route`, since it already knows which model it is.</code></pre>
+<ul>
+<li>By default, client models will execute a default model: <code>js.sourcePath/models/_defaultModel.js</code>.<ul>
+<li>To change what <strong>all</strong> of your models do, edit that file.</li>
+<li>To change <strong>one</strong> model, write your own <code>js.sourcePath/models/&lt;name&gt;.js</code> instead, which replaces the generated one for that model.</li>
+<li><code>_defaultModel</code> alone is called as <code>_defaultModel({ model, route }, ...args)</code>:<ul>
+<li><code>model</code> is the name of the model it is standing in for, e.g. <code>homepage</code> or <code>admin/reports</code>.</li>
+<li><code>route</code> is where the default posts, e.g. <code>/api/homepage</code>. An implementation that is not HTTP ignores it and works from <code>model</code>.</li>
+<li><code>args</code> is whatever the caller passed the model. The default ignores it, because an isomorphic controller hands its models the request and response, which are not things to send over the wire.</li></ul></li>
+<li>A model of your own is not called that way. It replaces the generated one outright, so it is called by whatever calls the model, which for an isomorphic controller means <code>(req, res)</code>, exactly as the server side model of the same name is called. It never sees <code>model</code> or <code>route</code>, since it already knows which model it is.</li></ul></li>
+</ul>
 <p>The one the app generator writes, which is the starting point:</p>
 <pre><code class="javascript language-javascript">// statics/js/models/_defaultModel.js
 module.exports = async ({ model, route }) =&gt; {
