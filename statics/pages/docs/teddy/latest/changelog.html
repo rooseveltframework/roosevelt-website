@@ -1,7 +1,33 @@
 <include src="layouts/main">
 <arg pageTitle>Teddy — Changelog</arg>
 <arg pageId>teddy-teddy-—-changelog</arg>
-<arg pageContent><article><h2 id="234">2.3.4</h2>
+<arg pageContent><article><h2 id="237">2.3.7</h2>
+<ul>
+<li>Fixed some performance problems that unusual values in the model could cause, such as very long or deeply nested <code>{variable}</code> names.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="236">2.3.6</h2>
+<ul>
+<li>Fixed Teddy tags inside a <code>&lt;title&gt;</code>, such as <code>&lt;title&gt;{appTitle}&lt;if pageTitle&gt; — {pageTitle}&lt;/if&gt;&lt;/title&gt;</code>, being written out as text on the server rather than run.</li>
+<li>Fixed a bare <code>&lt;</code> inside a <code>&lt;title&gt;</code>, such as <code>&lt;title&gt;a&lt;b and c&lt;/title&gt;</code>, being read as the start of an element that swallowed the rest of the title.</li>
+<li>Fixed a browser render writing a bare <code>&lt;</code> or <code>&gt;</code> in text out as <code>&amp;lt;</code> or <code>&amp;gt;</code>, where a server render writes it as it was written.</li>
+</ul>
+<h2 id="235">2.3.5</h2>
+<ul>
+<li>Added support for looping over a <code>Map</code>, whose keys are converted to strings.</li>
+<li>Fixed a settings contamination bug by changing the template root and caching that a render picks up from the model, through Express' <code>settings.views</code> and <code>view cache</code> or the model's <code>cache</code>, to apply to that render alone. They used to change Teddy's settings for every render after it. Call <code>setTemplateRoot</code> or <code>setCacheTemplates</code> to change them for good.</li>
+<li>Fixed a dynamic <code>&lt;include&gt;</code>, such as <code>&lt;include src="{page}"&gt;</code>, keeping a compiled copy of every name the model gave it, including names of templates that don't exist. A model built from the request could grow the server's memory without limit. Only templates that exist are kept now, up to 1000 per include.</li>
+<li>Fixed a template that includes another not picking up the included template's new markup after <code>setTemplate</code> replaced it. The same applied with template caching off to a template passed as markup, or registered with <code>setTemplate</code>, that included a file which then changed.</li>
+<li>Fixed a function in the model making the render throw when a <code>{variable}</code> named it. A function now writes as <code>[Function]</code>, and never as its source code. A <code>BigInt</code> or <code>Symbol</code> no longer throws either.</li>
+<li>Fixed <code>{variables}</code> and conditions on the server finding properties every JavaScript object inherits, such as <code>{constructor}</code> writing <code>function Object() { [native code] }</code> and <code>&lt;if toString&gt;</code> being true. They now resolve as they do in the browser: as not being in the model.</li>
+<li>Fixed <code>render</code> throwing when its model was <code>null</code>, and when Express' <code>views</code> setting was an array.</li>
+<li>Fixed conditions comparing against a value holding a colon, such as <code>&lt;if url="https://example.com"&gt;</code> or <code>&lt;if time="10:30"&gt;</code>, always being false. Only a colon in the condition's name is rejected now.</li>
+<li>Fixed conditions comparing against a value holding <code>=</code>, such as <code>&lt;if q="a=b"&gt;</code>, dropping the <code>=</code> and comparing against <code>ab</code>. A value ending in <code>=</code> is no longer rejected.</li>
+<li>Fixed a one-line if outcome holding <code>=</code> or quotes in its value, such as <code>true="data-x='a=b'"</code>, being cut short at the second <code>=</code> and losing every quote in it.</li>
+<li>Fixed the model sent to a hydrating component writing <code>&lt;</code> as it is, so a value holding <code>&lt;!--</code> or <code>&lt;script</code> could change how the browser read the rest of the script. Every <code>&lt;</code> is written as <code>\u003c</code> now.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="234">2.3.4</h2>
 <ul>
 <li>Breaking: Changed an <code>&lt;include&gt;</code> whose <code>src</code> comes from a <code>{variable}</code>, such as <code>&lt;include src="{page}"&gt;</code>, to only load files inside the template root. A value from the model that climbed out with <code>..</code> or was an absolute path could read and render any <code>.html</code> file on the server. A <code>src</code> with no variable in it, such as <code>&lt;include src="../shared/header"&gt;</code>, can still point outside the root.</li>
 <li>Updated dependencies.</li>

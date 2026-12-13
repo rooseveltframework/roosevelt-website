@@ -1,0 +1,67 @@
+<include src="layouts/main">
+<arg pageTitle>Node.js PHP runner — Changelog</arg>
+<arg pageId>node-php-runner-node.js-php-runner-—-changelog</arg>
+<arg pageContent><article><h2 id="201">2.0.1</h2>
+<ul>
+<li>Fixed a crash of the whole Node process when a PHP worker died while larger renders were still being sent to it. Renders queued behind a worker that dies are now sent to another worker instead of failing with it.</li>
+<li>Fixed templates that declare a function or class failing with "Cannot redeclare" on their second render in a worker. They are now rendered in a PHP process of their own. See CONFIGURATION.md.</li>
+<li>Fixed files pulled in with <code>include_once</code> or <code>require_once</code> that set variables doing nothing from the second render in a worker onwards.</li>
+<li>Fixed templates rendered by a worker running in a function scope rather than the global scope, so <code>global</code> could not find variables the template set.</li>
+<li>Fixed settings a template changes, such as the timezone or <code>ini_set</code> values, carrying over to the next render in the same worker.</li>
+<li>Fixed model trimming sending a template less than it reads when a partial could be found in more than one place. Partials are now found the way PHP finds them.</li>
+<li>Fixed Express <code>views</code> given as a list of folders failing every render.</li>
+<li>Fixed <code>run</code> resolving a relative script path against this module's folder rather than the working directory, which also broke absolute paths.</li>
+<li>Fixed the synchronous methods failing on output larger than 1 MB.</li>
+<li>Fixed a template that writes straight to STDOUT or ends its output buffer garbling the reply from its worker.</li>
+<li>Fixed fatal errors in a worker, such as running out of memory, being reported only as an exit code rather than with PHP's own message.</li>
+<li>Fixed renders queuing behind a slow render while another worker sat idle. A render now goes to the worker with the least waiting on it.</li>
+<li>Fixed Express renders blocking Node while PHP runs when the worker pool is switched off.</li>
+<li>Fixed circular models failing to render through a worker.</li>
+<li>Fixed <code>configureWorkers</code> leaving no workers at all when given a <code>size</code> that is not a number.</li>
+<li>Fixed the TypeScript definitions requiring an argument for <code>configureWorkers</code>.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="200">2.0.0</h2>
+<ul>
+<li>Improved performance considerably in several places.</li>
+<li>Added <code>configureWorkers</code> to set how many PHP processes to keep, whether PHP rechecks a template on disk before reusing its compiled form, and whether to use worker processes at all. Added <code>stopWorkers</code> to stop them. See CONFIGURATION.md.</li>
+<li>Added <code>trimModel</code> param, on by default. Model trimming is a performance optimization, but you can turn it off if you see buggy behavior.</li>
+<li>Added a memory limit for the PHP processes, defaulting to 256 MB. PHP's command line runtime has none of its own, so a template that ran away would keep taking memory until the operating system killed something, which need not have been PHP. It is now the render that fails, and the worker is replaced. Added <code>memoryLimit</code> to <code>configureWorkers</code> to change it or turn it off.</li>
+<li>Fixed some ambiguous errors and improved stability.</li>
+<li>Fixed overly aggressive handling of circular references in model data.</li>
+<li>Updated various dependencies.</li>
+</ul>
+<h2 id="120">1.2.0</h2>
+<ul>
+<li>Added <code>runCode</code> and <code>runCodeWithData</code> methods so PHP code can be executed from memory instead of from a file.</li>
+<li>Hardened input handling to prevent command injection.</li>
+<li>Altered thrown error message to include PHP error output instead of being written directly to stderr.</li>
+<li>Altered error thrown when failing to start PHP at all. It now reports the underlying spawn error instead of <code>PHP process exited with code undefined</code>.</li>
+<li>Added TypeScript definitions for <code>run</code> and <code>runWithData</code>, which were previously missing.</li>
+<li>Updated various dependencies.</li>
+</ul>
+<h2 id="110">1.1.0</h2>
+<ul>
+<li>Added <code>run</code> and <code>runWithData</code> methods so this module can be used as a general purpose PHP runner.</li>
+<li>Updated various dependencies.</li>
+</ul>
+<h2 id="102">1.0.2</h2>
+<ul>
+<li>Added TypeScript definitions.</li>
+<li>Various dependencies bumped.</li>
+</ul>
+<h2 id="101">1.0.1</h2>
+<ul>
+<li>Renamed package from <code>express-php-view-engine</code> to <code>php</code>. Thanks to Elmer Bulthuis for transferring the package name.</li>
+<li>Various dependencies bumped.</li>
+</ul>
+<h2 id="100">1.0.0</h2>
+<ul>
+<li>Initial version of superseding project.<ul>
+<li><code>express-php-view-engine</code> notably does not attempt to finish the work of the old <code>php</code> module. Instead it allows the native PHP parser to execute as a child process within Express applications.</li></ul></li>
+</ul>
+<h2 id="001">0.0.1</h2>
+<ul>
+<li>Initial version of original project.<ul>
+<li>Originally the <code>php</code> module on npm was used by a separate project that attempted to implement a PHP parser in JavaScript for Node.js, but was never finished. One work in progress version was published, then the project remained stale for 8 years.</li></ul></li>
+</ul></article></arg></include>

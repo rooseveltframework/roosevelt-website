@@ -1,0 +1,37 @@
+<include src="layouts/main">
+<arg pageTitle>Node.js PHP runner — Configuration</arg>
+<arg pageId>node-php-runner-node.js-php-runner-—-configuration</arg>
+<arg pageContent><article><p>This module will register values from the data model you pass to the PHP script as global variables in your PHP script by default when you use PHP as an Express view engine or when you call <code>runWithData</code>. You can disable this behavior if desired in the following ways:</p>
+<p>Disable registering globally:</p>
+<pre><code class="js language-js">const php = require('php')
+php.disableRegisterGlobalModel()
+// can be reenabled by calling php.enableRegisterGlobalModel()</code></pre>
+<p>Disable registering on a per render basis in Express:</p>
+<pre><code class="js language-js">app.get('/', (req, res) =&gt; {
+  res.render('index.php', {
+    _REGISTER_GLOBAL_MODEL: false,
+    hello: 'world'
+  })
+})</code></pre>
+<p>Disable registering on a per render basis in <code>runWithData</code> (though if you're doing this, you probably should just use <code>php.run()</code> instead, as that method was written to use simpler logic that doesn't support passing data to PHP):</p>
+<pre><code class="js language-js">const output = await php.runWithData('some_php_script.php', {
+  _REGISTER_GLOBAL_MODEL: false,
+  hello: 'world'
+})</code></pre>
+<h2 id="configuring-the-php-worker-processes">Configuring the PHP worker processes</h2>
+<p>When PHP is used as an Express view engine, renders are sent to PHP processes that are already running. <code>configureWorkers</code> changes how those are run, and takes any of these settings:</p>
+<pre><code class="js language-js">const php = require('php')
+
+php.configureWorkers({
+  size: 4, // how many PHP processes to keep (default: 4, or the number of cores if that is fewer)
+  validateTimestamps: false, // whether PHP rechecks a template on disk before reusing its compiled form (default: true)
+  enabled: false, // false starts a PHP process per render instead, as this module did before workers existed (default: true)
+  trimModel: false, // false sends a template the whole model rather than the parts of it the template reads (default: true)
+  memoryLimit: '256M' // how much memory one render may use before PHP stops it (default: '256M', '-1' for no limit)
+})</code></pre>
+<p>Calling it stops any workers already running, so the next render starts them again under the new settings.</p>
+<p>Templates that declare functions or classes in a file pulled in with <code>include</code> or <code>require</code>, rather than <code>include_once</code> or <code>require_once</code>, are rendered in a PHP process of their own instead of a worker, which is slower.</p>
+<h2 id="stopping-the-php-worker-processes">Stopping the PHP worker processes</h2>
+<p>Workers do not keep Node running: an app that is otherwise finished will exit and take them with it. <code>stopWorkers</code> stops them sooner, for a test suite or an app that wants PHP gone before it finishes its own shutdown:</p>
+<pre><code class="js language-js">php.stopWorkers()</code></pre>
+<p>The next render starts them again.</p></article></arg></include>

@@ -1,7 +1,35 @@
 <include src="layouts/main">
 <arg pageTitle>Single Page Express — Changelog</arg>
 <arg pageId>single-page-express-single-page-express-—-changelog</arg>
-<arg pageContent><article><h2 id="231">2.3.1</h2>
+<arg pageContent><article><h2 id="232">2.3.2</h2>
+<ul>
+<li>Changed <code>res.render</code> to hand templates <code>app.locals</code> and <code>res.locals</code> along with the model, as Express does. The model overrides <code>res.locals</code>, which overrides <code>app.locals</code>.</li>
+<li>Changed form handling to work the way the browser does. A form with no <code>action</code> submits to the page it's on. A GET form puts its fields in <code>req.query</code> rather than <code>req.body</code>. A submit button's <code>formaction</code>, <code>formmethod</code> and <code>formtarget</code> are honored, and a submit that something else has already prevented is left alone.</li>
+<li>Changed link handling to capture relative urls, absolute urls to the same origin, and links with a hash, which is scrolled to once the page renders.</li>
+<li>Changed <code>res.redirect</code> so that a redirect from a GET takes the place of the page that redirected in the history, and a redirect to a url no route handles is left to the browser to load.</li>
+<li>Changed a memory history to give the page the app started on an entry of its own, so the back button can return to it. Going back or forward to a page no route handles now loads it in the browser.</li>
+<li>Changed <code>res.cookie</code> and <code>res.clearCookie</code> to return <code>res</code> so they chain, to read <code>maxAge</code> in milliseconds as Express does, and to store an object as JSON, which <code>req.cookies</code> reads back. <code>HttpOnly</code> is left off with a warning, since the browser drops any cookie set from the page that asks for it.</li>
+<li>Changed a key repeated in the query string or a form to be read as an array, as Express does.</li>
+<li>Fixed <code>next('route')</code> running the rest of the current route's handlers instead of skipping them.</li>
+<li>Fixed a handler that calls <code>next()</code> later, from a timer or a callback, stopping the request.</li>
+<li>Fixed errors not reaching the error handlers of a router or app mounted where they happened, or a route's own error handlers.</li>
+<li>Fixed a new <code>&lt;link&gt;</code> in a template's head that never loads anything, such as a canonical link, holding the page back forever.</li>
+<li>Fixed the top bar staying on screen after a navigation that rendered nothing, failed, or rendered a template that doesn't exist.</li>
+<li>Fixed links and forms going to whichever app was made first, so a sub-app made before the app it's mounted on took them.</li>
+<li>Fixed one cookie that isn't valid percent encoding breaking every navigation.</li>
+<li>Fixed an <code>expressVersion</code> given as a string, or above <code>5</code>, using the Express 4 route parser.</li>
+<li>Fixed params not being decoded in Express 4 mode.</li>
+<li>Fixed <code>req.path</code> reporting the url's path rather than the one asked for, which differ for a POST and in a memory history.</li>
+<li>Fixed the constructor throwing when called with no options.</li>
+<li>Fixed a render callback never hearing about a template that doesn't exist or failed to render.</li>
+<li>Fixed a new <code>&lt;script&gt;</code> in a template's head losing its contents, its <code>type</code> and its other attributes.</li>
+<li>Fixed requiring the module throwing where there is no DOM, such as from routes shared with the server.</li>
+<li>Fixed <code>app.use()</code> with an array of paths mounting its middleware at <code>/</code>, and added support for regular expressions as route paths.</li>
+<li>Fixed <code>req.subdomains</code> for a <code>subdomain offset</code> of <code>0</code> and for an ip address.</li>
+<li>Fixed <code>package.json</code>'s <code>main</code> pointing at a file that isn't published.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="231">2.3.1</h2>
 <ul>
 <li>Changed the default render method to skip view transitions for users whose system asks for reduced motion. Added the <code>viewTransitionsWithReducedMotion</code> constructor param to keep them.</li>
 <li>Changed the default render method to put focus back where it was when a page was left, usually the link that was followed, on going back or forward to that page.</li>

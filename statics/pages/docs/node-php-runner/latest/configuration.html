@@ -19,7 +19,7 @@ php.disableRegisterGlobalModel()
   hello: 'world'
 })</code></pre>
 <h2 id="configuring-the-php-worker-processes">Configuring the PHP worker processes</h2>
-<p>When PHP is used as an Express view engine, renders are sent to PHP processes that are already running. <code>configureWorkers</code> changes how those are run, and takes any of three settings:</p>
+<p>When PHP is used as an Express view engine, renders are sent to PHP processes that are already running. <code>configureWorkers</code> changes how those are run, and takes any of these settings:</p>
 <pre><code class="js language-js">const php = require('php')
 
 php.configureWorkers({
@@ -30,6 +30,7 @@ php.configureWorkers({
   memoryLimit: '256M' // how much memory one render may use before PHP stops it (default: '256M', '-1' for no limit)
 })</code></pre>
 <p>Calling it stops any workers already running, so the next render starts them again under the new settings.</p>
+<p>Templates that declare functions or classes in a file pulled in with <code>include</code> or <code>require</code>, rather than <code>include_once</code> or <code>require_once</code>, are rendered in a PHP process of their own instead of a worker, which is slower.</p>
 <h2 id="stopping-the-php-worker-processes">Stopping the PHP worker processes</h2>
 <p>Workers do not keep Node running: an app that is otherwise finished will exit and take them with it. <code>stopWorkers</code> stops them sooner, for a test suite or an app that wants PHP gone before it finishes its own shutdown:</p>
 <pre><code class="js language-js">php.stopWorkers()</code></pre>

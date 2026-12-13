@@ -1,7 +1,17 @@
 <include src="layouts/main">
 <arg pageTitle>Semantic Forms — Changelog</arg>
 <arg pageId>semantic-forms-semantic-forms-—-changelog</arg>
-<arg pageContent><article><h2 id="5320">5.3.20</h2>
+<arg pageContent><article><h2 id="5322">5.3.22</h2>
+<ul>
+<li>Added <code>delay</code> and <code>skip</code> options to the tooltips. <code>delay</code> waits the given number of milliseconds before showing a tooltip on hover or keyboard focus, and <code>skip</code> is a selector for elements that keep the browser's own title tooltip, such as <code>'[data-semantic-forms-clear]'</code> for the clear buttons.</li>
+<li>Fixed a bug preventing a tooltip's arrow from pointing at the middle of its element when the tooltip is pushed in from the edge of the window.</li>
+</ul>
+<h2 id="5321">5.3.21</h2>
+<ul>
+<li>Added tooltips, a separate entry point at <code>semantic-forms/tooltips</code> that shows an element's <code>title</code> as a styled tooltip instead of the browser's own. It works with or without the rest of Semantic Forms.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="5320">5.3.20</h2>
 <ul>
 <li>Fixed a checkbox or radio in a group being drawn narrower than the others when its label was long enough to wrap. The label was squeezing the control to make room for itself.</li>
 <li>Fixed a disabled or <code>readonly</code> file input throwing an error that left every field after it in the form unenhanced.</li>
