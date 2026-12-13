@@ -34,19 +34,19 @@
 <li><code>npm run prod</code></li>
 <li><code>npm run p</code></li>
 <li><code>npm start</code></li></ul></li>
-<li>Script is short for: <code>nodemon app.js --production-mode</code></li></ul></li>
+<li>Script is short for: <code>node app.js --production-mode</code></li></ul></li>
 <li><p><code>npm run development</code>: Runs the app in development mode.</p>
 <ul>
 <li>Default shorthands:<ul>
 <li><code>npm run dev</code></li>
 <li><code>npm run d</code></li></ul></li>
-<li>Script is short for: <code>nodemon app.js --development-mode</code></li></ul></li>
+<li>Script is short for: <code>node --watch app.js --development-mode</code></li></ul></li>
 <li><p><code>npm run production-proxy</code>: Runs the app in production mode, but with <code>localhostOnly</code> set to true and <code>hostPublic</code> set to false. This mode will make it so your app only listens to requests coming from localhost and does not serve anything in the public folder. This mode is useful when you want to host your app behind a reverse proxy from a web server like Apache or nginx and <a href="https://expressjs.com/en/advanced/best-practice-performance.html#use-a-reverse-proxy">is considered a best practice for Node.js deployments</a>.</p>
 <ul>
 <li>Default shorthands:<ul>
 <li><code>npm run prodproxy</code></li>
 <li><code>npm run x</code></li></ul></li>
-<li>Script is short for: <code>nodemon app.js --production-proxy-mode</code></li></ul></li>
+<li>Script is short for: <code>node app.js --production-proxy-mode</code></li></ul></li>
 </ul>
 <p>Roosevelt also ships a few commands of its own. They are available in any app that depends on Roosevelt, so you do not need a <code>scripts</code> entry in your <code>package.json</code> to use them:</p>
 <ul>

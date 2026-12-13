@@ -1,0 +1,3838 @@
+<include src="layouts/main">
+<arg pageTitle>Teddy — Benchmarks</arg>
+<arg pageId>teddy-teddy-—-benchmarks</arg>
+<arg pageContent><article><h1 id="templating-engine-benchmarks">Templating engine benchmarks</h1>
+<p>These benchmarks were ran on the following hardware:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node</td>
+<td>v26.9.0 (V8 14.6.202.34-node.32)</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Linux 7.0.0-48-generic x64</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>AMD Ryzen 9 9900X 12-Core Processor, 24 cores</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>121 GB</td>
+</tr>
+<tr>
+<td>Time per measurement</td>
+<td>1000 ms</td>
+</tr>
+<tr>
+<td>Process isolation</td>
+<td>one child process per measurement</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overall">Overall</h2>
+<h3 id="in-node-cached">In Node, cached</h3>
+<p>Geometric mean of the per scenario ratios to Teddy.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th style="text-align:right;">Scenarios</th>
+<th>vs Teddy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teddy</td>
+<td style="text-align:right;">6</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td style="text-align:right;">6</td>
+<td>1.25× slower</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td style="text-align:right;">6</td>
+<td>1.30× slower</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td style="text-align:right;">6</td>
+<td>1.36× slower</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td style="text-align:right;">6</td>
+<td>1.65× slower</td>
+</tr>
+<tr>
+<td>doT</td>
+<td style="text-align:right;">6</td>
+<td>2.65× slower</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td style="text-align:right;">6</td>
+<td>2.95× slower</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td style="text-align:right;">6</td>
+<td>5.77× slower</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td style="text-align:right;">6</td>
+<td>6.22× slower</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td style="text-align:right;">6</td>
+<td>7.43× slower</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td style="text-align:right;">6</td>
+<td>9.12× slower</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td style="text-align:right;">6</td>
+<td>9.44× slower</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td style="text-align:right;">6</td>
+<td>17.56× slower</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td style="text-align:right;">6</td>
+<td>30.16× slower</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td style="text-align:right;">6</td>
+<td>3144.05× slower</td>
+</tr>
+</tbody>
+</table>
+<h3 id="in-node-cold">In Node, cold</h3>
+<p>Geometric mean of the per scenario ratios to Teddy.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th style="text-align:right;">Scenarios</th>
+<th>vs Teddy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td style="text-align:right;">6</td>
+<td>14.30× faster</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td style="text-align:right;">6</td>
+<td>12.38× faster</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td style="text-align:right;">6</td>
+<td>9.63× faster</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td style="text-align:right;">6</td>
+<td>3.95× faster</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td style="text-align:right;">6</td>
+<td>3.79× faster</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td style="text-align:right;">6</td>
+<td>3.77× faster</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td style="text-align:right;">6</td>
+<td>3.52× faster</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td style="text-align:right;">6</td>
+<td>1.55× faster</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td style="text-align:right;">6</td>
+<td>1.53× faster</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td style="text-align:right;">6</td>
+<td>1.49× faster</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td style="text-align:right;">6</td>
+<td>1.39× faster</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td style="text-align:right;">6</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td style="text-align:right;">6</td>
+<td>1.79× slower</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td style="text-align:right;">6</td>
+<td>2.74× slower</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td style="text-align:right;">6</td>
+<td>17.19× slower</td>
+</tr>
+</tbody>
+</table>
+<h3 id="in-a-browser-cached">In a browser, cached</h3>
+<p>Ratios to <strong>Teddy (emitted js)</strong>. Teddy is listed twice because it is the only engine here that renders two different ways: from emitted JavaScript, or by walking a node tree with no build step. <a href="#in-a-browser-cached-chromium">The detail below</a> says more about both.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th style="text-align:right;">Scenarios</th>
+<th>vs Teddy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teddy (emitted js)</td>
+<td style="text-align:right;">6</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td style="text-align:right;">6</td>
+<td>1.23× slower</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td style="text-align:right;">6</td>
+<td>1.30× slower</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td style="text-align:right;">6</td>
+<td>1.41× slower</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td style="text-align:right;">6</td>
+<td>1.66× slower</td>
+</tr>
+<tr>
+<td>doT</td>
+<td style="text-align:right;">6</td>
+<td>1.93× slower</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td style="text-align:right;">6</td>
+<td>2.46× slower</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td style="text-align:right;">6</td>
+<td>4.23× slower</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td style="text-align:right;">6</td>
+<td>5.41× slower</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td style="text-align:right;">6</td>
+<td>6.24× slower</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td style="text-align:right;">6</td>
+<td>6.31× slower</td>
+</tr>
+<tr>
+<td>Teddy (tree walk)</td>
+<td style="text-align:right;">6</td>
+<td>6.70× slower</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td style="text-align:right;">6</td>
+<td>7.13× slower</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td style="text-align:right;">6</td>
+<td>13.36× slower</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td style="text-align:right;">6</td>
+<td>60.69× slower</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td style="text-align:right;">0</td>
+<td>cannot run client-side</td>
+</tr>
+</tbody>
+</table>
+<h3 id="in-a-browser-cold">In a browser, cold</h3>
+<p>Geometric mean of the per scenario ratios to Teddy.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th style="text-align:right;">Scenarios</th>
+<th>vs Teddy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td style="text-align:right;">6</td>
+<td>15.51× faster</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td style="text-align:right;">6</td>
+<td>10.17× faster</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td style="text-align:right;">6</td>
+<td>7.10× faster</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td style="text-align:right;">6</td>
+<td>5.55× faster</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td style="text-align:right;">6</td>
+<td>3.81× faster</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td style="text-align:right;">6</td>
+<td>3.65× faster</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td style="text-align:right;">6</td>
+<td>2.96× faster</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td style="text-align:right;">6</td>
+<td>1.71× faster</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td style="text-align:right;">6</td>
+<td>1.28× faster</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td style="text-align:right;">6</td>
+<td>1.26× faster</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td style="text-align:right;">6</td>
+<td>same</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td style="text-align:right;">6</td>
+<td>1.24× slower</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td style="text-align:right;">0</td>
+<td>compiles ahead of time</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td style="text-align:right;">0</td>
+<td>compiles ahead of time</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td style="text-align:right;">0</td>
+<td>cannot run client-side</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cached-render-only-template-already-compiled">cached (render only, template already compiled)</h2>
+<h3 id="variables">Variables</h3>
+<p>28 interpolations, one of them escaped html and one of them raw html. Measures the cost of looking a value up in the model and writing it out.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">1,491,569</td>
+<td style="text-align:right;">6.9e-4</td>
+<td style="text-align:right;">0.4</td>
+<td>1.62× faster</td>
+<td style="text-align:right;">1,259</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">918,238</td>
+<td style="text-align:right;">1.1e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>same</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">785,978</td>
+<td style="text-align:right;">1.3e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>1.17× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">772,418</td>
+<td style="text-align:right;">1.3e-3</td>
+<td style="text-align:right;">0.5</td>
+<td>1.19× slower</td>
+<td style="text-align:right;">1,140</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">738,133</td>
+<td style="text-align:right;">1.4e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>1.24× slower</td>
+<td style="text-align:right;">1,158</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">694,545</td>
+<td style="text-align:right;">1.5e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>1.32× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">483,206</td>
+<td style="text-align:right;">2.1e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>1.90× slower</td>
+<td style="text-align:right;">1,275</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">418,647</td>
+<td style="text-align:right;">2.4e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>2.19× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">354,990</td>
+<td style="text-align:right;">2.8e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>2.59× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">295,240</td>
+<td style="text-align:right;">3.4e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>3.11× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">268,505</td>
+<td style="text-align:right;">3.8e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>3.42× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">175,347</td>
+<td style="text-align:right;">5.8e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>5.24× slower</td>
+<td style="text-align:right;">1,278</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">151,364</td>
+<td style="text-align:right;">6.7e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>6.07× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">111,238</td>
+<td style="text-align:right;">9.1e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>8.25× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">126</td>
+<td style="text-align:right;">7.95</td>
+<td style="text-align:right;">1.0</td>
+<td>7282.22× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conditionals">Conditionals</h3>
+<p>8 branches: if/else, an else-if chain, a negation, a boolean pair, and an inline attribute condition. Measures the cost of evaluating a branch and discarding the branch not taken.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">12,550,639</td>
+<td style="text-align:right;">8.4e-5</td>
+<td style="text-align:right;">1.4</td>
+<td>1.62× faster</td>
+<td style="text-align:right;">478</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">12,059,503</td>
+<td style="text-align:right;">8.7e-5</td>
+<td style="text-align:right;">1.6</td>
+<td>1.56× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">11,456,261</td>
+<td style="text-align:right;">9.4e-5</td>
+<td style="text-align:right;">0.3</td>
+<td>1.48× faster</td>
+<td style="text-align:right;">478</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">11,073,309</td>
+<td style="text-align:right;">9.7e-5</td>
+<td style="text-align:right;">1.7</td>
+<td>1.43× faster</td>
+<td style="text-align:right;">410</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">7,740,477</td>
+<td style="text-align:right;">1.3e-4</td>
+<td style="text-align:right;">1.3</td>
+<td>same</td>
+<td style="text-align:right;">516</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">5,805,675</td>
+<td style="text-align:right;">1.7e-4</td>
+<td style="text-align:right;">0.1</td>
+<td>1.33× slower</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">3,228,553</td>
+<td style="text-align:right;">3.2e-4</td>
+<td style="text-align:right;">0.2</td>
+<td>2.40× slower</td>
+<td style="text-align:right;">392</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">1,406,704</td>
+<td style="text-align:right;">7.3e-4</td>
+<td style="text-align:right;">1.2</td>
+<td>5.50× slower</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">1,134,219</td>
+<td style="text-align:right;">9.0e-4</td>
+<td style="text-align:right;">0.7</td>
+<td>6.82× slower</td>
+<td style="text-align:right;">516</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">641,171</td>
+<td style="text-align:right;">1.6e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>12.07× slower</td>
+<td style="text-align:right;">454</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">635,570</td>
+<td style="text-align:right;">1.6e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>12.18× slower</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">590,699</td>
+<td style="text-align:right;">1.7e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>13.10× slower</td>
+<td style="text-align:right;">453</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">448,720</td>
+<td style="text-align:right;">2.2e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>17.25× slower</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">201,844</td>
+<td style="text-align:right;">5.0e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>38.35× slower</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">130</td>
+<td style="text-align:right;">7.75</td>
+<td style="text-align:right;">1.4</td>
+<td>59689.69× slower</td>
+<td style="text-align:right;">478</td>
+</tr>
+</tbody>
+</table>
+<h3 id="loops">Loops</h3>
+<p>24 products, each with a branch and a nested loop over 3 tags. Measures nested iteration with per-iteration branching.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">354,525</td>
+<td style="text-align:right;">2.9e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>same</td>
+<td style="text-align:right;">11,795</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">286,582</td>
+<td style="text-align:right;">3.5e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>1.24× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">275,117</td>
+<td style="text-align:right;">3.7e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>1.29× slower</td>
+<td style="text-align:right;">11,425</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">252,165</td>
+<td style="text-align:right;">4.0e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>1.41× slower</td>
+<td style="text-align:right;">7,782</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">214,524</td>
+<td style="text-align:right;">4.7e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>1.65× slower</td>
+<td style="text-align:right;">11,425</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">196,125</td>
+<td style="text-align:right;">5.2e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>1.81× slower</td>
+<td style="text-align:right;">7,474</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">102,067</td>
+<td style="text-align:right;">9.9e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>3.47× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">57,043</td>
+<td style="text-align:right;">0.018</td>
+<td style="text-align:right;">0.2</td>
+<td>6.22× slower</td>
+<td style="text-align:right;">10,121</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">51,292</td>
+<td style="text-align:right;">0.020</td>
+<td style="text-align:right;">0.1</td>
+<td>6.91× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">44,721</td>
+<td style="text-align:right;">0.022</td>
+<td style="text-align:right;">0.1</td>
+<td>7.93× slower</td>
+<td style="text-align:right;">10,121</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">44,372</td>
+<td style="text-align:right;">0.023</td>
+<td style="text-align:right;">0.2</td>
+<td>7.99× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">20,997</td>
+<td style="text-align:right;">0.048</td>
+<td style="text-align:right;">0.2</td>
+<td>16.88× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">20,742</td>
+<td style="text-align:right;">0.048</td>
+<td style="text-align:right;">0.1</td>
+<td>17.09× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">8,488</td>
+<td style="text-align:right;">0.118</td>
+<td style="text-align:right;">0.2</td>
+<td>41.77× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">121</td>
+<td style="text-align:right;">8.26</td>
+<td style="text-align:right;">1.2</td>
+<td>2917.97× slower</td>
+<td style="text-align:right;">11,425</td>
+</tr>
+</tbody>
+</table>
+<h3 id="large-table">Large table</h3>
+<p>1,000 rows of 7 cells, one of them conditional. Measures how the engine scales when the same small body is rendered many times.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">12,217</td>
+<td style="text-align:right;">0.084</td>
+<td style="text-align:right;">0.5</td>
+<td>same</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">9,396</td>
+<td style="text-align:right;">0.107</td>
+<td style="text-align:right;">0.2</td>
+<td>1.30× slower</td>
+<td style="text-align:right;">237,757</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">8,935</td>
+<td style="text-align:right;">0.114</td>
+<td style="text-align:right;">0.4</td>
+<td>1.37× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">8,226</td>
+<td style="text-align:right;">0.123</td>
+<td style="text-align:right;">0.3</td>
+<td>1.49× slower</td>
+<td style="text-align:right;">156,732</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">8,008</td>
+<td style="text-align:right;">0.127</td>
+<td style="text-align:right;">0.5</td>
+<td>1.53× slower</td>
+<td style="text-align:right;">156,734</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">7,909</td>
+<td style="text-align:right;">0.127</td>
+<td style="text-align:right;">0.3</td>
+<td>1.54× slower</td>
+<td style="text-align:right;">237,757</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">3,376</td>
+<td style="text-align:right;">0.300</td>
+<td style="text-align:right;">0.5</td>
+<td>3.62× slower</td>
+<td style="text-align:right;">233,753</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">3,329</td>
+<td style="text-align:right;">0.302</td>
+<td style="text-align:right;">0.4</td>
+<td>3.67× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">2,108</td>
+<td style="text-align:right;">0.476</td>
+<td style="text-align:right;">0.2</td>
+<td>5.80× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">1,941</td>
+<td style="text-align:right;">0.516</td>
+<td style="text-align:right;">0.2</td>
+<td>6.29× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">1,704</td>
+<td style="text-align:right;">0.590</td>
+<td style="text-align:right;">0.4</td>
+<td>7.17× slower</td>
+<td style="text-align:right;">233,753</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">1,390</td>
+<td style="text-align:right;">0.720</td>
+<td style="text-align:right;">0.2</td>
+<td>8.79× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">819</td>
+<td style="text-align:right;">1.22</td>
+<td style="text-align:right;">0.3</td>
+<td>14.92× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">405</td>
+<td style="text-align:right;">2.48</td>
+<td style="text-align:right;">0.5</td>
+<td>30.19× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">55.5</td>
+<td style="text-align:right;">18.11</td>
+<td style="text-align:right;">2.1</td>
+<td>220.06× slower</td>
+<td style="text-align:right;">237,757</td>
+</tr>
+</tbody>
+</table>
+<h3 id="partials">Partials</h3>
+<p>a shell that pulls in a header and a footer once and a product partial 24 times. Measures the per-call overhead of including another template.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">267,400</td>
+<td style="text-align:right;">3.8e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>same</td>
+<td style="text-align:right;">10,958</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">184,564</td>
+<td style="text-align:right;">5.5e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>1.45× slower</td>
+<td style="text-align:right;">8,611</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">164,943</td>
+<td style="text-align:right;">6.1e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>1.62× slower</td>
+<td style="text-align:right;">8,247</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">150,143</td>
+<td style="text-align:right;">6.7e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>1.78× slower</td>
+<td style="text-align:right;">10,672</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">130,078</td>
+<td style="text-align:right;">7.8e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>2.06× slower</td>
+<td style="text-align:right;">10,672</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">80,632</td>
+<td style="text-align:right;">0.012</td>
+<td style="text-align:right;">0.1</td>
+<td>3.32× slower</td>
+<td style="text-align:right;">10,931</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">41,647</td>
+<td style="text-align:right;">0.024</td>
+<td style="text-align:right;">0.2</td>
+<td>6.42× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">26,834</td>
+<td style="text-align:right;">0.037</td>
+<td style="text-align:right;">0.1</td>
+<td>9.96× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">25,434</td>
+<td style="text-align:right;">0.040</td>
+<td style="text-align:right;">0.1</td>
+<td>10.51× slower</td>
+<td style="text-align:right;">11,648</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">19,250</td>
+<td style="text-align:right;">0.052</td>
+<td style="text-align:right;">0.1</td>
+<td>13.89× slower</td>
+<td style="text-align:right;">11,708</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">12,358</td>
+<td style="text-align:right;">0.093</td>
+<td style="text-align:right;">2.8</td>
+<td>21.64× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">7,211</td>
+<td style="text-align:right;">0.139</td>
+<td style="text-align:right;">0.2</td>
+<td>37.08× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">7,020</td>
+<td style="text-align:right;">0.148</td>
+<td style="text-align:right;">1.3</td>
+<td>38.09× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">5,882</td>
+<td style="text-align:right;">0.172</td>
+<td style="text-align:right;">0.4</td>
+<td>45.46× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">119</td>
+<td style="text-align:right;">8.39</td>
+<td style="text-align:right;">0.8</td>
+<td>2239.31× slower</td>
+<td style="text-align:right;">10,672</td>
+</tr>
+</tbody>
+</table>
+<h3 id="full-page">Full page</h3>
+<p>a complete document: head, header, banner, else-if chain, 24 products, a 25 row table, footer. Measures everything above at once, which is the closest thing here to a real request.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">180,319</td>
+<td style="text-align:right;">5.6e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>same</td>
+<td style="text-align:right;">17,397</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">125,711</td>
+<td style="text-align:right;">8.1e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>1.43× slower</td>
+<td style="text-align:right;">11,824</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">111,904</td>
+<td style="text-align:right;">9.0e-3</td>
+<td style="text-align:right;">0.1</td>
+<td>1.61× slower</td>
+<td style="text-align:right;">11,438</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">107,874</td>
+<td style="text-align:right;">9.4e-3</td>
+<td style="text-align:right;">0.2</td>
+<td>1.67× slower</td>
+<td style="text-align:right;">17,067</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">101,733</td>
+<td style="text-align:right;">0.010</td>
+<td style="text-align:right;">0.2</td>
+<td>1.77× slower</td>
+<td style="text-align:right;">17,067</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">55,367</td>
+<td style="text-align:right;">0.018</td>
+<td style="text-align:right;">0.1</td>
+<td>3.26× slower</td>
+<td style="text-align:right;">17,364</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">28,853</td>
+<td style="text-align:right;">0.035</td>
+<td style="text-align:right;">0.2</td>
+<td>6.25× slower</td>
+<td style="text-align:right;">17,328</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">21,222</td>
+<td style="text-align:right;">0.048</td>
+<td style="text-align:right;">0.2</td>
+<td>8.50× slower</td>
+<td style="text-align:right;">18,765</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">20,633</td>
+<td style="text-align:right;">0.049</td>
+<td style="text-align:right;">0.1</td>
+<td>8.74× slower</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">15,664</td>
+<td style="text-align:right;">0.064</td>
+<td style="text-align:right;">0.1</td>
+<td>11.51× slower</td>
+<td style="text-align:right;">18,837</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">11,634</td>
+<td style="text-align:right;">0.100</td>
+<td style="text-align:right;">3.1</td>
+<td>15.50× slower</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">6,993</td>
+<td style="text-align:right;">0.148</td>
+<td style="text-align:right;">1.2</td>
+<td>25.79× slower</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">6,079</td>
+<td style="text-align:right;">0.165</td>
+<td style="text-align:right;">0.1</td>
+<td>29.66× slower</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">4,351</td>
+<td style="text-align:right;">0.232</td>
+<td style="text-align:right;">0.4</td>
+<td>41.45× slower</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">117</td>
+<td style="text-align:right;">8.61</td>
+<td style="text-align:right;">1.4</td>
+<td>1545.36× slower</td>
+<td style="text-align:right;">17,067</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cold-compile-and-render-together-engine-cache-off">cold (compile and render together, engine cache off)</h2>
+<h3 id="variables-1">Variables</h3>
+<p>28 interpolations, one of them escaped html and one of them raw html. Measures the cost of looking a value up in the model and writing it out.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">43,294</td>
+<td style="text-align:right;">0.023</td>
+<td style="text-align:right;">0.2</td>
+<td>12.16× faster</td>
+<td style="text-align:right;">1,275</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">29,424</td>
+<td style="text-align:right;">0.034</td>
+<td style="text-align:right;">0.2</td>
+<td>8.27× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">23,298</td>
+<td style="text-align:right;">0.043</td>
+<td style="text-align:right;">0.2</td>
+<td>6.54× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">18,484</td>
+<td style="text-align:right;">0.055</td>
+<td style="text-align:right;">0.2</td>
+<td>5.19× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">14,489</td>
+<td style="text-align:right;">0.070</td>
+<td style="text-align:right;">0.5</td>
+<td>4.07× faster</td>
+<td style="text-align:right;">1,259</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">10,895</td>
+<td style="text-align:right;">0.092</td>
+<td style="text-align:right;">0.2</td>
+<td>3.06× faster</td>
+<td style="text-align:right;">1,278</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">10,482</td>
+<td style="text-align:right;">0.099</td>
+<td style="text-align:right;">1.0</td>
+<td>2.94× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">10,039</td>
+<td style="text-align:right;">0.104</td>
+<td style="text-align:right;">1.4</td>
+<td>2.82× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">8,048</td>
+<td style="text-align:right;">0.125</td>
+<td style="text-align:right;">0.3</td>
+<td>2.26× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">3,560</td>
+<td style="text-align:right;">0.288</td>
+<td style="text-align:right;">0.8</td>
+<td>same</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">2,970</td>
+<td style="text-align:right;">0.340</td>
+<td style="text-align:right;">0.4</td>
+<td>1.20× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">2,265</td>
+<td style="text-align:right;">0.443</td>
+<td style="text-align:right;">0.3</td>
+<td>1.57× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">1,151</td>
+<td style="text-align:right;">0.924</td>
+<td style="text-align:right;">2.4</td>
+<td>3.09× slower</td>
+<td style="text-align:right;">1,140</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">498</td>
+<td style="text-align:right;">2.02</td>
+<td style="text-align:right;">0.5</td>
+<td>7.15× slower</td>
+<td style="text-align:right;">1,158</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">107</td>
+<td style="text-align:right;">9.35</td>
+<td style="text-align:right;">1.3</td>
+<td>33.16× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conditionals-1">Conditionals</h3>
+<p>8 branches: if/else, an else-if chain, a negation, a boolean pair, and an inline attribute condition. Measures the cost of evaluating a branch and discarding the branch not taken.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">52,502</td>
+<td style="text-align:right;">0.019</td>
+<td style="text-align:right;">0.1</td>
+<td>44.41× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">41,468</td>
+<td style="text-align:right;">0.024</td>
+<td style="text-align:right;">0.2</td>
+<td>35.08× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">26,239</td>
+<td style="text-align:right;">0.039</td>
+<td style="text-align:right;">0.2</td>
+<td>22.19× faster</td>
+<td style="text-align:right;">478</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">20,056</td>
+<td style="text-align:right;">0.051</td>
+<td style="text-align:right;">0.5</td>
+<td>16.96× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">19,364</td>
+<td style="text-align:right;">0.052</td>
+<td style="text-align:right;">0.2</td>
+<td>16.38× faster</td>
+<td style="text-align:right;">478</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">16,479</td>
+<td style="text-align:right;">0.064</td>
+<td style="text-align:right;">1.3</td>
+<td>13.94× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">11,042</td>
+<td style="text-align:right;">0.095</td>
+<td style="text-align:right;">1.5</td>
+<td>9.34× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">9,888</td>
+<td style="text-align:right;">0.102</td>
+<td style="text-align:right;">0.2</td>
+<td>8.36× faster</td>
+<td style="text-align:right;">454</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">7,047</td>
+<td style="text-align:right;">0.143</td>
+<td style="text-align:right;">0.2</td>
+<td>5.96× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">2,941</td>
+<td style="text-align:right;">0.345</td>
+<td style="text-align:right;">0.5</td>
+<td>2.49× faster</td>
+<td style="text-align:right;">453</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">2,280</td>
+<td style="text-align:right;">0.440</td>
+<td style="text-align:right;">0.3</td>
+<td>1.93× faster</td>
+<td style="text-align:right;">516</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">1,182</td>
+<td style="text-align:right;">0.859</td>
+<td style="text-align:right;">0.9</td>
+<td>same</td>
+<td style="text-align:right;">516</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">1,032</td>
+<td style="text-align:right;">1.01</td>
+<td style="text-align:right;">2.0</td>
+<td>1.15× slower</td>
+<td style="text-align:right;">392</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">892</td>
+<td style="text-align:right;">1.12</td>
+<td style="text-align:right;">0.3</td>
+<td>1.32× slower</td>
+<td style="text-align:right;">410</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">109</td>
+<td style="text-align:right;">9.22</td>
+<td style="text-align:right;">1.0</td>
+<td>10.87× slower</td>
+<td style="text-align:right;">478</td>
+</tr>
+</tbody>
+</table>
+<h3 id="loops-1">Loops</h3>
+<p>24 products, each with a branch and a nested loop over 3 tags. Measures nested iteration with per-iteration branching.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">36,829</td>
+<td style="text-align:right;">0.027</td>
+<td style="text-align:right;">0.1</td>
+<td>13.60× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">26,715</td>
+<td style="text-align:right;">0.038</td>
+<td style="text-align:right;">0.2</td>
+<td>9.87× faster</td>
+<td style="text-align:right;">11,425</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">25,755</td>
+<td style="text-align:right;">0.040</td>
+<td style="text-align:right;">0.6</td>
+<td>9.51× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">19,553</td>
+<td style="text-align:right;">0.052</td>
+<td style="text-align:right;">0.2</td>
+<td>7.22× faster</td>
+<td style="text-align:right;">11,425</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">15,097</td>
+<td style="text-align:right;">0.066</td>
+<td style="text-align:right;">0.1</td>
+<td>5.58× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">10,719</td>
+<td style="text-align:right;">0.094</td>
+<td style="text-align:right;">0.2</td>
+<td>3.96× faster</td>
+<td style="text-align:right;">10,121</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">8,266</td>
+<td style="text-align:right;">0.124</td>
+<td style="text-align:right;">1.2</td>
+<td>3.05× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">7,049</td>
+<td style="text-align:right;">0.142</td>
+<td style="text-align:right;">0.2</td>
+<td>2.60× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">5,968</td>
+<td style="text-align:right;">0.171</td>
+<td style="text-align:right;">0.6</td>
+<td>2.20× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">4,762</td>
+<td style="text-align:right;">0.214</td>
+<td style="text-align:right;">0.6</td>
+<td>1.76× faster</td>
+<td style="text-align:right;">10,121</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">2,917</td>
+<td style="text-align:right;">0.346</td>
+<td style="text-align:right;">0.4</td>
+<td>1.08× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">2,708</td>
+<td style="text-align:right;">0.377</td>
+<td style="text-align:right;">0.9</td>
+<td>same</td>
+<td style="text-align:right;">11,795</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">1,778</td>
+<td style="text-align:right;">0.583</td>
+<td style="text-align:right;">1.5</td>
+<td>1.52× slower</td>
+<td style="text-align:right;">7,474</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">866</td>
+<td style="text-align:right;">1.16</td>
+<td style="text-align:right;">0.4</td>
+<td>3.13× slower</td>
+<td style="text-align:right;">7,782</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">105</td>
+<td style="text-align:right;">9.55</td>
+<td style="text-align:right;">1.2</td>
+<td>25.78× slower</td>
+<td style="text-align:right;">11,425</td>
+</tr>
+</tbody>
+</table>
+<h3 id="large-table-1">Large table</h3>
+<p>1,000 rows of 7 cells, one of them conditional. Measures how the engine scales when the same small body is rendered many times.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">7,208</td>
+<td style="text-align:right;">0.141</td>
+<td style="text-align:right;">0.4</td>
+<td>2.49× faster</td>
+<td style="text-align:right;">237,757</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">7,045</td>
+<td style="text-align:right;">0.145</td>
+<td style="text-align:right;">0.5</td>
+<td>2.43× faster</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">5,794</td>
+<td style="text-align:right;">0.176</td>
+<td style="text-align:right;">0.5</td>
+<td>2.00× faster</td>
+<td style="text-align:right;">237,757</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">3,044</td>
+<td style="text-align:right;">0.331</td>
+<td style="text-align:right;">0.4</td>
+<td>1.05× faster</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">2,893</td>
+<td style="text-align:right;">0.353</td>
+<td style="text-align:right;">0.8</td>
+<td>same</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">2,133</td>
+<td style="text-align:right;">0.474</td>
+<td style="text-align:right;">0.5</td>
+<td>1.36× slower</td>
+<td style="text-align:right;">233,753</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">1,446</td>
+<td style="text-align:right;">0.714</td>
+<td style="text-align:right;">1.4</td>
+<td>2.00× slower</td>
+<td style="text-align:right;">156,732</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">1,431</td>
+<td style="text-align:right;">0.702</td>
+<td style="text-align:right;">0.4</td>
+<td>2.02× slower</td>
+<td style="text-align:right;">233,753</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">1,388</td>
+<td style="text-align:right;">1.06</td>
+<td style="text-align:right;">12.5</td>
+<td>2.08× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">1,239</td>
+<td style="text-align:right;">0.809</td>
+<td style="text-align:right;">0.3</td>
+<td>2.34× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">1,198</td>
+<td style="text-align:right;">0.836</td>
+<td style="text-align:right;">0.2</td>
+<td>2.42× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">903</td>
+<td style="text-align:right;">1.11</td>
+<td style="text-align:right;">0.6</td>
+<td>3.20× slower</td>
+<td style="text-align:right;">156,734</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">802</td>
+<td style="text-align:right;">1.25</td>
+<td style="text-align:right;">0.2</td>
+<td>3.61× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">393</td>
+<td style="text-align:right;">2.55</td>
+<td style="text-align:right;">0.6</td>
+<td>7.37× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">51.6</td>
+<td style="text-align:right;">19.52</td>
+<td style="text-align:right;">2.5</td>
+<td>56.11× slower</td>
+<td style="text-align:right;">237,757</td>
+</tr>
+</tbody>
+</table>
+<h3 id="partials-1">Partials</h3>
+<p>a shell that pulls in a header and a footer once and a product partial 24 times. Measures the per-call overhead of including another template.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">27,781</td>
+<td style="text-align:right;">0.036</td>
+<td style="text-align:right;">0.2</td>
+<td>23.65× faster</td>
+<td style="text-align:right;">10,931</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">25,770</td>
+<td style="text-align:right;">0.039</td>
+<td style="text-align:right;">0.3</td>
+<td>21.94× faster</td>
+<td style="text-align:right;">10,672</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">20,967</td>
+<td style="text-align:right;">0.048</td>
+<td style="text-align:right;">0.2</td>
+<td>17.85× faster</td>
+<td style="text-align:right;">10,672</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">6,413</td>
+<td style="text-align:right;">0.157</td>
+<td style="text-align:right;">0.3</td>
+<td>5.46× faster</td>
+<td style="text-align:right;">11,708</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">5,581</td>
+<td style="text-align:right;">0.184</td>
+<td style="text-align:right;">1.1</td>
+<td>4.75× faster</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">3,470</td>
+<td style="text-align:right;">0.290</td>
+<td style="text-align:right;">0.4</td>
+<td>2.95× faster</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">1,990</td>
+<td style="text-align:right;">0.508</td>
+<td style="text-align:right;">0.5</td>
+<td>1.69× faster</td>
+<td style="text-align:right;">11,648</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">1,858</td>
+<td style="text-align:right;">0.541</td>
+<td style="text-align:right;">0.4</td>
+<td>1.58× faster</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">1,175</td>
+<td style="text-align:right;">0.870</td>
+<td style="text-align:right;">1.1</td>
+<td>same</td>
+<td style="text-align:right;">10,958</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">1,121</td>
+<td style="text-align:right;">0.906</td>
+<td style="text-align:right;">0.9</td>
+<td>1.05× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">778</td>
+<td style="text-align:right;">1.29</td>
+<td style="text-align:right;">0.3</td>
+<td>1.51× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">552</td>
+<td style="text-align:right;">1.82</td>
+<td style="text-align:right;">0.6</td>
+<td>2.13× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">469</td>
+<td style="text-align:right;">2.21</td>
+<td style="text-align:right;">2.2</td>
+<td>2.50× slower</td>
+<td style="text-align:right;">8,247</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">446</td>
+<td style="text-align:right;">2.25</td>
+<td style="text-align:right;">0.7</td>
+<td>2.63× slower</td>
+<td style="text-align:right;">8,611</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">100</td>
+<td style="text-align:right;">9.99</td>
+<td style="text-align:right;">1.1</td>
+<td>11.70× slower</td>
+<td style="text-align:right;">10,672</td>
+</tr>
+</tbody>
+</table>
+<h3 id="full-page-1">Full page</h3>
+<p>a complete document: head, header, banner, else-if chain, 24 products, a 25 row table, footer. Measures everything above at once, which is the closest thing here to a real request.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Version</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th style="text-align:right;">± %</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td>1.1.3</td>
+<td style="text-align:right;">19,288</td>
+<td style="text-align:right;">0.052</td>
+<td style="text-align:right;">0.2</td>
+<td>46.84× faster</td>
+<td style="text-align:right;">17,364</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>4.6.1</td>
+<td style="text-align:right;">18,896</td>
+<td style="text-align:right;">0.053</td>
+<td style="text-align:right;">0.2</td>
+<td>45.89× faster</td>
+<td style="text-align:right;">17,067</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>10.0.0</td>
+<td style="text-align:right;">14,936</td>
+<td style="text-align:right;">0.067</td>
+<td style="text-align:right;">0.1</td>
+<td>36.27× faster</td>
+<td style="text-align:right;">17,067</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>4.2.0</td>
+<td style="text-align:right;">4,475</td>
+<td style="text-align:right;">0.225</td>
+<td style="text-align:right;">0.3</td>
+<td>10.87× faster</td>
+<td style="text-align:right;">18,837</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>4.18.1</td>
+<td style="text-align:right;">4,284</td>
+<td style="text-align:right;">0.237</td>
+<td style="text-align:right;">0.7</td>
+<td>10.40× faster</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>3.0.1</td>
+<td style="text-align:right;">1,809</td>
+<td style="text-align:right;">0.555</td>
+<td style="text-align:right;">0.4</td>
+<td>4.39× faster</td>
+<td style="text-align:right;">17,328</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>7.0.2</td>
+<td style="text-align:right;">1,678</td>
+<td style="text-align:right;">0.599</td>
+<td style="text-align:right;">0.4</td>
+<td>4.08× faster</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>4.7.10</td>
+<td style="text-align:right;">1,173</td>
+<td style="text-align:right;">0.858</td>
+<td style="text-align:right;">0.5</td>
+<td>2.85× faster</td>
+<td style="text-align:right;">18,765</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>4.13.4</td>
+<td style="text-align:right;">1,027</td>
+<td style="text-align:right;">0.987</td>
+<td style="text-align:right;">1.0</td>
+<td>2.49× faster</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>10.31.0</td>
+<td style="text-align:right;">709</td>
+<td style="text-align:right;">1.41</td>
+<td style="text-align:right;">0.3</td>
+<td>1.72× faster</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>3.2.4</td>
+<td style="text-align:right;">632</td>
+<td style="text-align:right;">1.59</td>
+<td style="text-align:right;">0.8</td>
+<td>1.53× faster</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td>2.3.7</td>
+<td style="text-align:right;">412</td>
+<td style="text-align:right;">2.45</td>
+<td style="text-align:right;">1.0</td>
+<td>same</td>
+<td style="text-align:right;">17,397</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>6.5.6</td>
+<td style="text-align:right;">340</td>
+<td style="text-align:right;">3.03</td>
+<td style="text-align:right;">2.3</td>
+<td>1.21× slower</td>
+<td style="text-align:right;">11,438</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>3.0.4</td>
+<td style="text-align:right;">241</td>
+<td style="text-align:right;">4.16</td>
+<td style="text-align:right;">0.5</td>
+<td>1.71× slower</td>
+<td style="text-align:right;">11,824</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>2.0.1</td>
+<td style="text-align:right;">97.4</td>
+<td style="text-align:right;">10.32</td>
+<td style="text-align:right;">1.5</td>
+<td>4.23× slower</td>
+<td style="text-align:right;">17,067</td>
+</tr>
+</tbody>
+</table>
+<h2 id="in-a-browser-cached-chromium">In a browser, cached (chromium)</h2>
+<p>The same scenarios rendered inside a real browser rather than in Node, timing rendering only. A browser has no filesystem, so every template and partial is handed to the engine up front.</p>
+<p><strong>Teddy is listed twice, and it is the only engine here that is.</strong> Every other engine in this table renders one way: it turns a template into a JavaScript function and calls it. Teddy can do that, and it can also render by walking the node tree its compiler built, without writing any JavaScript at all. Those are two different renderers, not two ways of arriving at the same one, which is why the route changes the number for Teddy and for nobody else. Both rows are real ways to run it, and which one an app gets depends on whether it has a build step:</p>
+<ul>
+<li><strong>Teddy (emitted js)</strong> is the emitted JavaScript, written out by <code>teddy.precompile()</code> in Node and loaded as a script. Faster, and it needs a build step and a known set of templates.</li>
+<li><strong>Teddy (tree walk)</strong> is what a page gets with no build step at all: drop in the browser build and render. It is also the only thing that can render a template that does not exist until runtime, which is what a live editor or a template fetched from a server needs.</li>
+</ul>
+<p>Ratios are against <strong>Teddy (emitted js)</strong>, since that is the like for like against the other engines here, all of which are running a compiled function too.</p>
+<h3 id="variables-2">Variables</h3>
+<p>28 interpolations, one of them escaped html and one of them raw html. Measures the cost of looking a value up in the model and writing it out.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Compiled</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>art-template</td>
+<td>in page</td>
+<td style="text-align:right;">1,358,408</td>
+<td style="text-align:right;">7.4e-4</td>
+<td>1.32× faster</td>
+<td style="text-align:right;">1,259</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>ahead of time</td>
+<td style="text-align:right;">1,057,446</td>
+<td style="text-align:right;">9.5e-4</td>
+<td>1.03× faster</td>
+<td style="text-align:right;">1,158</td>
+</tr>
+<tr>
+<td>Teddy (emitted js)</td>
+<td>ahead of time</td>
+<td style="text-align:right;">1,026,407</td>
+<td style="text-align:right;">9.7e-4</td>
+<td>same</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>in page</td>
+<td style="text-align:right;">892,700</td>
+<td style="text-align:right;">1.1e-3</td>
+<td>1.15× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>in page</td>
+<td style="text-align:right;">865,058</td>
+<td style="text-align:right;">1.2e-3</td>
+<td>1.19× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>ahead of time</td>
+<td style="text-align:right;">832,572</td>
+<td style="text-align:right;">1.2e-3</td>
+<td>1.23× slower</td>
+<td style="text-align:right;">1,140</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>in page</td>
+<td style="text-align:right;">649,219</td>
+<td style="text-align:right;">1.5e-3</td>
+<td>1.58× slower</td>
+<td style="text-align:right;">1,275</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>in page</td>
+<td style="text-align:right;">500,420</td>
+<td style="text-align:right;">2.0e-3</td>
+<td>2.05× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Teddy (tree walk)</td>
+<td>in page</td>
+<td style="text-align:right;">462,455</td>
+<td style="text-align:right;">2.2e-3</td>
+<td>2.22× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>in page</td>
+<td style="text-align:right;">428,527</td>
+<td style="text-align:right;">2.3e-3</td>
+<td>2.40× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>in page</td>
+<td style="text-align:right;">389,442</td>
+<td style="text-align:right;">2.6e-3</td>
+<td>2.64× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>in page</td>
+<td style="text-align:right;">355,724</td>
+<td style="text-align:right;">2.8e-3</td>
+<td>2.89× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>in page</td>
+<td style="text-align:right;">306,883</td>
+<td style="text-align:right;">3.3e-3</td>
+<td>3.34× slower</td>
+<td style="text-align:right;">1,278</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>in page</td>
+<td style="text-align:right;">182,429</td>
+<td style="text-align:right;">5.5e-3</td>
+<td>5.63× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>in page</td>
+<td style="text-align:right;">71,227</td>
+<td style="text-align:right;">0.014</td>
+<td>14.41× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>—</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conditionals-2">Conditionals</h3>
+<p>8 branches: if/else, an else-if chain, a negation, a boolean pair, and an inline attribute condition. Measures the cost of evaluating a branch and discarding the branch not taken.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Compiled</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Squirrelly</td>
+<td>in page</td>
+<td style="text-align:right;">7,121,334</td>
+<td style="text-align:right;">1.4e-4</td>
+<td>1.31× faster</td>
+<td style="text-align:right;">478</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>in page</td>
+<td style="text-align:right;">6,858,481</td>
+<td style="text-align:right;">1.5e-4</td>
+<td>1.26× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>ahead of time</td>
+<td style="text-align:right;">6,825,990</td>
+<td style="text-align:right;">1.5e-4</td>
+<td>1.25× faster</td>
+<td style="text-align:right;">410</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>in page</td>
+<td style="text-align:right;">6,740,098</td>
+<td style="text-align:right;">1.5e-4</td>
+<td>1.24× faster</td>
+<td style="text-align:right;">478</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>in page</td>
+<td style="text-align:right;">5,768,266</td>
+<td style="text-align:right;">1.7e-4</td>
+<td>1.06× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Teddy (emitted js)</td>
+<td>ahead of time</td>
+<td style="text-align:right;">5,439,050</td>
+<td style="text-align:right;">1.8e-4</td>
+<td>same</td>
+<td style="text-align:right;">516</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>ahead of time</td>
+<td style="text-align:right;">2,734,278</td>
+<td style="text-align:right;">3.7e-4</td>
+<td>1.99× slower</td>
+<td style="text-align:right;">392</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>in page</td>
+<td style="text-align:right;">1,480,533</td>
+<td style="text-align:right;">6.8e-4</td>
+<td>3.67× slower</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>in page</td>
+<td style="text-align:right;">1,230,306</td>
+<td style="text-align:right;">8.1e-4</td>
+<td>4.42× slower</td>
+<td style="text-align:right;">516</td>
+</tr>
+<tr>
+<td>Teddy (tree walk)</td>
+<td>in page</td>
+<td style="text-align:right;">878,489</td>
+<td style="text-align:right;">1.1e-3</td>
+<td>6.19× slower</td>
+<td style="text-align:right;">516</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>in page</td>
+<td style="text-align:right;">789,535</td>
+<td style="text-align:right;">1.3e-3</td>
+<td>6.89× slower</td>
+<td style="text-align:right;">454</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>in page</td>
+<td style="text-align:right;">717,691</td>
+<td style="text-align:right;">1.4e-3</td>
+<td>7.58× slower</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>in page</td>
+<td style="text-align:right;">653,446</td>
+<td style="text-align:right;">1.5e-3</td>
+<td>8.32× slower</td>
+<td style="text-align:right;">453</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>in page</td>
+<td style="text-align:right;">521,875</td>
+<td style="text-align:right;">1.9e-3</td>
+<td>10.42× slower</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>in page</td>
+<td style="text-align:right;">129,194</td>
+<td style="text-align:right;">7.7e-3</td>
+<td>42.10× slower</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>—</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="loops-2">Loops</h3>
+<p>24 products, each with a branch and a nested loop over 3 tags. Measures nested iteration with per-iteration branching.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Compiled</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teddy (emitted js)</td>
+<td>ahead of time</td>
+<td style="text-align:right;">392,665</td>
+<td style="text-align:right;">2.5e-3</td>
+<td>same</td>
+<td style="text-align:right;">11,795</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>in page</td>
+<td style="text-align:right;">336,327</td>
+<td style="text-align:right;">3.0e-3</td>
+<td>1.17× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>in page</td>
+<td style="text-align:right;">317,456</td>
+<td style="text-align:right;">3.2e-3</td>
+<td>1.24× slower</td>
+<td style="text-align:right;">11,425</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>ahead of time</td>
+<td style="text-align:right;">268,079</td>
+<td style="text-align:right;">3.7e-3</td>
+<td>1.46× slower</td>
+<td style="text-align:right;">7,782</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>in page</td>
+<td style="text-align:right;">217,974</td>
+<td style="text-align:right;">4.6e-3</td>
+<td>1.80× slower</td>
+<td style="text-align:right;">11,425</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>ahead of time</td>
+<td style="text-align:right;">201,554</td>
+<td style="text-align:right;">5.0e-3</td>
+<td>1.95× slower</td>
+<td style="text-align:right;">7,474</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>in page</td>
+<td style="text-align:right;">156,866</td>
+<td style="text-align:right;">6.4e-3</td>
+<td>2.50× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>in page</td>
+<td style="text-align:right;">77,051</td>
+<td style="text-align:right;">0.013</td>
+<td>5.10× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>in page</td>
+<td style="text-align:right;">63,525</td>
+<td style="text-align:right;">0.016</td>
+<td>6.18× slower</td>
+<td style="text-align:right;">10,121</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>in page</td>
+<td style="text-align:right;">61,419</td>
+<td style="text-align:right;">0.016</td>
+<td>6.39× slower</td>
+<td style="text-align:right;">10,121</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>in page</td>
+<td style="text-align:right;">50,898</td>
+<td style="text-align:right;">0.020</td>
+<td>7.71× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>in page</td>
+<td style="text-align:right;">31,414</td>
+<td style="text-align:right;">0.032</td>
+<td>12.50× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Teddy (tree walk)</td>
+<td>in page</td>
+<td style="text-align:right;">28,428</td>
+<td style="text-align:right;">0.035</td>
+<td>13.81× slower</td>
+<td style="text-align:right;">11,795</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>in page</td>
+<td style="text-align:right;">25,132</td>
+<td style="text-align:right;">0.040</td>
+<td>15.62× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>in page</td>
+<td style="text-align:right;">5,678</td>
+<td style="text-align:right;">0.176</td>
+<td>69.16× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>—</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="large-table-2">Large table</h3>
+<p>1,000 rows of 7 cells, one of them conditional. Measures how the engine scales when the same small body is rendered many times.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Compiled</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teddy (emitted js)</td>
+<td>ahead of time</td>
+<td style="text-align:right;">12,302</td>
+<td style="text-align:right;">0.081</td>
+<td>same</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>in page</td>
+<td style="text-align:right;">9,824</td>
+<td style="text-align:right;">0.102</td>
+<td>1.25× slower</td>
+<td style="text-align:right;">237,757</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>in page</td>
+<td style="text-align:right;">9,156</td>
+<td style="text-align:right;">0.109</td>
+<td>1.34× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>ahead of time</td>
+<td style="text-align:right;">8,346</td>
+<td style="text-align:right;">0.120</td>
+<td>1.47× slower</td>
+<td style="text-align:right;">156,734</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>ahead of time</td>
+<td style="text-align:right;">7,963</td>
+<td style="text-align:right;">0.126</td>
+<td>1.54× slower</td>
+<td style="text-align:right;">156,732</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>in page</td>
+<td style="text-align:right;">7,881</td>
+<td style="text-align:right;">0.127</td>
+<td>1.56× slower</td>
+<td style="text-align:right;">237,757</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>in page</td>
+<td style="text-align:right;">4,956</td>
+<td style="text-align:right;">0.202</td>
+<td>2.48× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>in page</td>
+<td style="text-align:right;">3,725</td>
+<td style="text-align:right;">0.268</td>
+<td>3.30× slower</td>
+<td style="text-align:right;">233,753</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>in page</td>
+<td style="text-align:right;">2,555</td>
+<td style="text-align:right;">0.391</td>
+<td>4.82× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Teddy (tree walk)</td>
+<td>in page</td>
+<td style="text-align:right;">2,445</td>
+<td style="text-align:right;">0.409</td>
+<td>5.03× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>in page</td>
+<td style="text-align:right;">2,392</td>
+<td style="text-align:right;">0.418</td>
+<td>5.14× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>in page</td>
+<td style="text-align:right;">2,323</td>
+<td style="text-align:right;">0.430</td>
+<td>5.30× slower</td>
+<td style="text-align:right;">233,753</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>in page</td>
+<td style="text-align:right;">2,169</td>
+<td style="text-align:right;">0.461</td>
+<td>5.67× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>in page</td>
+<td style="text-align:right;">997</td>
+<td style="text-align:right;">1.00</td>
+<td>12.34× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>in page</td>
+<td style="text-align:right;">277</td>
+<td style="text-align:right;">3.61</td>
+<td>44.38× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>—</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="partials-2">Partials</h3>
+<p>a shell that pulls in a header and a footer once and a product partial 24 times. Measures the per-call overhead of including another template.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Compiled</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teddy (emitted js)</td>
+<td>ahead of time</td>
+<td style="text-align:right;">291,875</td>
+<td style="text-align:right;">3.4e-3</td>
+<td>same</td>
+<td style="text-align:right;">10,958</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>ahead of time</td>
+<td style="text-align:right;">192,756</td>
+<td style="text-align:right;">5.2e-3</td>
+<td>1.51× slower</td>
+<td style="text-align:right;">8,611</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>ahead of time</td>
+<td style="text-align:right;">166,760</td>
+<td style="text-align:right;">6.0e-3</td>
+<td>1.75× slower</td>
+<td style="text-align:right;">8,247</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>in page</td>
+<td style="text-align:right;">156,459</td>
+<td style="text-align:right;">6.4e-3</td>
+<td>1.87× slower</td>
+<td style="text-align:right;">10,672</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>in page</td>
+<td style="text-align:right;">142,391</td>
+<td style="text-align:right;">7.0e-3</td>
+<td>2.05× slower</td>
+<td style="text-align:right;">10,672</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>in page</td>
+<td style="text-align:right;">120,998</td>
+<td style="text-align:right;">8.3e-3</td>
+<td>2.41× slower</td>
+<td style="text-align:right;">10,931</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>in page</td>
+<td style="text-align:right;">63,696</td>
+<td style="text-align:right;">0.016</td>
+<td>4.58× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>in page</td>
+<td style="text-align:right;">31,371</td>
+<td style="text-align:right;">0.032</td>
+<td>9.30× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>in page</td>
+<td style="text-align:right;">30,874</td>
+<td style="text-align:right;">0.032</td>
+<td>9.45× slower</td>
+<td style="text-align:right;">11,708</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>in page</td>
+<td style="text-align:right;">30,810</td>
+<td style="text-align:right;">0.032</td>
+<td>9.47× slower</td>
+<td style="text-align:right;">11,648</td>
+</tr>
+<tr>
+<td>Teddy (tree walk)</td>
+<td>in page</td>
+<td style="text-align:right;">26,756</td>
+<td style="text-align:right;">0.037</td>
+<td>10.91× slower</td>
+<td style="text-align:right;">10,958</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>in page</td>
+<td style="text-align:right;">17,641</td>
+<td style="text-align:right;">0.057</td>
+<td>16.55× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>in page</td>
+<td style="text-align:right;">15,459</td>
+<td style="text-align:right;">0.065</td>
+<td>18.88× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>in page</td>
+<td style="text-align:right;">11,628</td>
+<td style="text-align:right;">0.086</td>
+<td>25.10× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>in page</td>
+<td style="text-align:right;">1,545</td>
+<td style="text-align:right;">0.647</td>
+<td>188.95× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>—</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="full-page-2">Full page</h3>
+<p>a complete document: head, header, banner, else-if chain, 24 products, a 25 row table, footer. Measures everything above at once, which is the closest thing here to a real request.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Compiled</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teddy (emitted js)</td>
+<td>ahead of time</td>
+<td style="text-align:right;">189,128</td>
+<td style="text-align:right;">5.3e-3</td>
+<td>same</td>
+<td style="text-align:right;">17,397</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td>ahead of time</td>
+<td style="text-align:right;">136,325</td>
+<td style="text-align:right;">7.3e-3</td>
+<td>1.39× slower</td>
+<td style="text-align:right;">11,824</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td>ahead of time</td>
+<td style="text-align:right;">116,975</td>
+<td style="text-align:right;">8.5e-3</td>
+<td>1.62× slower</td>
+<td style="text-align:right;">11,438</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td>in page</td>
+<td style="text-align:right;">114,667</td>
+<td style="text-align:right;">8.7e-3</td>
+<td>1.65× slower</td>
+<td style="text-align:right;">17,067</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td>in page</td>
+<td style="text-align:right;">114,486</td>
+<td style="text-align:right;">8.7e-3</td>
+<td>1.65× slower</td>
+<td style="text-align:right;">17,067</td>
+</tr>
+<tr>
+<td>doT</td>
+<td>in page</td>
+<td style="text-align:right;">80,573</td>
+<td style="text-align:right;">0.012</td>
+<td>2.35× slower</td>
+<td style="text-align:right;">17,364</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td>in page</td>
+<td style="text-align:right;">43,147</td>
+<td style="text-align:right;">0.023</td>
+<td>4.38× slower</td>
+<td style="text-align:right;">17,328</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td>in page</td>
+<td style="text-align:right;">25,827</td>
+<td style="text-align:right;">0.039</td>
+<td>7.32× slower</td>
+<td style="text-align:right;">18,765</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td>in page</td>
+<td style="text-align:right;">24,112</td>
+<td style="text-align:right;">0.041</td>
+<td>7.84× slower</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td>in page</td>
+<td style="text-align:right;">22,943</td>
+<td style="text-align:right;">0.044</td>
+<td>8.24× slower</td>
+<td style="text-align:right;">18,837</td>
+</tr>
+<tr>
+<td>Teddy (tree walk)</td>
+<td>in page</td>
+<td style="text-align:right;">21,819</td>
+<td style="text-align:right;">0.046</td>
+<td>8.67× slower</td>
+<td style="text-align:right;">17,397</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td>in page</td>
+<td style="text-align:right;">15,152</td>
+<td style="text-align:right;">0.066</td>
+<td>12.48× slower</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td>in page</td>
+<td style="text-align:right;">14,828</td>
+<td style="text-align:right;">0.067</td>
+<td>12.75× slower</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td>in page</td>
+<td style="text-align:right;">9,456</td>
+<td style="text-align:right;">0.106</td>
+<td>20.00× slower</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td>in page</td>
+<td style="text-align:right;">1,331</td>
+<td style="text-align:right;">0.751</td>
+<td>142.06× slower</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td>—</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>Engines with nothing a browser can run:</p>
+<ul>
+<li><strong>PHP (node-php-runner)</strong>: not a javascript engine, so there is nothing a browser can run either way</li>
+</ul>
+<h2 id="in-a-browser-cold-chromium">In a browser, cold (chromium)</h2>
+<p>The same scenarios in a browser, timing the compile and one render together, with whatever the engine kept from last time dropped first. This is the browser's answer to the cold mode above: what the first render of a template costs. Only engines that can compile in a browser at all appear, which is what leaves Pug and Marko out of it.</p>
+<h3 id="variables-3">Variables</h3>
+<p>28 interpolations, one of them escaped html and one of them raw html. Measures the cost of looking a value up in the model and writing it out.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td style="text-align:right;">114,677</td>
+<td style="text-align:right;">8.7e-3</td>
+<td>15.88× faster</td>
+<td style="text-align:right;">1,275</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td style="text-align:right;">43,165</td>
+<td style="text-align:right;">0.023</td>
+<td>5.98× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td style="text-align:right;">40,560</td>
+<td style="text-align:right;">0.025</td>
+<td>5.62× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td style="text-align:right;">33,519</td>
+<td style="text-align:right;">0.030</td>
+<td>4.64× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td style="text-align:right;">29,426</td>
+<td style="text-align:right;">0.034</td>
+<td>4.07× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td style="text-align:right;">17,536</td>
+<td style="text-align:right;">0.057</td>
+<td>2.43× faster</td>
+<td style="text-align:right;">1,278</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td style="text-align:right;">17,385</td>
+<td style="text-align:right;">0.058</td>
+<td>2.41× faster</td>
+<td style="text-align:right;">1,259</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td style="text-align:right;">10,923</td>
+<td style="text-align:right;">0.092</td>
+<td>1.51× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td style="text-align:right;">9,337</td>
+<td style="text-align:right;">0.107</td>
+<td>1.29× faster</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td style="text-align:right;">7,221</td>
+<td style="text-align:right;">0.138</td>
+<td>same</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td style="text-align:right;">5,343</td>
+<td style="text-align:right;">0.187</td>
+<td>1.35× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td style="text-align:right;">4,087</td>
+<td style="text-align:right;">0.245</td>
+<td>1.77× slower</td>
+<td style="text-align:right;">1,258</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conditionals-3">Conditionals</h3>
+<p>8 branches: if/else, an else-if chain, a negation, a boolean pair, and an inline attribute condition. Measures the cost of evaluating a branch and discarding the branch not taken.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td style="text-align:right;">168,096</td>
+<td style="text-align:right;">5.9e-3</td>
+<td>42.29× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td style="text-align:right;">60,295</td>
+<td style="text-align:right;">0.017</td>
+<td>15.17× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td style="text-align:right;">51,778</td>
+<td style="text-align:right;">0.019</td>
+<td>13.03× faster</td>
+<td style="text-align:right;">478</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td style="text-align:right;">48,809</td>
+<td style="text-align:right;">0.020</td>
+<td>12.28× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td style="text-align:right;">31,177</td>
+<td style="text-align:right;">0.032</td>
+<td>7.84× faster</td>
+<td style="text-align:right;">478</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td style="text-align:right;">25,331</td>
+<td style="text-align:right;">0.039</td>
+<td>6.37× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td style="text-align:right;">17,143</td>
+<td style="text-align:right;">0.058</td>
+<td>4.31× faster</td>
+<td style="text-align:right;">454</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td style="text-align:right;">15,657</td>
+<td style="text-align:right;">0.064</td>
+<td>3.94× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td style="text-align:right;">10,213</td>
+<td style="text-align:right;">0.098</td>
+<td>2.57× faster</td>
+<td style="text-align:right;">492</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td style="text-align:right;">5,231</td>
+<td style="text-align:right;">0.191</td>
+<td>1.32× faster</td>
+<td style="text-align:right;">453</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td style="text-align:right;">4,271</td>
+<td style="text-align:right;">0.234</td>
+<td>1.07× faster</td>
+<td style="text-align:right;">516</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td style="text-align:right;">3,975</td>
+<td style="text-align:right;">0.252</td>
+<td>same</td>
+<td style="text-align:right;">516</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="loops-3">Loops</h3>
+<p>24 products, each with a branch and a nested loop over 3 tags. Measures nested iteration with per-iteration branching.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td style="text-align:right;">90,600</td>
+<td style="text-align:right;">0.011</td>
+<td>15.80× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td style="text-align:right;">49,946</td>
+<td style="text-align:right;">0.020</td>
+<td>8.71× faster</td>
+<td style="text-align:right;">11,425</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td style="text-align:right;">33,380</td>
+<td style="text-align:right;">0.030</td>
+<td>5.82× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td style="text-align:right;">32,050</td>
+<td style="text-align:right;">0.031</td>
+<td>5.59× faster</td>
+<td style="text-align:right;">11,425</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td style="text-align:right;">27,031</td>
+<td style="text-align:right;">0.037</td>
+<td>4.71× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td style="text-align:right;">19,796</td>
+<td style="text-align:right;">0.051</td>
+<td>3.45× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td style="text-align:right;">17,872</td>
+<td style="text-align:right;">0.056</td>
+<td>3.12× faster</td>
+<td style="text-align:right;">10,121</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td style="text-align:right;">10,126</td>
+<td style="text-align:right;">0.099</td>
+<td>1.77× faster</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td style="text-align:right;">8,723</td>
+<td style="text-align:right;">0.115</td>
+<td>1.52× faster</td>
+<td style="text-align:right;">10,121</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td style="text-align:right;">5,733</td>
+<td style="text-align:right;">0.174</td>
+<td>same</td>
+<td style="text-align:right;">11,795</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td style="text-align:right;">5,532</td>
+<td style="text-align:right;">0.181</td>
+<td>1.04× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td style="text-align:right;">4,273</td>
+<td style="text-align:right;">0.234</td>
+<td>1.34× slower</td>
+<td style="text-align:right;">11,627</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="large-table-3">Large table</h3>
+<p>1,000 rows of 7 cells, one of them conditional. Measures how the engine scales when the same small body is rendered many times.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eta</td>
+<td style="text-align:right;">8,533</td>
+<td style="text-align:right;">0.117</td>
+<td>4.44× faster</td>
+<td style="text-align:right;">237,757</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td style="text-align:right;">6,730</td>
+<td style="text-align:right;">0.149</td>
+<td>3.50× faster</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td style="text-align:right;">6,548</td>
+<td style="text-align:right;">0.153</td>
+<td>3.40× faster</td>
+<td style="text-align:right;">237,757</td>
+</tr>
+<tr>
+<td>doT</td>
+<td style="text-align:right;">4,652</td>
+<td style="text-align:right;">0.215</td>
+<td>2.42× faster</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td style="text-align:right;">2,655</td>
+<td style="text-align:right;">0.377</td>
+<td>1.38× faster</td>
+<td style="text-align:right;">233,753</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td style="text-align:right;">2,198</td>
+<td style="text-align:right;">0.455</td>
+<td>1.14× faster</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td style="text-align:right;">2,138</td>
+<td style="text-align:right;">0.468</td>
+<td>1.11× faster</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td style="text-align:right;">2,020</td>
+<td style="text-align:right;">0.495</td>
+<td>1.05× faster</td>
+<td style="text-align:right;">233,753</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td style="text-align:right;">1,924</td>
+<td style="text-align:right;">0.520</td>
+<td>same</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td style="text-align:right;">1,902</td>
+<td style="text-align:right;">0.526</td>
+<td>1.01× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td style="text-align:right;">957</td>
+<td style="text-align:right;">1.04</td>
+<td>2.01× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td style="text-align:right;">250</td>
+<td style="text-align:right;">4.00</td>
+<td>7.69× slower</td>
+<td style="text-align:right;">238,758</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="partials-3">Partials</h3>
+<p>a shell that pulls in a header and a footer once and a product partial 24 times. Measures the per-call overhead of including another template.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td style="text-align:right;">56,250</td>
+<td style="text-align:right;">0.018</td>
+<td>17.11× faster</td>
+<td style="text-align:right;">10,931</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td style="text-align:right;">46,466</td>
+<td style="text-align:right;">0.022</td>
+<td>14.13× faster</td>
+<td style="text-align:right;">10,672</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td style="text-align:right;">34,435</td>
+<td style="text-align:right;">0.029</td>
+<td>10.47× faster</td>
+<td style="text-align:right;">10,672</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td style="text-align:right;">21,648</td>
+<td style="text-align:right;">0.046</td>
+<td>6.58× faster</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td style="text-align:right;">10,666</td>
+<td style="text-align:right;">0.094</td>
+<td>3.24× faster</td>
+<td style="text-align:right;">11,708</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td style="text-align:right;">8,403</td>
+<td style="text-align:right;">0.119</td>
+<td>2.56× faster</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td style="text-align:right;">6,924</td>
+<td style="text-align:right;">0.144</td>
+<td>2.11× faster</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td style="text-align:right;">6,765</td>
+<td style="text-align:right;">0.148</td>
+<td>2.06× faster</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td style="text-align:right;">4,912</td>
+<td style="text-align:right;">0.204</td>
+<td>1.49× faster</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td style="text-align:right;">3,511</td>
+<td style="text-align:right;">0.285</td>
+<td>1.07× faster</td>
+<td style="text-align:right;">11,648</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td style="text-align:right;">3,288</td>
+<td style="text-align:right;">0.304</td>
+<td>same</td>
+<td style="text-align:right;">10,958</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td style="text-align:right;">1,410</td>
+<td style="text-align:right;">0.709</td>
+<td>2.33× slower</td>
+<td style="text-align:right;">10,883</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="full-page-3">Full page</h3>
+<p>a complete document: head, header, banner, else-if chain, 24 products, a 25 row table, footer. Measures everything above at once, which is the closest thing here to a real request.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th style="text-align:right;">Renders/sec</th>
+<th style="text-align:right;">Mean ms</th>
+<th>vs Teddy</th>
+<th style="text-align:right;">Output bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doT</td>
+<td style="text-align:right;">34,379</td>
+<td style="text-align:right;">0.029</td>
+<td>31.73× faster</td>
+<td style="text-align:right;">17,364</td>
+</tr>
+<tr>
+<td>Eta</td>
+<td style="text-align:right;">29,943</td>
+<td style="text-align:right;">0.033</td>
+<td>27.64× faster</td>
+<td style="text-align:right;">17,067</td>
+</tr>
+<tr>
+<td>Squirrelly</td>
+<td style="text-align:right;">21,818</td>
+<td style="text-align:right;">0.046</td>
+<td>20.14× faster</td>
+<td style="text-align:right;">17,067</td>
+</tr>
+<tr>
+<td>Lodash template</td>
+<td style="text-align:right;">15,603</td>
+<td style="text-align:right;">0.064</td>
+<td>14.40× faster</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>Mustache</td>
+<td style="text-align:right;">6,528</td>
+<td style="text-align:right;">0.153</td>
+<td>6.03× faster</td>
+<td style="text-align:right;">18,837</td>
+</tr>
+<tr>
+<td>EJS</td>
+<td style="text-align:right;">6,400</td>
+<td style="text-align:right;">0.156</td>
+<td>5.91× faster</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>art-template</td>
+<td style="text-align:right;">5,005</td>
+<td style="text-align:right;">0.200</td>
+<td>4.62× faster</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>Dust.js</td>
+<td style="text-align:right;">3,592</td>
+<td style="text-align:right;">0.278</td>
+<td>3.32× faster</td>
+<td style="text-align:right;">17,328</td>
+</tr>
+<tr>
+<td>Nunjucks</td>
+<td style="text-align:right;">3,134</td>
+<td style="text-align:right;">0.319</td>
+<td>2.89× faster</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>Handlebars</td>
+<td style="text-align:right;">1,970</td>
+<td style="text-align:right;">0.508</td>
+<td>1.82× faster</td>
+<td style="text-align:right;">18,765</td>
+</tr>
+<tr>
+<td>LiquidJS</td>
+<td style="text-align:right;">1,175</td>
+<td style="text-align:right;">0.851</td>
+<td>1.08× faster</td>
+<td style="text-align:right;">17,308</td>
+</tr>
+<tr>
+<td>Teddy</td>
+<td style="text-align:right;">1,083</td>
+<td style="text-align:right;">0.923</td>
+<td>same</td>
+<td style="text-align:right;">17,397</td>
+</tr>
+<tr>
+<td>Pug</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>Marko</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>compiles ahead of time</td>
+<td style="text-align:right;">—</td>
+</tr>
+<tr>
+<td>PHP (node-php-runner)</td>
+<td style="text-align:right;">—</td>
+<td style="text-align:right;">—</td>
+<td>cannot run client-side</td>
+<td style="text-align:right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>Engines with nothing a browser can run:</p>
+<ul>
+<li><strong>Pug</strong>: ships no build that compiles a template in a browser: pug compiles ahead of time, so it is measured that way</li>
+<li><strong>Marko</strong>: ships no build that compiles a template in a browser: marko compiles ahead of time</li>
+<li><strong>PHP (node-php-runner)</strong>: not a javascript engine, so there is nothing to run in a browser</li>
+</ul>
+<h2 id="notes-on-individual-engines">Notes on individual engines</h2>
+<ul>
+<li><strong>Pug</strong>: partials are mixins; pug include is inlined at compile time</li>
+<li><strong>Mustache</strong>: logic-less: else branches are written as inverted sections</li>
+<li><strong>Dust.js</strong>: renders through a callback, called before it returns</li>
+<li><strong>Marko</strong>: ahead-of-time compiler; a .marko file becomes a js module</li>
+<li><strong>LiquidJS</strong>: output is unescaped by default; escaping is explicit</li>
+<li><strong>doT</strong>: partials are compile-time definitions, inlined before the render function exists</li>
+<li><strong>Lodash template</strong>: no include mechanism; partials are passed in as compiled functions</li>
+<li><strong>PHP (node-php-runner)</strong>: not a javascript engine: the template is PHP, and every render crosses into another process, so a fixed round trip and writing the part of the model the page reads as JSON cost more than running the template does</li>
+</ul></article></arg></include>

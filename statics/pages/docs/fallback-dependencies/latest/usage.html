@@ -19,13 +19,13 @@
 }</code></pre>
 <h2 id="api">API</h2>
 <ul>
-<li><code>dir</code> <em>[String]</em>: What directory to deposit fallback-dependencies into. Default: <code>fallback_dependencies</code>.</li>
+<li><code>dir</code> <em>[String]</em>: What directory to deposit fallback-dependencies into, relative to your app. Default: <code>fallback_dependencies</code>.</li>
 <li><code>repos</code> <em>[Object of Arrays of Strings]</em>: A list of dependencies similar to the <code>dependencies</code> field in package.json, but instead of supplying one <a href="https://docs.npmjs.com/cli/v11/using-npm/package-spec">npm package spec</a> for where to fetch it, you supply an array of specs of possible locations to fetch it from. This script will attempt to fetch it from the first location, then if that fails will fallback to the second possible place to get it from, and so on until it runs out of places to try. See configuration docs for the spec forms that are supported. Default: <code>{}</code>.</li>
 <li><code>reposFile</code> <em>[String]</em>: Relative path to a JSON file that contains a list of repos formatted the same as the <code>repos</code> entry. If both <code>repos</code> and <code>reposFile</code> are supplied, the two lists will be merged. Default: <code>{}</code>.</li>
 <li><code>preferredWildcard</code> <em>[String]</em>: Domain to move up to the top of the list of fallback-dependencies to try regardless of the order specified in the app's config. Must match a string in the spec list. Default: <code>undefined</code>.</li>
 <li><code>rerunNpmCi</code> <em>[Boolean]</em>: Option to run <code>npm ci</code> on clones even if they already exist. Default: <code>false</code>.</li>
 <li><code>npmCiArgs</code> <em>[String or Array of Strings]</em>: Additional arguments to pass to <code>npm ci</code> command. Default: <code>undefined</code>.</li>
-<li><code>removeStaleDirectories</code> <em>[Boolean]</em>: Removes stale directories from dependency target folder. Default: <code>false</code>.</li>
+<li><code>removeStaleDirectories</code> <em>[Boolean]</em>: Removes stale directories from dependency target folder. Directories declared by either <code>fallbackDependencies</code> or <code>fallbackDevDependencies</code> are kept when the two share a folder, and so is any git clone holding work that exists nowhere else. Default: <code>false</code>.</li>
 <li><code>skipPrepare</code> <em>[Boolean]</em>: Skips running the <code>prepare</code> script of a git fallback-dependency, which npm would otherwise run to build it. Default: <code>false</code>.</li>
 </ul>
 <p>Example of <code>reposFile</code> usage:</p>

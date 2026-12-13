@@ -1,7 +1,7 @@
 @use "../../node_modules/semantic-forms/dist/semantic-forms.css";
+@use "../../node_modules/semantic-forms/dist/semantic-forms-tooltips.css";
 @use "helpers";
 @use "fonts";
-@use "tooltips";
 
 // enable multi-page view transitions, but only for people who haven't asked their os to reduce motion
 //
@@ -107,6 +107,14 @@ form.semanticForms, table.semanticForms, .semanticFormsButton {
   --semanticFormsTableHeaderColor: var(--paper-deep);
   --semanticFormsTableOddColor: var(--paper);
   --semanticFormsTableEvenColor: color-mix(in srgb, var(--paper-deep) 50%, var(--paper));
+}
+
+// semantic forms's tooltips, which show title attributes (see global.js), are printed in reverse, paper on ink, from the palette rather than in the gray of semantic forms's own; the palette already changes for the dark theme, so they follow the site's theme rather than semantic forms's
+//
+// semantic forms sets these on the root in rules of no specificity too, so setting them on the tooltip itself wins in either theme
+#semanticFormsTooltip {
+  --semanticFormsTooltipBgColor: var(--ink);
+  --semanticFormsTooltipTextColor: var(--paper);
 }
 /* stylelint-enable custom-property-pattern */
 

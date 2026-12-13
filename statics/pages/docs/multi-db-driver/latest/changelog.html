@@ -1,7 +1,18 @@
 <include src="layouts/main">
 <arg pageTitle>Multi-DB Driver — Changelog</arg>
 <arg pageId>multi-db-driver-multi-db-driver-—-changelog</arg>
-<arg pageContent><article><h2 id="210">2.1.0</h2>
+<arg pageContent><article><h2 id="211">2.1.1</h2>
+<ul>
+<li>Fixed a bug that caused an app whose entry script is named <code>cli.js</code> to be treated as Multi-DB Driver's own CLI, which made SQLite and PGlite queries ignore their params and return no rows, made failed queries resolve to <code>{ error }</code> rather than throw, and turned on <code>guessCredentials</code> outside development.</li>
+<li>Fixed SQLite queries such as <code>WITH ... SELECT</code>, <code>PRAGMA</code>, <code>EXPLAIN</code>, and <code>INSERT ... RETURNING</code> returning what they changed rather than their rows. Whether a statement returns rows is now asked of SQLite rather than guessed from whether it starts with <code>select</code>.</li>
+<li>Fixed <code>cli.js --create</code> and <code>setup.createDatabase()</code> creating nothing for PGlite, while reporting success, unless the config had a <code>schema</code>. <code>setup.load()</code> into a PGlite or SQLite database that is not there now says to create it first.</li>
+<li>Fixed <code>setup.dump()</code> and <code>cli.js --dump-schema</code> and <code>--dump-data</code> crashing the process when dumping a SQLite database into a folder that is not there, and resolving before the file was written in full. Every engine now refuses a folder that is not there with a clear error.</li>
+<li>Fixed a dump that fails overwriting the previous one. Every engine now writes its dump in full before putting it in place.</li>
+<li>Fixed <code>loggerConfig.verbose: true</code> and the CLI's <code>--enable-verbose</code> flag doing nothing.</li>
+<li>Changed a config whose <code>default</code> is not a supported engine, or that has no section for it, to throw a clear error rather than a type error from deep inside the module.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="210">2.1.0</h2>
 <ul>
 <li>Added <code>multiDb.setup(params)</code>, which does what the CLI scripts do, from a script of your own: creating and dropping the user and the database, loading SQL into it, and dumping it out. Each step is safe to run again. See <a href="https://rooseveltframework.org/docs/multi-db-driver/latest/usage/#setting-up-a-database-from-a-script">setting up a database from a script</a>.</li>
 <li>Changed <code>guessCredentials</code> to guess at the port of the app's server, rather than at each database's default port, where another server could be.</li>

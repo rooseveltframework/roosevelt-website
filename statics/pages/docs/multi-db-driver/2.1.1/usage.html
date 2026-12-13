@@ -1,0 +1,193 @@
+<include src="layouts/main">
+<arg pageTitle>Multi-DB Driver — Usage</arg>
+<arg pageId>multi-db-driver-multi-db-driver-—-usage</arg>
+<arg pageContent><article><h2 id="install">Install</h2>
+<p>First mark your desired database drivers as dependencies in your app.</p>
+<p>List of currently-supported database drivers:</p>
+<ul>
+<li><a href="https://www.npmjs.com/package/mariadb">mariadb</a> for MariaDB.</li>
+<li><a href="https://www.npmjs.com/package/mysql2">mysql2</a> for MySQL.</li>
+<li><a href="https://www.npmjs.com/package/pg">pg</a> for PostgreSQL.</li>
+<li><a href="https://www.npmjs.com/package/@electric-sql/pglite">pglite</a> for PGlite.</li>
+<li><a href="https://www.npmjs.com/package/better-sqlite3">better-sqlite3</a> for SQLite.</li>
+</ul>
+<p>Then mark the <code>multi-db-driver</code> npm package as a dependency in your app as well. Multi-DB Driver is generally designed to work with recent versions of each supported database driver. Older versions and newer versions are likely to work too, but we do not test every combination. If you find a version that doesn't work, please open an issue.</p>
+<p>Then you can configure Multi-DB Driver and connect to your database.</p>
+<h2 id="connect-to-a-database-using-multi-db-driver">Connect to a database using Multi-DB Driver</h2>
+<pre><code class="javascript language-javascript">const db = await require('multi-db-driver')(config)</code></pre>
+<p>If you do not supply a <code>config</code> object in the constructor, Multi-DB Driver will attempt to load your config from either a <code>.multi-db-config.json</code> or <code>.multi-db-driver-config.json</code> file that should most commonly be placed in the root directory of your app.</p>
+<p>Multi-DB Driver will look for that file in up to 3 directories above where the Multi-DB Driver module is located (e.g. looking at parent directories starting with node_modules). You can change this behavior by setting the <code>MULTI_DB_DRIVER_CONFIG_FILE_SEARCH_ATTEMPTS</code> environment variable to a number other than 3. The default value of 3 will in most circumstances include the root directory of your app as one of the locations that will be searched for your Multi-DB Driver config, which is why it's the default value.</p>
+<p>If you want to set a location for the config file manually, then set the <code>MULTI_DB_DRIVER_CONFIG_LOCATION</code> environment variable to the absolute path on your filesystem to where your config is.</p>
+<p>It is recommended that you add <code>.multi-db-config.json</code> and/or <code>.multi-db-driver-config.json</code> to your .gitignore as well because they will typically contain database credentials.</p>
+<p>See "Configuration" for information about how to set up a Multi-DB Driver config.</p>
+<h2 id="performing-database-queries">Performing database queries</h2>
+<p>A query that fails throws, so catch it where you have something better to do than let it fail, such as telling someone what went wrong. See <code>throwOnError</code> in the <a href="/docs/multi-db-driver/{currentVersion.multi-db-driver}/configuration/">configuration docs</a> for resolving to <code>{ error }</code> instead.</p>
+<p>The below examples show how to use Multi-DB Driver to query your database(s) from the simplest usage to the most complex, demonstrating how this module focuses on adding complexity only when needed as a progressive enhancement atop simpler, more concise syntax.</p>
+<h3 id="example-of-one-universal-query-that-works-with-any-database-you-set-in-your-config">Example of one universal query that works with any database you set in your config</h3>
+<pre><code class="javascript language-javascript">const simpleQuery = await db.query('select * from some_table')</code></pre>
+<p>This usage is basically as concise as any standalone database driver would be, except it will work with any database that uses the same SQL syntax for this specific query and similar basic ones.</p>
+<h3 id="universal-query-but-with-parameters">Universal query but with parameters</h3>
+<pre><code class="javascript language-javascript">const noNormalizingNeeded = await db.query('select * from some_table where something = ?', ['some value'])</code></pre>
+<p>The second argument is optional if you don't need params.</p>
+<h3 id="universal-query-with-parameters-and-a-callback-function-for-post-processing">Universal query with parameters and a callback function for post-processing</h3>
+<pre><code class="javascript language-javascript">const normalizedDataUniversalQuery = await db.query('select * from some_table where something = ?', ['some value'], function (db, result) {
+  switch (db) {
+    case 'mysql':
+      // do stuff if it was a mysql query
+      return result
+    default:
+      // do stuff if it was a query to any other kind of database
+      return result
+  }
+})</code></pre>
+<p>The third argument is optional if you don't need a post-processing function.</p>
+<p>The post-processing function is useful if you need to call out specific post-processing behaviors for certain databases.</p>
+<h3 id="default-query-with-special-query-for-a-specific-database">Default query with special query for a specific database</h3>
+<pre><code class="javascript language-javascript">const normalizedDataMultipleQueries = await db.query(
+
+// queries object
+{
+  default: 'select * from some_table where something = ?',
+  mysql: 'some mysql-specific version of the query where something = ?'
+},
+
+// values array
+['some value'],
+
+// postprocess function
+function (db, result) {
+  switch (db) {
+    case 'mysql':
+      // do stuff if it was a mysql query
+      return result
+    default:
+      // do stuff if it was any other kind of query
+      return result
+  }
+})</code></pre>
+<p>This supplies an object instead of a string to the query argument.</p>
+<p>It also combines all the other above features too, showing a maximally featureful and flexible version of the query method.</p>
+<p>By default Multi-DB Driver will rewrite the query under the hood to use <code>$1</code> instead of <code>?</code> for queries being executed against PostgreSQL and PGlite. Only the placeholders are changed, and a query already written with <code>$1</code> style placeholders is left untouched. You can disable this behavior by setting <code>questionMarkParamsForPostgres</code> to <code>false</code> in your Multi-DB Driver config, or by setting <code>disableQuestionMarkParamsForPostgres</code> to <code>true</code> at the query level in the query object.</p>
+<h3 id="transactions">Transactions</h3>
+<p>To run several queries as one transaction, which are committed together or not at all, pass a function to <code>db.transaction()</code>. It is called with a <code>tx</code> whose <code>query()</code> runs each query on the same connection. The transaction is committed once the function resolves, and rolled back if it throws, and <code>db.transaction()</code> resolves to what the function returned.</p>
+<pre><code class="javascript language-javascript">const newId = await db.transaction(async tx =&gt; {
+  const { rows } = await tx.query('insert into orders (customer) values (?) returning id', ['someone'])
+  await tx.query('update customers set orders = orders + 1 where name = ?', ['someone'])
+  return rows[0].id
+})</code></pre>
+<p>Unlike the transactions below, made by passing an array of rows to <code>db.query()</code>, which run one statement once for each row, the queries can be different statements, and each can use what the ones before it returned.</p>
+<p>A query in a transaction always throws when it fails, whatever <code>throwOnError</code> says, since that is what stops the rest of the transaction. The transaction then rolls back, and <code>db.transaction()</code> throws the error, or resolves to <code>{ error }</code> with <code>throwOnError</code> off.</p>
+<p><code>tx.query()</code> takes the same query and params as <code>db.query()</code>, against your default database. SQLite has only the one connection, so a query run outside the transaction while it is open would be part of it. Keep other queries from running while a SQLite transaction is open.</p>
+<h2 id="cli-scripts">CLI scripts</h2>
+<p>This module also comes with a <code>cli.js</code> file to automate common database setup and teardown tasks. It will load your Multi-DB Driver config and connect to the database using the <code>adminConfig</code> to perform these tasks.</p>
+<p>The <code>cli.js</code> file supports the following commands:</p>
+<ul>
+<li><code>cli.js --create</code>: Creates the user and database specified in your config, dropping them first, then runs your config's <code>schema</code> against it, if it has one.</li>
+<li><code>cli.js --destroy</code>: Drops the user and database specified in your config.</li>
+<li><code>cli.js --file file.sql</code>: Executes the SQL statements in the specified SQL file against your database, as the regular user. A PostgreSQL, MySQL, or MariaDB file is loaded with <code>psql</code> or <code>mysql</code> when they are in your PATH, which can load what only they can, such as the <code>COPY ... FROM stdin</code> that <code>pg_dump</code> writes, and is run through the driver otherwise.</li>
+<li><code>cli.js --dump-schema path/to/schema.sql</code>: Dumps the connected database's schema to specified SQL file path. The folder has to exist already.</li>
+<li><code>cli.js --dump-data path/to/schema.sql</code>: Dumps the connected database's schema and data to specified SQL file path. The folder has to exist already. A PostgreSQL dump leaves out the <code>\restrict</code> lines that <code>pg_dump</code> 17.6 and newer write, so that older versions of <code>psql</code> can load it too.</li>
+</ul>
+<p>For the dump commands to work, you will need to ensure <code>pg_dump</code>, <code>mysqldump</code>, and <code>sqlite3</code> are in your PATH.</p>
+<h3 id="options">Options</h3>
+<ul>
+<li>Skip the prompts with <code>--yes</code>.</li>
+<li>Suppress logs and warnings with <code>--suppress-logs</code>.</li>
+<li>Suppress errors with <code>--suppress-errors</code>.</li>
+<li>Enable verbose logging with <code>--enable-verbose</code>.</li>
+</ul>
+<h3 id="integrating-the-cli-scripts-into-your-app">Integrating the CLI scripts into your app</h3>
+<p>It is recommended that you create npm scripts in your app's package.json file to run those commands. Example usage of those scripts if you create them would look something like this:</p>
+<ul>
+<li><code>npm run create-db</code>: Executes <code>node [...]/cli.js --create</code>.</li>
+<li><code>npm run destroy-db</code>: Executes <code>node [...]/cli.js --destroy</code>.</li>
+<li><code>npm run db-file -- file.sql</code>: Executes <code>node [...]/cli.js --file file.sql</code>.</li>
+<li><code>npm run db-schema-dump -- path/to/schema.sql</code>: Executes <code>node [...]/cli.js --dump-schema path/to/schema.sql</code>.</li>
+<li><code>npm run db-data-dump -- path/to/schema.sql</code>: Executes <code>node [...]/cli.js --dump-data path/to/schema.sql</code>.</li>
+</ul>
+<p>Replace the <code>[...]</code> part in the above examples with the path to where your copy of this module resides, e.g. in <code>node_modules</code>, lib, <code>git_modules</code>, or wherever it happens to be in your app.</p>
+<h2 id="setting-up-a-database-from-a-script">Setting up a database from a script</h2>
+<p><code>multiDb.setup(params)</code> does what the CLI scripts do, from a script of your own, such as one that sets up more than one database, or backs one up before a deploy. It takes the same params as <code>multiDb(params)</code>, and works on your default database. The steps that need an admin connect with your <code>adminConfig</code>, guessing others when those cannot connect, as the CLI scripts do, the first time one of them is taken. Loading and dumping use your <code>config</code>, and need no admin, so a script that only does those, such as one backing up a database during a deploy, never connects as one:</p>
+<pre><code class="javascript language-javascript">const multiDb = require('multi-db-driver')
+const setup = await multiDb.setup(config)
+await setup.createUser() // the user in your config, with its password
+await setup.createDatabase() // your config's database, owned by that user
+await setup.load('db/seed.sql')
+await setup.dump('backups/before-deploy.sql')
+await setup.close()</code></pre>
+<p>Every step is safe to run again: creating a user or a database that is there already leaves it be, apart from setting the user's password to the one given, and dropping one that is not there does nothing.</p>
+<ul>
+<li><code>setup.createUser({ user, password })</code>: Creates a user, or sets the password of one that is there. Defaults to the user and password in your <code>config</code>.</li>
+<li><code>setup.createDatabase({ database, owner })</code>: Creates a database owned by the user given, and lets that user create things in it. Defaults to the database and user in your <code>config</code>.</li>
+<li><code>setup.dropDatabase(database)</code>: Drops a database, closing any connections to it first. Defaults to your <code>config</code>'s.</li>
+<li><code>setup.dropUser(user)</code>: Drops a user. Defaults to your <code>config</code>'s.</li>
+<li><code>setup.userExists(user)</code> and <code>setup.databaseOwner(database)</code>: Whether a user is there, and who owns a database, or <code>null</code> when it is not there.</li>
+<li><code>setup.load(file, { database, credentials })</code>: Runs the SQL in a file against a database, as the user in <code>credentials</code>, which defaults to your <code>config</code>. See <code>cli.js --file</code> for how.</li>
+<li><code>setup.dump(file, { database, credentials, schemaOnly })</code>: Writes a database's schema and data, or its schema alone, to a file, as the user in <code>credentials</code>, which defaults to your <code>config</code>. See <code>cli.js --dump-data</code> for how.</li>
+<li><code>setup.connectedAs()</code>: The user, host, and port the admin connection connected with, for saying so.</li>
+<li><code>setup.close()</code>: Closes the admin connection.</li>
+</ul>
+<p>PGlite and SQLite databases are files, with no users, so the user steps do nothing for them, and the database steps create and delete the file. PGlite databases cannot be dumped.</p>
+<h2 id="writing-schemas-in-a-portable-way">Writing schemas in a portable way</h2>
+<p>Here is an example schema that is fully portable across all supported databases:</p>
+<pre><code class="sql language-sql">create table if not exists parent_t (
+  id integer primary key,
+  name varchar(64) not null unique,
+  note text,
+  amount double precision,
+  big bigint,
+  started date,
+  created timestamp default current_timestamp,
+  qty integer default 0 check (qty &gt;= 0)
+);
+
+create table if not exists child_t (
+  id integer primary key,
+  parent_id integer,
+  foreign key (parent_id) references parent_t(id)
+);
+
+create index idx_child_parent on child_t (parent_id);</code></pre>
+<p>Schema SQL that is portable is roughly:</p>
+<ul>
+<li><code>create table if not exists</code></li>
+<li>lowercase, unquoted, non-reserved identifiers</li>
+<li><code>integer</code>, <code>bigint</code>, <code>varchar(n)</code>, <code>text</code>, <code>double precision</code>, <code>date</code>, <code>timestamp</code></li>
+<li><code>primary key</code> on an application-supplied value</li>
+<li><code>not null</code>, <code>unique</code>, <code>default</code>, and <code>check</code> constraints</li>
+<li><code>foreign key (...) references ...</code> written as a table-level constraint</li>
+<li><code>default current_timestamp</code></li>
+<li>plain <code>create index</code> with no <code>where</code> clause</li>
+</ul>
+<p>That is enough to express most of a typical schema, but just like in the above examples with writing universal queries, sometimes you will not be able to write a universal schema using fully portable syntax and you will need to rely on specific database features. Features that are specific to databases include auto-increment, <code>text</code> columns larger than 64KB on MySQL and MariaDB, JSON, case sensitivity, etc. As such, <strong>you are much more likely to need database-specific schemas than you are to need database-specific queries</strong>.</p>
+<h3 id="making-portable-schemas-when-you-need-database-specific-features">Making portable schemas when you need database-specific features</h3>
+<p>Either:</p>
+<p><strong>Hand-write per-database schema files.</strong> Multi-DB Driver configures <code>schema</code> per database, so the parts that cannot be expressed portably can differ per engine while the rest of your application stays the same. This is the simplest answer for the auto-increment problem.</p>
+<p><strong>Or generate them automatically by writing your schema in a neutral format.</strong> If you want a single source of truth, define the schema in a neutral form and emit the dialect-specific schema from it.</p>
+<p>Here is an example in <a href="https://knexjs.org/guide/schema-builder.html">Knex</a>:</p>
+<pre><code class="javascript language-javascript">const fs = require('fs')
+
+const define = k =&gt; k.schema.createTable('widgets', t =&gt; {
+  t.increments('id')
+  t.string('name', 64).notNullable().unique()
+  t.text('note')
+  t.integer('qty').defaultTo(0)
+  t.timestamp('created').defaultTo(k.fn.now())
+})
+
+for (const [client, file] of [['pg', 'postgres.sql'], ['mysql2', 'mysql.sql'], ['better-sqlite3', 'sqlite.sql']]) {
+  const k = require('knex')({ client, useNullAsDefault: true })
+  fs.writeFileSync(file, define(k).toString() + ';\n') // knex leaves off the final semicolon
+  k.destroy()
+}</code></pre>
+<p>That writes three schema files, which between them cover all five databases: use <code>postgres.sql</code> for PostgreSQL and PGlite, and <code>mysql.sql</code> for both MySQL and MariaDB.</p>
+<p><code>postgres.sql</code>:</p>
+<pre><code class="sql language-sql">create table "widgets" ("id" serial primary key, "name" varchar(64) not null, "note" text, "qty" integer default '0', "created" timestamptz default CURRENT_TIMESTAMP);
+alter table "widgets" add constraint "widgets_name_unique" unique ("name");</code></pre>
+<p><code>mysql.sql</code>:</p>
+<pre><code class="sql language-sql">create table `widgets` (`id` int unsigned not null auto_increment primary key, `name` varchar(64) not null, `note` text, `qty` int default '0', `created` timestamp default CURRENT_TIMESTAMP);
+alter table `widgets` add unique `widgets_name_unique`(`name`);</code></pre>
+<p><code>sqlite.sql</code>:</p>
+<pre><code class="sql language-sql">create table `widgets` (`id` integer not null primary key autoincrement, `name` varchar(64) not null, `note` text, `qty` integer default '0', `created` datetime default CURRENT_TIMESTAMP);
+create unique index `widgets_name_unique` on `widgets` (`name`);</code></pre>
+<p>Other tools in the same family include <a href="https://www.prisma.io/docs/orm/prisma-schema">Prisma</a>, <a href="https://atlasgo.io/">Atlas</a>, <a href="https://www.liquibase.com/">Liquibase</a>, and the schema builders in <a href="https://sequelize.org/">Sequelize</a> and <a href="https://typeorm.io/">TypeORM</a>. You do not have to adopt the whole tool: Knex above is only being used to generate SQL, which you can then hand to Multi-DB Driver as a per-database <code>schema</code> file.</p></article></arg></include>

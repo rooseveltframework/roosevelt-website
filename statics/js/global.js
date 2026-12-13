@@ -59,7 +59,6 @@ if (mastheadVersionPicker) {
 
 // activate semantic forms ui library js support https://github.com/rooseveltframework/semantic-forms
 require('semantic-forms')()
-const { enhanceTitleAttributes } = require('./tooltips.js') // tooltips for elements with title attributes
 
 // display search box that does an advanced github search that displays only when js is enabled; this can only work when js is enabled because of how github search works
 //
@@ -168,7 +167,6 @@ async function performSearch () {
   } else {
     document.querySelector('search output').setAttribute('hidden', 'hidden')
   }
-  enhanceTitleAttributes()
 }
 
 // the page text, titles, and what the user typed are all plain text, so they are escaped before they are put into the search results as html
@@ -293,5 +291,5 @@ function setCookie (name, value, days) {
   document.cookie = `${name}=${value}; expires=${expires}; path=/`
 }
 
-// replace title attributes with tooltips, in browsers that support them (see tooltips.js)
-enhanceTitleAttributes()
+// show title attributes as styled tooltips rather than the browser's own, in browsers that support them; this is semantic forms's tooltip, which reads each element's title as it's hovered or focused, so titles added later, such as on the search results, get one too https://github.com/rooseveltframework/semantic-forms
+require('semantic-forms/tooltips')()

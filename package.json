@@ -1,6 +1,8 @@
 {
   "name": "roosevelt-website",
-  "description": "\ud83e\uddf8\ud83d\udd78 Website for Roosevelt MVC web framework.",
+  "description": "🧸🕸 Website for Roosevelt MVC web framework.",
+  "version": "0.33.2",
+  "private": true,
   "author": "Roosevelt Framework Team <rooseveltframework@gmail.com>",
   "contributors": [
     {
@@ -8,11 +10,22 @@
       "url": "https://github.com/rooseveltframework/roosevelt-website/graphs/contributors"
     }
   ],
-  "version": "0.33.2",
-  "homepage": "https://rooseveltframework.org",
   "license": "CC-BY-4.0",
+  "homepage": "https://rooseveltframework.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rooseveltframework/roosevelt-website.git"
+  },
+  "funding": "https://www.paypal.com/donate/?hosted_button_id=2L2X8GRXZCGJ6",
+  "keywords": [
+    "roosevelt",
+    "roosevelt.js",
+    "documentation",
+    "website",
+    "mvc",
+    "web framework"
+  ],
   "main": "test-server.js",
-  "readmeFilename": "README.md",
   "engines": {
     "node": ">=22.20.0"
   },
@@ -38,10 +51,10 @@
     "express": "5.3.0",
     "highlight.js": "11.12.0",
     "roosevelt": "0.34.9",
-    "sass": "1.108.2",
-    "semantic-forms": "5.3.20",
+    "sass": "1.109.0",
+    "semantic-forms": "5.3.22",
     "showdown": "2.1.0",
-    "teddy": "2.3.4",
+    "teddy": "2.3.7",
     "terser-webpack-plugin": "5.6.1",
     "webpack": "5.113.0"
   },
@@ -64,12 +77,7 @@
       "scss/comment-no-empty": null
     }
   },
-  "repository": {
-    "type": "git",
-    "url": "git://github.com/rooseveltframework/roosevelt-website.git"
-  },
   "scripts": {
-    "contributors": "node contributors.js",
     "d": "node test-server.js",
     "dev": "node test-server.js",
     "development": "node test-server.js",
@@ -85,7 +93,7 @@
     "stylelint": "./node_modules/.bin/stylelint \"statics/css/**/*.scss\"",
     "start": "node test-server.js --production-mode",
     "test": "npm run lint && npm run build && npm run test-site",
-    "test-site": "node --test \"test/*.js\""
-  },
-  "funding": "https://www.paypal.com/donate/?hosted_button_id=2L2X8GRXZCGJ6"
+    "test-site": "node --test \"test/*.js\"",
+    "contributors": "node contributors.js"
+  }
 }

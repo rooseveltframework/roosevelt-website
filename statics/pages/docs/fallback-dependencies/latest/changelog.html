@@ -1,7 +1,24 @@
 <include src="layouts/main">
 <arg pageTitle>Fallback dependencies — Changelog</arg>
 <arg pageId>fallback-dependencies-fallback-dependencies-—-changelog</arg>
-<arg pageContent><article><h2 id="204">2.0.4</h2>
+<arg pageContent><article><h2 id="205">2.0.5</h2>
+<ul>
+<li>Fixed a bug which caused <code>npm ci</code>, <code>npm install</code>, or <code>prepare</code> build on a fallback-dependency to log the failure but return a 0 exit code. Now it fails the run with a non-zero exit code once every other fallback-dependency has been processed.</li>
+<li>Fixed <code>removeStaleDirectories</code> deleting every <code>fallbackDevDependencies</code> clone when both lists deposit into the same folder.</li>
+<li>Fixed re-cloning destroying local work.</li>
+<li>Fixed a failure inside an existing clone, such as a checkout blocked by uncommitted changes, moving on to the next fallback and repointing the clone's remote at it.</li>
+<li>Fixed a clone being moved off a local branch of your own that isn't tracking a remote branch. The clone is now left on it.</li>
+<li>Fixed npm's package cache not being shared. The cache folder npm is configured with was used as the content cache itself, so a second cache was built beside npm's.</li>
+<li>Fixed a clone's remote not being repointed when the new url was a prefix of the old one, or appeared anywhere else in the clone's git config.</li>
+<li>Fixed fallback-dependencies being placed relative to wherever the script was started rather than inside the app.</li>
+<li>Fixed <code>FALLBACK_DEPENDENCIES_*</code> on/off environment variables treating <code>false</code> as on.</li>
+<li>Fixed more concurrent ssh connections than intended being opened while resolving git specs.</li>
+<li>Fixed an extracted registry package possibly not matching the version that was checked, and a different package of the same version being treated as already installed.</li>
+<li>Improved error output for failed git commands, which no longer prints a stack trace.</li>
+<li>Changed <code>npm</code> to be run without a shell where possible, avoiding a Node.js deprecation warning.</li>
+<li>Updated dependencies.</li>
+</ul>
+<h2 id="204">2.0.4</h2>
 <ul>
 <li>Improved up-to-date detection performance by resolving specs and inspecting existing targets concurrently across dependencies instead of one at a time, while still applying any needed updates, clones, and <code>npm ci</code> runs in declared order.</li>
 <li>Improved local git checks to run asynchronously alongside remote resolution rather than spawning multiple blocking <code>git</code> calls per dependency, and avoided a duplicate <code>git ls-remote</code> network round-trip when cloning a named ref.</li>

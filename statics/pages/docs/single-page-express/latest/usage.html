@@ -100,6 +100,7 @@ app.use('/admin', function (req, res, next) {
   console.error(err)
   res.render('error', { message: err.message })
 })</code></pre>
+<p>As in Express, a handler can call <code>next()</code> whenever it's ready, including later from a timer or a callback, and <code>next('route')</code> skips the rest of the current route's handlers.</p>
 <p>One thing differs from Express, and it is deliberate: <strong>middleware alone will not capture a link.</strong> <code>single-page-express</code> only hijacks a click or form submit when a <em>route</em> matches it, because middleware registered at <code>/</code> would otherwise turn every link on the page, including links to other sites, into a single page app navigation. Middleware still runs for every request that a route does handle.</p>
 <h3 id="routers">Routers</h3>
 <p><code>singlePageExpress.Router()</code> creates a router you can register routes and middleware on, then mount with <code>app.use()</code>, exactly as in Express:</p>
@@ -142,7 +143,7 @@ app.get('/users/:userId', function (req, res) {
   res.render('user', { user: req.user })
 })</code></pre>
 <p>Routers have their own <code>param()</code> method that works the same way for the routes they hold.</p>
-<p>You can also call <code>app.triggerRoute(params)</code> to activate the route callback registered for a given route, as though the link was clicked or a form was POSTed. It returns a promise that resolves once the route callback has finished and what it rendered is on the page, its render callback included, so you can <code>await</code> it. It rejects with any error the route or a render callback threw that nothing handled, and a route nothing handles is warned about.</p>
+<p>You can also call <code>app.triggerRoute(params)</code> to activate the route callback registered for a given route, as though the link was clicked or a form was POSTed. It returns a promise that resolves once the route callback has finished and what it rendered is on the page, its render callback included, so you can <code>await</code> it. A handler that returns without calling <code>next()</code>, or whose promise settles without calling it, counts as finished for this; if it calls <code>next()</code> later anyway, from a timer or a callback, the rest of the stack still runs, but the promise doesn't wait for it, so use an <code>async</code> handler where you need to <code>await</code> the whole navigation. It rejects with any error the route or a render callback threw that nothing handled, and a route nothing handles is warned about.</p>
 <p>Params accepted by <code>app.triggerRoute</code> include:</p>
 <ul>
 <li><code>route</code>: Which route you're triggering.</li>

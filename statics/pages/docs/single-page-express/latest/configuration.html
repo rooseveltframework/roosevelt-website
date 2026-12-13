@@ -38,7 +38,7 @@
 <h3 id="constructor-parameters">Constructor parameters</h3>
 <h4 id="basic-configuration">Basic configuration</h4>
 <ul>
-<li><code>expressVersion</code> <em>[Number]</em>: Optionally set which version of the Express API to use for route string parsing. Supports values <code>4</code> or <code>5</code>. Express 3 and below are not supported. Defaults to <code>5</code>.</li>
+<li><code>expressVersion</code> <em>[Number]</em>: Optionally set which version of the Express API to use for route string parsing. Supports values <code>4</code> or <code>5</code>, given as a number or a string; anything above <code>5</code> uses the Express 5 parser. Express 3 and below are not supported. Defaults to <code>5</code>.</li>
 <li><code>templatingEngine</code> <em>[String]</em>: Which Express templating system to use. You must include the package in your app and supply the module as an argument to this param. This param is required if you use the default render method and do not supply your own.</li>
 <li><code>templates</code> <em>[Object]</em>: Supply an object with keys that are template names and values that are template strings. This param is required if you use the default render method and do not supply your own.</li>
 <li><code>htmlValidator</code> <em>[Object]</em>: Optionally supply an HTML validator to check the markup your templates render. Anything with a <code>validateStringSync(markup)</code> or <code>validateString(markup)</code> method will do; an <a href="https://html-validate.org/">html-validate</a> instance is what this was built against, and <code>singlePageExpress.htmlValidateConfig</code> is a config for one that accounts for what a templating engine does to your markup. Only relevant if you use the default render method. Default: none.</li>
@@ -136,7 +136,7 @@
 </ul>
 <h4 id="properties-1">Properties</h4>
 <ul>
-<li><code>app.locals</code> <em>[Object]</em>: Supported as a plain object you can store values on. Note that there is no concept of a "view engine" in <code>single-page-express</code>, so unlike Express it is not handed to your templates automatically; pass what you need through the model instead.</li>
+<li><code>app.locals</code> <em>[Object]</em>: Supported. As in Express, what you store on it is handed to every template along with the model, which overrides it.</li>
 <li><code>app.mountpath</code> <em>[String]</em>: Supported. Returns the path this app was mounted at with <code>app.use()</code>, or <code>''</code> if it is not mounted on another app.</li>
 <li><code>app.parent</code> <em>[Object]</em>: The app this one is mounted on, or <code>null</code>.</li>
 </ul>
@@ -168,7 +168,7 @@
 </ul>
 <h5 id="new-methods-defined-by-single-page-express">New methods defined by single-page-express</h5>
 <ul>
-<li><code>app.triggerRoute(params)</code>: This will activate the route callback registered for a given route, as though a link was clicked or a form was POSTed. Returns a promise that resolves once the route callback has finished and what it rendered is on the page, its render callback included, so you can <code>await</code> it. It rejects with any error the route or a render callback threw that nothing handled, and a route nothing handles is warned about.<ul>
+<li><code>app.triggerRoute(params)</code>: This will activate the route callback registered for a given route, as though a link was clicked or a form was POSTed. Returns a promise that resolves once the route callback has finished and what it rendered is on the page, its render callback included, so you can <code>await</code> it. A handler that returns without calling <code>next()</code> counts as finished; if it calls <code>next()</code> later from a timer or a callback, the rest of the stack still runs, but the promise doesn't wait for it. It rejects with any error the route or a render callback threw that nothing handled, and a route nothing handles is warned about.<ul>
 <li>Params accepted by <code>app.triggerRoute</code> include:<ul>
 <li><code>route</code> <em>[String]</em>: Which route you're triggering.</li>
 <li><code>method</code> <em>[String]</em>: e.g. GET, POST, etc. (Case insensitive.)</li>
@@ -222,7 +222,7 @@
 <ul>
 <li><code>res.app</code> <em>[Object]</em>: Supported, however the app object returned will not have all the same properties and methods as Express itself due to the API differences documented above.</li>
 <li><code>res.headersSent</code> <em>[Boolean]</em>: <strong>Stubbed out</strong>. This will always be <code>false</code> because nothing is ever sent over the wire in single page app contexts.</li>
-<li><code>res.locals</code> <em>[Object]</em>: Supported as a plain object you can store values on for the duration of a request. Note that there is no concept of a "view engine" in <code>single-page-express</code>, so unlike Express it is not handed to your templates automatically; pass what you need through the model instead.</li>
+<li><code>res.locals</code> <em>[Object]</em>: Supported. As in Express, what you store on it for the duration of a request is handed to the template <code>res.render()</code> renders, overriding <code>app.locals</code>, and overridden by the model.</li>
 <li><code>res.req</code> <em>[Object]</em>: Supported.</li>
 <li>Other <code>res</code> properties <a href="https://nodejs.org/api/http.html#class-httpserverresponse">from the Node.js API</a>: <strong>Stubbed out</strong>. They are uncommonly used in Express applications, so they return inert values rather than doing anything, but they are present so that a route written against them does not crash when it is reused on the frontend. This covers <code>connection</code>, <code>destroyed</code>, <code>finished</code>, <code>sendDate</code>, <code>socket</code>, <code>strictContentLength</code>, <code>writable</code>, <code>writableEnded</code> and <code>writableFinished</code>. <code>statusCode</code> and <code>statusMessage</code> are real: they record whatever you set, including through <code>res.status()</code> and <code>res.writeHead()</code>.</li>
 </ul>
@@ -250,8 +250,8 @@
 <ul>
 <li><code>res.append()</code>: Supported in the sense that headers have no meaning in the browser, but they are recorded, so a route that sets a header and reads it back gets what it set. Appends to an existing header, turning it into an array as Express does.</li>
 <li><code>res.attachment()</code>: <strong>Stubbed out</strong> but does nothing because there is no request cycle concept in single page app contexts.</li>
-<li><code>res.cookie()</code>: Supported.</li>
-<li><code>res.clearCookie()</code>: Supported.</li>
+<li><code>res.cookie()</code>: Supported, and chainable. As in Express, <code>maxAge</code> is in milliseconds and an object is stored as JSON, which <code>req.cookies</code> reads back. A cookie set from the browser can't be <code>HttpOnly</code> or signed, so those options are left off, with a warning.</li>
+<li><code>res.clearCookie()</code>: Supported, and chainable.</li>
 <li><code>res.download()</code>: <strong>Stubbed out</strong> but does nothing because there is no request cycle concept in single page app contexts.</li>
 <li><code>res.end()</code>: <strong>Stubbed out</strong> because nothing is ever sent over the wire, but it does set <code>res.writableEnded</code> and <code>res.writableFinished</code> so that code checking those behaves consistently.</li>
 <li><code>res.format()</code>: <strong>Stubbed out</strong> but does nothing because there is no request cycle concept in single page app contexts.</li>
@@ -260,7 +260,7 @@
 <li><code>res.jsonp()</code>: <strong>Stubbed out</strong> but does nothing because it is not useful in single page app contexts.</li>
 <li><code>res.links()</code>: <strong>Stubbed out</strong> but does nothing because there is no request cycle concept in single page app contexts.</li>
 <li><code>res.location()</code>: Supported in the sense that headers have no meaning in the browser, but they are recorded, so a route that sets a header and reads it back gets what it set.</li>
-<li><code>res.redirect()</code>: Supported.</li>
+<li><code>res.redirect()</code>: Supported. A redirect from a GET takes the place of the page that redirected in the history, as a server redirect does, and a redirect to a url no route handles, such as one only the server has or one on another origin, is left to the browser to load.</li>
 <li><code>res.render()</code>: Supported.</li>
 <li><code>res.send()</code>: <strong>Stubbed out</strong> but does nothing because there is no request cycle concept in single page app contexts.</li>
 <li><code>res.sendFile()</code>: <strong>Stubbed out</strong> but does nothing because there is no request cycle concept in single page app contexts.</li>
