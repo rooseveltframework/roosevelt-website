@@ -18,3 +18,6 @@ secrets
 .contributors-cache.json
 
 sessions.sqlite*
+
+# bare clones of each module's repo, which test-server.js reads the old versions of the docs out of
+.cache

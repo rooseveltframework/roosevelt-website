@@ -79,20 +79,20 @@
 <li><p><code>"default"</code>: Use Roosevelt's default session store, which keeps sessions in a SQLite file on the server the app runs on, named by <code>filename</code>. It began as a hard fork of <a href="https://github.com/attestate/better-sqlite3-session-store">better-sqlite3-session-store</a>, which is no longer maintained, and now shares its code with the <code>postgres</code>, <code>mysql</code>, and <code>mariadb</code> presets below, so each of them expires sessions the same way.</p></li>
 <li><p><code>"postgres"</code>: Keep sessions in PostgreSQL. They are kept in the database given as <code>presetOptions.client</code>, or in <code>app.get('db')</code> if you set one in the <code>onBeforeMiddleware</code> event. They are kept in a <code>sessions</code> table Roosevelt makes the first time it is used. The database can be anything with a <code>query(sql, params)</code> method, such as a <a href="https://node-postgres.com">pg</a> <code>Pool</code>.</p>
 <ul>
-<li>Example, with a pool of its own:</li></ul></li></ul></li></ul>
-<pre><code class="javascript language-javascript">  expressSessionStore: {
-    preset: 'postgres',
-    presetOptions: {
-      client: new (require('pg').Pool)({ connectionString: process.env.DATABASE_URL }) // a pool does not connect until it is first used
-    }
-  }</code></pre>
-<pre><code>    - Example, with your app's own database, set in `onBeforeMiddleware`, and closed in `onAppExit`:</code></pre>
-<pre><code class="javascript language-javascript">  expressSessionStore: { preset: 'postgres' },
-  onBeforeMiddleware: async app =&gt; app.set('db', await connectToMyDatabase()),
-  onAppExit: app =&gt; app.get('db').end()</code></pre>
-<pre><code>- `"mysql"`: Keep sessions in MySQL, the same way as the `postgres` preset. The database can be anything with a `query(sql, params)` method, such as a [mysql2](https://sidorares.github.io/node-mysql2/) pool or a [mariadb](https://github.com/mariadb-corporation/mariadb-connector-nodejs) pool, whichever way it hands back its results.
-- `"mariadb"`: The same as `"mysql"`, for MariaDB. It clears out expired sessions and ones past `maxInactivity` the same way as the default store.
-- `"express-session-default"`: Use `express-session`'s own default store, which keeps sessions in memory. Not recommended: every session is lost when the process restarts, so a deploy signs everyone out, and memory use grows without bound. `express-session` itself advises against it outside development.</code></pre></li>
+<li><p>Example, with a pool of its own:</p>
+<pre><code class="javascript language-javascript">expressSessionStore: {
+  preset: 'postgres',
+  presetOptions: {
+    client: new (require('pg').Pool)({ connectionString: process.env.DATABASE_URL }) // a pool does not connect until it is first used
+  }
+}</code></pre></li>
+<li><p>Example, with your app's own database, set in <code>onBeforeMiddleware</code>, and closed in <code>onAppExit</code>:</p>
+<pre><code class="javascript language-javascript">expressSessionStore: { preset: 'postgres' },
+onBeforeMiddleware: async app =&gt; app.set('db', await connectToMyDatabase()),
+onAppExit: app =&gt; app.get('db').end()</code></pre></li></ul></li>
+<li><p><code>"mysql"</code>: Keep sessions in MySQL, the same way as the <code>postgres</code> preset. The database can be anything with a <code>query(sql, params)</code> method, such as a <a href="https://sidorares.github.io/node-mysql2/">mysql2</a> pool or a <a href="https://github.com/mariadb-corporation/mariadb-connector-nodejs">mariadb</a> pool, whichever way it hands back its results.</p></li>
+<li><p><code>"mariadb"</code>: The same as <code>"mysql"</code>, for MariaDB. It clears out expired sessions and ones past <code>maxInactivity</code> the same way as the default store.</p></li>
+<li><p><code>"express-session-default"</code>: Use <code>express-session</code>'s own default store, which keeps sessions in memory. Not recommended: every session is lost when the process restarts, so a deploy signs everyone out, and memory use grows without bound. <code>express-session</code> itself advises against it outside development.</p></li></ul></li></ul></li>
 <li><p><code>presetOptions</code>  <em>[Object]</em>: Options to pass to the preset session store if one is selected. Only used if <code>instance</code> is not provided.</p>
 <ul>
 <li><code>checkPeriod</code> <em>[Number]</em>: How often, in milliseconds, Roosevelt clears sessions that have gone past <code>maxInactivity</code> out of the session store.</li>
@@ -172,33 +172,35 @@
 <li>Example: An image located at <code>/images/teddy.jpg</code> can be resolved in a prefix-agnostic way via <code>${app.get('routePrefix')}/images/teddy.jpg</code>.</li></ul></li></ul></li>
 <li><p><code>sitemap</code> <em>[Object]</em>: Serve a <a href="https://www.sitemaps.org">sitemap</a> that lists your site's pages for search engines, and a <code>robots.txt</code> that points them to it.</p>
 <ul>
-<li><code>enable</code> <em>[Boolean]</em>: Whether to serve the sitemap. Default: <code>false</code>.</li>
-<li><code>baseUrl</code> <em>[String]</em>: The address your site is served at, which the paths in the sitemap are added to, since a sitemap has to list full URLs. When it is not set, the address the sitemap was requested at is used. Default: <code>null</code>.</li>
-<li><code>path</code> <em>[String]</em>: Where the sitemap is served. Default: <code>"/sitemap.xml"</code>.</li>
-<li><code>staticPages</code> <em>[Boolean]</em>: List the pages built by the static page generator automatically, at the URLs it writes them to. Default: <code>true</code>.</li>
-<li><code>routesFile</code> <em>[String]</em>: The file that says which of your app's routes the sitemap will list. Generated automatically in development mode. Set any route you want exposed to true, and any you want kept out of both the sitemap and search results to false (see <code>noindexExcluded</code>). Review the contents to ensure nothing sensitive is exposed and commit this file to your repo. Default: <code>"sitemap-routes.json"</code>.<ul>
-<li>Example:
-<code>json
-{
-"/": true,
-"/about": true,
-"/account": false,
-"/admin/**": false
-}
-</code></li>
-<li>Keys can be patterns: <code>*</code> matches one part of a path and <code>**</code> matches any number of them, so <code>"/admin/**"</code> covers everything under <code>/admin</code>, while <code>"/admin/*"</code> would miss <code>/admin/users/new</code>.</li></ul></li>
-<li><code>noindexExcluded</code> <em>[Boolean]</em>: Tell search engines not to list the pages at routes the routes file marks <code>false</code>, such as <code>/account</code> or <code>/admin/**</code>, by sending them with an <code>X-Robots-Tag: noindex</code> header, so that a route left out of the sitemap is also kept out of search results. A route marked <code>false</code> is always one someone decided on, since a route nobody has reviewed yet is <code>null</code>, and gets no header. To leave a route out of the sitemap without keeping it out of search results, set this to <code>false</code>. A controller can also send an <code>X-Robots-Tag</code> header of its own, which replaces this one. Default: <code>true</code>.</li>
-<li><code>urls</code> <em>[Function]</em>: A function that returns more URLs to list, for pages your app makes itself that <code>routesFile</code> cannot cover, such as the pages behind a route with parameters, built from a database. Default: <code>null</code>.<ul>
+<li><p><code>enable</code> <em>[Boolean]</em>: Whether to serve the sitemap. Default: <code>false</code>.</p></li>
+<li><p><code>baseUrl</code> <em>[String]</em>: The address your site is served at, which the paths in the sitemap are added to, since a sitemap has to list full URLs. When it is not set, the address the sitemap was requested at is used. Default: <code>null</code>.</p></li>
+<li><p><code>path</code> <em>[String]</em>: Where the sitemap is served. Default: <code>"/sitemap.xml"</code>.</p></li>
+<li><p><code>staticPages</code> <em>[Boolean]</em>: List the pages built by the static page generator automatically, at the URLs it writes them to. Default: <code>true</code>.</p></li>
+<li><p><code>routesFile</code> <em>[String]</em>: The file that says which of your app's routes the sitemap will list. Generated automatically in development mode. Set any route you want exposed to true, and any you want kept out of both the sitemap and search results to false (see <code>noindexExcluded</code>). Review the contents to ensure nothing sensitive is exposed and commit this file to your repo. Default: <code>"sitemap-routes.json"</code>.</p>
+<ul>
+<li><p>Example:</p>
+<pre><code class="json language-json">{
+  "/": true,
+  "/about": true,
+  "/account": false,
+  "/admin/**": false
+}</code></pre></li>
+<li><p>Keys can be patterns: <code>*</code> matches one part of a path and <code>**</code> matches any number of them, so <code>"/admin/**"</code> covers everything under <code>/admin</code>, while <code>"/admin/*"</code> would miss <code>/admin/users/new</code>.</p></li></ul></li>
+<li><p><code>noindexExcluded</code> <em>[Boolean]</em>: Tell search engines not to list the pages at routes the routes file marks <code>false</code>, such as <code>/account</code> or <code>/admin/**</code>, by sending them with an <code>X-Robots-Tag: noindex</code> header, so that a route left out of the sitemap is also kept out of search results. A route marked <code>false</code> is always one someone decided on, since a route nobody has reviewed yet is <code>null</code>, and gets no header. To leave a route out of the sitemap without keeping it out of search results, set this to <code>false</code>. A controller can also send an <code>X-Robots-Tag</code> header of its own, which replaces this one. Default: <code>true</code>.</p></li>
+<li><p><code>urls</code> <em>[Function]</em>: A function that returns more URLs to list, for pages your app makes itself that <code>routesFile</code> cannot cover, such as the pages behind a route with parameters, built from a database. Default: <code>null</code>.</p>
+<ul>
 <li>Example: <code>urls: async app =&gt; (await getArticles()).map(article =&gt; ({ loc: article.route, lastmod: article.updated }))</code></li>
 <li>Each URL can be a path or a full URL, or an object with a <code>loc</code> and a <code>lastmod</code>. Give a <code>lastmod</code> only when you know when the page last changed, since search engines stop trusting one that is always the time the sitemap was made. An object can also have a <code>changefreq</code> and a <code>priority</code>, but Google ignores both, so there is little point.</li>
 <li>Code that is not in your config file, such as a controller, can add URLs the same way with the <code>sitemap</code> Express variable.</li></ul></li>
-<li><code>exclude</code> <em>[Array of Strings]</em>: Paths to leave out of the sitemap wherever they come from, which may use wildcards, such as <code>["/drafts/*"]</code>. The routes file already decides for your routes, so this is for static pages and for URLs from <code>urls</code> and <code>add()</code>. Default: <code>[]</code>.</li>
-<li><code>cacheSeconds</code> <em>[Number]</em>: How long to keep the sitemap before making it again. Call <code>app.get('sitemap').refresh()</code> to make it again sooner, such as after adding a page. Default: <code>null</code>, which is an hour in production mode and every request in development mode.</li>
-<li><code>robotsTxt</code> <em>[Boolean or String]</em>: Serve a <code>robots.txt</code> that points to the sitemap. When <code>true</code>, it allows everything. When a path to a file, relative to your app's folder, such as <code>"mvc/views/robots.txt"</code>, it is that file, with the line pointing to the sitemap added unless the file has it already. It is read on every request, so edits to it show up straight away. An app with a <code>robots.txt</code> route or public file of its own keeps it, and can add the line pointing to the sitemap with <code>app.get('sitemap').robotsLine()</code>. Default: <code>true</code>.</li>
-<li><code>file</code> <em>[Boolean]</em>: Also write the sitemap, and the <code>robots.txt</code> above, into the public folder when the app builds, for a static site whose web server serves its files without Roosevelt. Default: <code>false</code>.</li>
-<li>A sitemap only helps when the pages it lists agree with it: each should load without a redirect, not ask to be kept out of search results, and not name another page as its canonical URL.<ul>
+<li><p><code>exclude</code> <em>[Array of Strings]</em>: Paths to leave out of the sitemap wherever they come from, which may use wildcards, such as <code>["/drafts/*"]</code>. The routes file already decides for your routes, so this is for static pages and for URLs from <code>urls</code> and <code>add()</code>. Default: <code>[]</code>.</p></li>
+<li><p><code>cacheSeconds</code> <em>[Number]</em>: How long to keep the sitemap before making it again. Call <code>app.get('sitemap').refresh()</code> to make it again sooner, such as after adding a page. Default: <code>null</code>, which is an hour in production mode and every request in development mode.</p></li>
+<li><p><code>robotsTxt</code> <em>[Boolean or String]</em>: Serve a <code>robots.txt</code> that points to the sitemap. When <code>true</code>, it allows everything. When a path to a file, relative to your app's folder, such as <code>"mvc/views/robots.txt"</code>, it is that file, with the line pointing to the sitemap added unless the file has it already. It is read on every request, so edits to it show up straight away. An app with a <code>robots.txt</code> route or public file of its own keeps it, and can add the line pointing to the sitemap with <code>app.get('sitemap').robotsLine()</code>. Default: <code>true</code>.</p></li>
+<li><p><code>file</code> <em>[Boolean]</em>: Also write the sitemap, and the <code>robots.txt</code> above, into the public folder when the app builds, for a static site whose web server serves its files without Roosevelt. Default: <code>false</code>.</p></li>
+<li><p>A sitemap only helps when the pages it lists agree with it: each should load without a redirect, not ask to be kept out of search results, and not name another page as its canonical URL.</p>
+<ul>
 <li>A page's canonical URL is the one address search engines should list it at. The same page can often be reached at more than one address, such as with a query string or without one, over <code>http</code> or <code>https</code>, or with a trailing slash or without one, and search engines treat each address as a page of its own unless the page says which one it is. It says so with a <code>&lt;link rel="canonical" href="https://example.com/page"&gt;</code> tag in its <code>&lt;head&gt;</code>, and search engines then list that address, and count links to the others as links to it. A sitemap that lists a different address than the one a page names as canonical is contradicting it, and search engines may ignore the sitemap's URL.</li></ul></li>
-<li>The <code>sitemap</code> Express variable has two methods to keep the pages and the sitemap agreeing:<ul>
+<li><p>The <code>sitemap</code> Express variable has two methods to keep the pages and the sitemap agreeing:</p>
+<ul>
 <li><code>app.get('sitemap').canonical(req, loc)</code> makes a page's canonical URL for the <code>&lt;link rel="canonical"&gt;</code> tag. </li>
 <li><code>app.get('sitemap').verify(options)</code> can be used to verify the sitemap is well-formed in automated tests. It requests every URL the sitemap lists and resolves to <code>{ checked, problems }</code>, where each problem is a <code>{ loc, problem }</code> for a URL that does not load, redirects, says not to list it, or names another page as canonical. <code>options.origin</code> is where to request them from instead of the address they are listed at, such as <code>"http://localhost:8080"</code>. <code>options.request</code> is a function of your own for making each request, which is given the URL and returns <code>{ status, headers, body }</code>. <code>options.rejectUnauthorized</code> can be set to <code>false</code> to accept a certificate made for testing. <code>options.concurrency</code> is how many requests to make at once, which is 10 by default.</li></ul></li></ul></li>
 <li><p><code>viewEngine</code> <em>[String]</em>: What templating engine to use, formatted as <code>"fileExtension: nodeModule"</code>.</p>
